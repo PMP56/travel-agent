@@ -58,3 +58,77 @@ export const TRIP_BRIEF_JSON_SCHEMA = {
   ],
 } as const;
 
+/** The flat shape the model returns, before normalisation. */
+interface RawTripBrief {
+  destination: string;
+  destinationCity: string;
+  durationDays: number;
+  travelMonth: string;
+  budgetAmount: number;
+  budgetCurrency: string;
+  partySize: number;
+  pace: string;
+  interests: string[];
+  constraints: string[];
+}
+
+function cleanStrings(value: unknown, limit: number): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+    .map((v) => v.trim())
+    .slice(0, limit);
+}
+
+function titleCaseMonth(value: string): string | null {
+  const match = MONTHS.find((m) => m.toLowerCase() === value.trim().toLowerCase());
+  return match ?? null;
+}
+
+/** Turn the model's flat sentinel-laden output into a typed brief. */
+export function normalizeTripBrief(raw: unknown): TripBrief {
+  const r = raw as Partial<RawTripBrief>;
+
+  if (typeof r?.destination !== "string" || !r.destination.trim()) {
+    throw new Error("Intake produced no destination");
+  }
+
+  const duration = typeof r.durationDays === "number" && r.durationDays > 0
+    ? Math.min(Math.round(r.durationDays), 60)
+    : null;
+
+  const amount = typeof r.budgetAmount === "number" && r.budgetAmount > 0
+    ? Math.round(r.budgetAmount)
+    : null;
+
+  const party = typeof r.partySize === "number" && r.partySize > 0
+    ? Math.min(Math.round(r.partySize), 20)
+    : null;
+
+  const pace = typeof r.pace === "string" && (PACES as string[]).includes(r.pace)
+    ? (r.pace as TripPace)
+    : null;
+
+  const city = typeof r.destinationCity === "string" ? r.destinationCity.trim() : "";
+
+  return {
+    destination: r.destination.trim(),
+    destinationCity: city && city.toLowerCase() !== r.destination.trim().toLowerCase() ? city : null,
+    durationDays: duration,
+    travelMonth: typeof r.travelMonth === "string" ? titleCaseMonth(r.travelMonth) : null,
+    budget: amount ? { amount, currency: (r.budgetCurrency || "USD").trim().toUpperCase() } : null,
+    partySize: party,
+    pace,
+    interests: cleanStrings(r.interests, 8),
+    constraints: cleanStrings(r.constraints, 8),
+  };
+}
+
+/** Which fields the UI should prompt for. Drives the "brief chips" panel. */
+export function missingBriefFields(brief: TripBrief): string[] {
+  const missing: string[] = [];
+  if (!brief.durationDays) missing.push("durationDays");
+  if (!brief.travelMonth) missing.push("travelMonth");
+  if (!brief.budget) missing.push("budget");
+  return missing;
+}
