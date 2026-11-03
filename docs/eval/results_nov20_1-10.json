@@ -1,0 +1,6081 @@
+[
+ {
+  "id": 1,
+  "brief": {
+   "destination": "Lisbon",
+   "destinationCity": null,
+   "durationDays": 5,
+   "travelMonth": "May",
+   "budget": null,
+   "partySize": null,
+   "pace": "relaxed",
+   "interests": [
+    "history",
+    "food"
+   ],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 373,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 4092,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 3718,
+     "summary": "Lisbon \u2192 Lisbon, Portugal"
+    }
+   },
+   {
+    "t": 4092,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Lisbon",
+      "destinationCity": null,
+      "durationDays": 5,
+      "travelMonth": "May",
+      "budget": null,
+      "partySize": null,
+      "pace": "relaxed",
+      "interests": [
+       "history",
+       "food"
+      ],
+      "constraints": []
+     },
+     "place": {
+      "name": "Lisbon",
+      "country": "Portugal",
+      "countryCode": "PT",
+      "admin1": "Lisbon District",
+      "latitude": 38.72509,
+      "longitude": -9.1498,
+      "timezone": "Europe/Lisbon",
+      "population": 517802
+     },
+     "alternatives": []
+    }
+   },
+   {
+    "t": 4092,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 4092,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 4092,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 4092,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 6310,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 2207,
+     "summary": "3 dishes"
+    }
+   },
+   {
+    "t": 6532,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 2428,
+     "summary": "23.4/14.2C in May"
+    }
+   },
+   {
+    "t": 7138,
+    "e": {
+     "type": "agent:failed",
+     "agent": "places",
+     "ms": 3038,
+     "reason": "Something went wrong while building the plan. Try again."
+    }
+   },
+   {
+    "t": 7579,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 3377,
+     "summary": "Lisbon guide"
+    }
+   },
+   {
+    "t": 7579,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "composer",
+     "reason": "no places to arrange"
+    }
+   },
+   {
+    "t": 7579,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "critic",
+     "reason": "no itinerary to review"
+    }
+   },
+   {
+    "t": 7580,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Lisbon",
+       "destinationCity": null,
+       "durationDays": 5,
+       "travelMonth": "May",
+       "budget": null,
+       "partySize": null,
+       "pace": "relaxed",
+       "interests": [
+        "history",
+        "food"
+       ],
+       "constraints": []
+      },
+      "place": {
+       "name": "Lisbon",
+       "country": "Portugal",
+       "countryCode": "PT",
+       "admin1": "Lisbon District",
+       "latitude": 38.72509,
+       "longitude": -9.1498,
+       "timezone": "Europe/Lisbon",
+       "population": 517802
+      },
+      "alternatives": [],
+      "destination": {
+       "overview": "Lisbon is Portugal\u2019s capital, spread across seven hills at the mouth of the Tagus River. Visitors come for its historic districts, limestone buildings, winding lanes, broad squares, trams, and contemporary culture; it is also a base for nearby destinations such as Sintra, Cascais, and Estoril.",
+       "gettingAround": "Lisbon has buses, trams, a metro, commuter trains, and ferries, as well as three funiculars and a public elevator. The city\u2019s steep hills and narrow streets can make walking strenuous.",
+       "getIn": "Lisbon Airport is 7 km from the city centre; the metro, buses, and main taxi rank are at Terminal 1. Visitors can also fly to Porto or Faro and continue to Lisbon by direct train or bus.",
+       "bestTime": null,
+       "activities": [
+        {
+         "name": "Moda Lisboa",
+         "description": "Lisbon Fashion Week.",
+         "url": "http://modalisboa.pt/"
+        },
+        {
+         "name": "English Comedy Showcase",
+         "description": "Featuring Portuguese and international acts doing their sets in English.",
+         "url": "https://lisboncomedy.com"
+        },
+        {
+         "name": "Peixe em Lisboa",
+         "description": "A food festival, with focus on fish dishes.",
+         "url": "https://www.facebook.com/peixemlisboa"
+        },
+        {
+         "name": "Dias da M\u00fasica em Bel\u00e9m",
+         "description": "A music festival held in Bel\u00e9m in western Lisbon.",
+         "url": "https://www.ccb.pt/evento/dias-da-musica-em-belem/"
+        },
+        {
+         "name": "IndieLisboa",
+         "description": "An independent film festival.",
+         "url": "http://indielisboa.com/en/"
+        },
+        {
+         "name": "Rock in Rio Lisboa",
+         "description": "A major rock music festival, branched from the famous Rock in Rio de Janeiro.",
+         "url": "https://rockinriolisboa.sapo.pt/lisboa/en"
+        },
+        {
+         "name": "Festas dos Santos",
+         "description": "A number of large fiestas celebrating different catholic Saints, with parades during the day and fire work shows by night.",
+         "url": null
+        },
+        {
+         "name": "Jazz em Agosto",
+         "description": "A annual jazz festival organized by the Gulbenkian Foundation.",
+         "url": "https://gulbenkian.pt/jazzemagosto/en/"
+        }
+       ],
+       "safety": "Pickpocketing is the most common crime against tourists, particularly on crowded public transport; the guide also warns of mugging in some areas late at night, including Bairro Alto, Cais do Sodr\u00e9, and Baixa back streets.",
+       "etiquette": "Restaurants may bring an unrequested starter called couvert; it is not free, so you can leave it untouched if you do not want it, and check the bill.",
+       "source": {
+        "title": "Lisbon",
+        "url": "https://en.wikivoyage.org/wiki/Lisbon"
+       }
+      },
+      "climate": {
+       "normals": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 23.4,
+        "avgLowC": 14.2,
+        "avgPrecipitationMm": 18,
+        "rainyDayFraction": 0.08,
+        "recordHighC": 35.5,
+        "recordLowC": 9.2,
+        "avgWindKph": 20.6,
+        "peakWindKph": 36.6
+       },
+       "year": {
+        "January": {
+         "month": "January",
+         "yearsSampled": 5,
+         "avgHighC": 15.2,
+         "avgLowC": 9,
+         "avgPrecipitationMm": 78,
+         "rainyDayFraction": 0.25,
+         "recordHighC": 19.6,
+         "recordLowC": 1.4,
+         "avgWindKph": 19,
+         "peakWindKph": 42.7
+        },
+        "February": {
+         "month": "February",
+         "yearsSampled": 5,
+         "avgHighC": 16.6,
+         "avgLowC": 9.8,
+         "avgPrecipitationMm": 77,
+         "rainyDayFraction": 0.3,
+         "recordHighC": 22.5,
+         "recordLowC": 3.9,
+         "avgWindKph": 18.5,
+         "peakWindKph": 40.3
+        },
+        "March": {
+         "month": "March",
+         "yearsSampled": 5,
+         "avgHighC": 17.6,
+         "avgLowC": 10.3,
+         "avgPrecipitationMm": 84,
+         "rainyDayFraction": 0.34,
+         "recordHighC": 26.3,
+         "recordLowC": 3.5,
+         "avgWindKph": 20.4,
+         "peakWindKph": 48.8
+        },
+        "April": {
+         "month": "April",
+         "yearsSampled": 5,
+         "avgHighC": 20.4,
+         "avgLowC": 12.3,
+         "avgPrecipitationMm": 59,
+         "rainyDayFraction": 0.31,
+         "recordHighC": 30.7,
+         "recordLowC": 7.2,
+         "avgWindKph": 19.6,
+         "peakWindKph": 40.8
+        },
+        "May": {
+         "month": "May",
+         "yearsSampled": 5,
+         "avgHighC": 23.4,
+         "avgLowC": 14.2,
+         "avgPrecipitationMm": 18,
+         "rainyDayFraction": 0.08,
+         "recordHighC": 35.5,
+         "recordLowC": 9.2,
+         "avgWindKph": 20.6,
+         "peakWindKph": 36.6
+        },
+        "June": {
+         "month": "June",
+         "yearsSampled": 5,
+         "avgHighC": 25.9,
+         "avgLowC": 16.5,
+         "avgPrecipitationMm": 22,
+         "rainyDayFraction": 0.15,
+         "recordHighC": 40.7,
+         "recordLowC": 12.9,
+         "avgWindKph": 20.1,
+         "peakWindKph": 31.8
+        },
+        "July": {
+         "month": "July",
+         "yearsSampled": 5,
+         "avgHighC": 29,
+         "avgLowC": 18,
+         "avgPrecipitationMm": 3,
+         "rainyDayFraction": 0.02,
+         "recordHighC": 38.8,
+         "recordLowC": 12.8,
+         "avgWindKph": 20.2,
+         "peakWindKph": 29.6
+        },
+        "August": {
+         "month": "August",
+         "yearsSampled": 5,
+         "avgHighC": 29.1,
+         "avgLowC": 18.4,
+         "avgPrecipitationMm": 0,
+         "rainyDayFraction": 0,
+         "recordHighC": 39.3,
+         "recordLowC": 15.2,
+         "avgWindKph": 20.4,
+         "peakWindKph": 32
+        },
+        "September": {
+         "month": "September",
+         "yearsSampled": 5,
+         "avgHighC": 25.8,
+         "avgLowC": 17.2,
+         "avgPrecipitationMm": 48,
+         "rainyDayFraction": 0.19,
+         "recordHighC": 34.4,
+         "recordLowC": 12.4,
+         "avgWindKph": 19.3,
+         "peakWindKph": 37.6
+        },
+        "October": {
+         "month": "October",
+         "yearsSampled": 5,
+         "avgHighC": 23.9,
+         "avgLowC": 16.3,
+         "avgPrecipitationMm": 91,
+         "rainyDayFraction": 0.33,
+         "recordHighC": 32.1,
+         "recordLowC": 11.4,
+         "avgWindKph": 18.9,
+         "peakWindKph": 41.2
+        },
+        "November": {
+         "month": "November",
+         "yearsSampled": 5,
+         "avgHighC": 18.5,
+         "avgLowC": 12.2,
+         "avgPrecipitationMm": 83,
+         "rainyDayFraction": 0.33,
+         "recordHighC": 22.8,
+         "recordLowC": 6.4,
+         "avgWindKph": 17.9,
+         "peakWindKph": 41.2
+        },
+        "December": {
+         "month": "December",
+         "yearsSampled": 5,
+         "avgHighC": 15.9,
+         "avgLowC": 10.4,
+         "avgPrecipitationMm": 110,
+         "rainyDayFraction": 0.35,
+         "recordHighC": 20.5,
+         "recordLowC": 5,
+         "avgWindKph": 18.7,
+         "peakWindKph": 40.2
+        }
+       },
+       "summary": "May in Lisbon is typically mild to warm, with daytime highs around 23.4\u00b0C and evenings near 14.2\u00b0C. Rain is uncommon, with meaningful rain on 8% of days.",
+       "packing": [
+        "Lightweight daytime clothes for highs around 23.4\u00b0C.",
+        "A light jacket or sweater for evenings near 14.2\u00b0C.",
+        "Comfortable walking shoes for sightseeing.",
+        "A compact umbrella for the occasional rainy day. "
+       ],
+       "caution": null,
+       "comfortRating": 5
+      },
+      "climateYear": {
+       "January": {
+        "month": "January",
+        "yearsSampled": 5,
+        "avgHighC": 15.2,
+        "avgLowC": 9,
+        "avgPrecipitationMm": 78,
+        "rainyDayFraction": 0.25,
+        "recordHighC": 19.6,
+        "recordLowC": 1.4,
+        "avgWindKph": 19,
+        "peakWindKph": 42.7
+       },
+       "February": {
+        "month": "February",
+        "yearsSampled": 5,
+        "avgHighC": 16.6,
+        "avgLowC": 9.8,
+        "avgPrecipitationMm": 77,
+        "rainyDayFraction": 0.3,
+        "recordHighC": 22.5,
+        "recordLowC": 3.9,
+        "avgWindKph": 18.5,
+        "peakWindKph": 40.3
+       },
+       "March": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 17.6,
+        "avgLowC": 10.3,
+        "avgPrecipitationMm": 84,
+        "rainyDayFraction": 0.34,
+        "recordHighC": 26.3,
+        "recordLowC": 3.5,
+        "avgWindKph": 20.4,
+        "peakWindKph": 48.8
+       },
+       "April": {
+        "month": "April",
+        "yearsSampled": 5,
+        "avgHighC": 20.4,
+        "avgLowC": 12.3,
+        "avgPrecipitationMm": 59,
+        "rainyDayFraction": 0.31,
+        "recordHighC": 30.7,
+        "recordLowC": 7.2,
+        "avgWindKph": 19.6,
+        "peakWindKph": 40.8
+       },
+       "May": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 23.4,
+        "avgLowC": 14.2,
+        "avgPrecipitationMm": 18,
+        "rainyDayFraction": 0.08,
+        "recordHighC": 35.5,
+        "recordLowC": 9.2,
+        "avgWindKph": 20.6,
+        "peakWindKph": 36.6
+       },
+       "June": {
+        "month": "June",
+        "yearsSampled": 5,
+        "avgHighC": 25.9,
+        "avgLowC": 16.5,
+        "avgPrecipitationMm": 22,
+        "rainyDayFraction": 0.15,
+        "recordHighC": 40.7,
+        "recordLowC": 12.9,
+        "avgWindKph": 20.1,
+        "peakWindKph": 31.8
+       },
+       "July": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 29,
+        "avgLowC": 18,
+        "avgPrecipitationMm": 3,
+        "rainyDayFraction": 0.02,
+        "recordHighC": 38.8,
+        "recordLowC": 12.8,
+        "avgWindKph": 20.2,
+        "peakWindKph": 29.6
+       },
+       "August": {
+        "month": "August",
+        "yearsSampled": 5,
+        "avgHighC": 29.1,
+        "avgLowC": 18.4,
+        "avgPrecipitationMm": 0,
+        "rainyDayFraction": 0,
+        "recordHighC": 39.3,
+        "recordLowC": 15.2,
+        "avgWindKph": 20.4,
+        "peakWindKph": 32
+       },
+       "September": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 25.8,
+        "avgLowC": 17.2,
+        "avgPrecipitationMm": 48,
+        "rainyDayFraction": 0.19,
+        "recordHighC": 34.4,
+        "recordLowC": 12.4,
+        "avgWindKph": 19.3,
+        "peakWindKph": 37.6
+       },
+       "October": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 23.9,
+        "avgLowC": 16.3,
+        "avgPrecipitationMm": 91,
+        "rainyDayFraction": 0.33,
+        "recordHighC": 32.1,
+        "recordLowC": 11.4,
+        "avgWindKph": 18.9,
+        "peakWindKph": 41.2
+       },
+       "November": {
+        "month": "November",
+        "yearsSampled": 5,
+        "avgHighC": 18.5,
+        "avgLowC": 12.2,
+        "avgPrecipitationMm": 83,
+        "rainyDayFraction": 0.33,
+        "recordHighC": 22.8,
+        "recordLowC": 6.4,
+        "avgWindKph": 17.9,
+        "peakWindKph": 41.2
+       },
+       "December": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 15.9,
+        "avgLowC": 10.4,
+        "avgPrecipitationMm": 110,
+        "rainyDayFraction": 0.35,
+        "recordHighC": 20.5,
+        "recordLowC": 5,
+        "avgWindKph": 18.7,
+        "peakWindKph": 40.2
+       }
+      },
+      "places": [],
+      "food": {
+       "dishes": [
+        "Past\u00e9is de nata (custard tarts)",
+        "Ginjinha",
+        "Caipirinha"
+       ],
+       "advice": "Restaurants often serve lunch and dinner in line with Mediterranean siesta hours; small, family-run places are generally inexpensive, and pratos do dia are usually cheaper and fresher. Unrequested couvert starters are not free, but you need not touch them and should check your bill; look for places where locals eat.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Lisbon",
+        "url": "https://en.wikivoyage.org/wiki/Lisbon"
+       }
+      },
+      "itinerary": null,
+      "critique": null,
+      "missing": [
+       "budget"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "brief": {
+   "destination": "Kyoto",
+   "destinationCity": null,
+   "durationDays": 7,
+   "travelMonth": "April",
+   "budget": null,
+   "partySize": 2,
+   "pace": null,
+   "interests": [
+    "temples",
+    "gardens"
+   ],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 149,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 2406,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 2254,
+     "summary": "Kyoto \u2192 Kyoto, Japan"
+    }
+   },
+   {
+    "t": 2406,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Kyoto",
+      "destinationCity": null,
+      "durationDays": 7,
+      "travelMonth": "April",
+      "budget": null,
+      "partySize": 2,
+      "pace": null,
+      "interests": [
+       "temples",
+       "gardens"
+      ],
+      "constraints": []
+     },
+     "place": {
+      "name": "Kyoto",
+      "country": "Japan",
+      "countryCode": "JP",
+      "admin1": "Kyoto",
+      "latitude": 35.02107,
+      "longitude": 135.75385,
+      "timezone": "Asia/Tokyo",
+      "population": 1463723
+     },
+     "alternatives": []
+    }
+   },
+   {
+    "t": 2406,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 2406,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 2406,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 2406,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 4789,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 2372,
+     "summary": "6 dishes"
+    }
+   },
+   {
+    "t": 5572,
+    "e": {
+     "type": "agent:failed",
+     "agent": "places",
+     "ms": 3143,
+     "reason": "Something went wrong while building the plan. Try again."
+    }
+   },
+   {
+    "t": 6903,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 4445,
+     "summary": "Kyoto guide"
+    }
+   },
+   {
+    "t": 12403,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 10000,
+     "summary": "no data"
+    }
+   },
+   {
+    "t": 12403,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "composer",
+     "reason": "no places to arrange"
+    }
+   },
+   {
+    "t": 12403,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "critic",
+     "reason": "no itinerary to review"
+    }
+   },
+   {
+    "t": 12403,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Kyoto",
+       "destinationCity": null,
+       "durationDays": 7,
+       "travelMonth": "April",
+       "budget": null,
+       "partySize": 2,
+       "pace": null,
+       "interests": [
+        "temples",
+        "gardens"
+       ],
+       "constraints": []
+      },
+      "place": {
+       "name": "Kyoto",
+       "country": "Japan",
+       "countryCode": "JP",
+       "admin1": "Kyoto",
+       "latitude": 35.02107,
+       "longitude": 135.75385,
+       "timezone": "Asia/Tokyo",
+       "population": 1463723
+      },
+      "alternatives": [],
+      "destination": {
+       "overview": "Kyoto was Japan\u2019s capital and the Emperor\u2019s residence from 794 to 1868. Visitors come for its unusually large collection of palaces, temples, shrines and prewar townhouses; many of its temples and parks lie around the modern, sprawling city center.",
+       "gettingAround": "Kyoto\u2019s public transport is useful because attractions are spread around the city\u2019s outskirts. Visitors can travel by subway, city buses and public or private trains; an ICOCA card works across these networks, and a Kyoto Sightseeing Card covers subway and city-bus travel.",
+       "getIn": "Kyoto has no airport of its own and is served by Osaka\u2019s Kansai International and Itami airports. From Kansai International, the JR West Haruka limited express takes about 75\u201380 minutes to Kyoto.",
+       "bestTime": null,
+       "activities": [
+        {
+         "name": "Funaoka Onsen",
+         "description": "Funaoka Onsen is one of the oldest public bath houses in Kyoto still in operation.",
+         "url": "http://funaokaonsen.net/index.html"
+        },
+        {
+         "name": "Toei Kyoto Studio Park",
+         "description": "Toei Kyoto Studio Park is an active film studio which continues to be used for the filming of period dramas.",
+         "url": "http://www.toei-eigamura.com/"
+        }
+       ],
+       "safety": null,
+       "etiquette": null,
+       "source": {
+        "title": "Kyoto",
+        "url": "https://en.wikivoyage.org/wiki/Kyoto"
+       }
+      },
+      "climate": null,
+      "climateYear": null,
+      "places": [],
+      "food": {
+       "dishes": [
+        "Matcha ice cream",
+        "Yatsuhashi",
+        "Nama-yatsuhashi (raw yatsuhashi)",
+        "Hamo with ume as sushi",
+        "Sh\u014djin ry\u014dri (vegan temple cuisine)",
+        "Kyoto sake"
+       ],
+       "advice": "For an elaborate kaiseki dinner, reserve well in advance: many establishments do not accept reservations directly from foreigners, and fine-dining places often require cash. Ryokan stays commonly include kaiseki dinners; for a quick meal near Kyoto Station, restaurants are on the 10th and 11th floors of Isetan.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Kyoto",
+        "url": "https://en.wikivoyage.org/wiki/Kyoto"
+       }
+      },
+      "itinerary": null,
+      "critique": null,
+      "missing": [
+       "budget"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "brief": {
+   "destination": "Rome",
+   "destinationCity": null,
+   "durationDays": 3,
+   "travelMonth": null,
+   "budget": null,
+   "partySize": null,
+   "pace": null,
+   "interests": [],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 134,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 1845,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 1712,
+     "summary": "Rome \u2192 Rome, Italy"
+    }
+   },
+   {
+    "t": 1845,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Rome",
+      "destinationCity": null,
+      "durationDays": 3,
+      "travelMonth": null,
+      "budget": null,
+      "partySize": null,
+      "pace": null,
+      "interests": [],
+      "constraints": []
+     },
+     "place": {
+      "name": "Rome",
+      "country": "Italy",
+      "countryCode": "IT",
+      "admin1": "Lazio",
+      "latitude": 41.89193,
+      "longitude": 12.51133,
+      "timezone": "Europe/Rome",
+      "population": 2318895
+     },
+     "alternatives": []
+    }
+   },
+   {
+    "t": 1845,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 1845,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 1845,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 1845,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 2500,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 621,
+     "summary": "12-month outlook"
+    }
+   },
+   {
+    "t": 4383,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 2526,
+     "summary": "6 dishes"
+    }
+   },
+   {
+    "t": 4471,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 2615,
+     "summary": "Rome guide"
+    }
+   },
+   {
+    "t": 4764,
+    "e": {
+     "type": "agent:failed",
+     "agent": "places",
+     "ms": 2905,
+     "reason": "Something went wrong while building the plan. Try again."
+    }
+   },
+   {
+    "t": 4766,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "composer",
+     "reason": "no places to arrange"
+    }
+   },
+   {
+    "t": 4766,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "critic",
+     "reason": "no itinerary to review"
+    }
+   },
+   {
+    "t": 4766,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Rome",
+       "destinationCity": null,
+       "durationDays": 3,
+       "travelMonth": null,
+       "budget": null,
+       "partySize": null,
+       "pace": null,
+       "interests": [],
+       "constraints": []
+      },
+      "place": {
+       "name": "Rome",
+       "country": "Italy",
+       "countryCode": "IT",
+       "admin1": "Lazio",
+       "latitude": 41.89193,
+       "longitude": 12.51133,
+       "timezone": "Europe/Rome",
+       "population": 2318895
+      },
+      "alternatives": [],
+      "destination": {
+       "overview": "Rome is Italy\u2019s capital, a city of about 2.7 million people and the former centre of the Roman Empire. Its UNESCO-listed historic centre combines ancient ruins and monuments with churches, palaces, fountains, medieval lanes and the Vatican City; visitors also come for its shopping and nightlife.",
+       "gettingAround": "",
+       "getIn": "Most visitors arrive at Leonardo da Vinci\u2013Fiumicino Airport (FCO). Roma Termini is about 30 minutes away by the Leonardo Express; coaches take up to an hour, and regional trains are cheaper but do not stop at Termini.",
+       "bestTime": "Many residents shut up shop for two weeks in August.",
+       "activities": [
+        {
+         "name": "Estate Romana Festival",
+         "description": "From late June through early September offers various musical events of jazz, rock, and classical music, and film, sport, theater and children\u2019s fun.",
+         "url": "http://www.estateromana.comune.roma.it/"
+        },
+        {
+         "name": "White Night (Notte Bianca)",
+         "description": "In early to mid-September, various events until dawn, plus shops and restaurants, museums stay open while the Roman Notte Bianca stages music, dance and theater events.",
+         "url": "http://lanottebianca.it/?pagina=homepage_en&Nascosto=&IdLingua=2"
+        },
+        {
+         "name": "Opera at Caracalla",
+         "description": "If you are in Rome during summertime don\u2019t miss the chance to experience a lyric opera in the truly unique setting of the Caracalla Baths.",
+         "url": "http://operaroma.it"
+        },
+        {
+         "name": "Festa dell'Unit\u00e0",
+         "description": "This is a traditional popular festival, once organised by the Italian Communist Party to promote its official newspaper l'Unit\u00e0 (\"Unity\"), and nowadays kept by the Democratic Party.",
+         "url": null
+        }
+       ],
+       "safety": "Tourists are often targeted by scams and pickpockets, and rape cases have been reported around Roma Termini, especially at night.",
+       "etiquette": "If you bump someone with your luggage or shoulder, say \u201cMi scusi\u201d (\u201csorry\u201d); pushing ahead is considered bad behaviour.",
+       "source": {
+        "title": "Rome",
+        "url": "https://en.wikivoyage.org/wiki/Rome"
+       }
+      },
+      "climate": null,
+      "climateYear": {
+       "January": {
+        "month": "January",
+        "yearsSampled": 5,
+        "avgHighC": 12.9,
+        "avgLowC": 4.5,
+        "avgPrecipitationMm": 76,
+        "rainyDayFraction": 0.33,
+        "recordHighC": 17.8,
+        "recordLowC": -2.2,
+        "avgWindKph": 16.3,
+        "peakWindKph": 35.5
+       },
+       "February": {
+        "month": "February",
+        "yearsSampled": 5,
+        "avgHighC": 15,
+        "avgLowC": 5,
+        "avgPrecipitationMm": 67,
+        "rainyDayFraction": 0.24,
+        "recordHighC": 20.4,
+        "recordLowC": -1.9,
+        "avgWindKph": 14.3,
+        "peakWindKph": 39.6
+       },
+       "March": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 16.7,
+        "avgLowC": 6.6,
+        "avgPrecipitationMm": 98,
+        "rainyDayFraction": 0.32,
+        "recordHighC": 24.4,
+        "recordLowC": -0.8,
+        "avgWindKph": 16.8,
+        "peakWindKph": 36
+       },
+       "April": {
+        "month": "April",
+        "yearsSampled": 5,
+        "avgHighC": 19.4,
+        "avgLowC": 8.6,
+        "avgPrecipitationMm": 64,
+        "rainyDayFraction": 0.35,
+        "recordHighC": 27.6,
+        "recordLowC": -0.1,
+        "avgWindKph": 16.7,
+        "peakWindKph": 32.6
+       },
+       "May": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 23.9,
+        "avgLowC": 13.3,
+        "avgPrecipitationMm": 83,
+        "rainyDayFraction": 0.37,
+        "recordHighC": 35.1,
+        "recordLowC": 7.9,
+        "avgWindKph": 15.9,
+        "peakWindKph": 31.7
+       },
+       "June": {
+        "month": "June",
+        "yearsSampled": 5,
+        "avgHighC": 30.9,
+        "avgLowC": 18.6,
+        "avgPrecipitationMm": 38,
+        "rainyDayFraction": 0.18,
+        "recordHighC": 39.9,
+        "recordLowC": 12.1,
+        "avgWindKph": 16.4,
+        "peakWindKph": 30.3
+       },
+       "July": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 34,
+        "avgLowC": 21.6,
+        "avgPrecipitationMm": 18,
+        "rainyDayFraction": 0.1,
+        "recordHighC": 40.1,
+        "recordLowC": 17,
+        "avgWindKph": 18.2,
+        "peakWindKph": 31.4
+       },
+       "August": {
+        "month": "August",
+        "yearsSampled": 5,
+        "avgHighC": 33,
+        "avgLowC": 21.3,
+        "avgPrecipitationMm": 45,
+        "rainyDayFraction": 0.22,
+        "recordHighC": 38.9,
+        "recordLowC": 14.5,
+        "avgWindKph": 16.8,
+        "peakWindKph": 33.1
+       },
+       "September": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 28,
+        "avgLowC": 17.4,
+        "avgPrecipitationMm": 104,
+        "rainyDayFraction": 0.27,
+        "recordHighC": 34.4,
+        "recordLowC": 10.1,
+        "avgWindKph": 15.7,
+        "peakWindKph": 38.9
+       },
+       "October": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 23.5,
+        "avgLowC": 13.6,
+        "avgPrecipitationMm": 80,
+        "rainyDayFraction": 0.32,
+        "recordHighC": 31.9,
+        "recordLowC": 6.8,
+        "avgWindKph": 14.8,
+        "peakWindKph": 37.3
+       },
+       "November": {
+        "month": "November",
+        "yearsSampled": 5,
+        "avgHighC": 17.6,
+        "avgLowC": 8.9,
+        "avgPrecipitationMm": 151,
+        "rainyDayFraction": 0.41,
+        "recordHighC": 25.3,
+        "recordLowC": 1.4,
+        "avgWindKph": 15.2,
+        "peakWindKph": 42.4
+       },
+       "December": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 14,
+        "avgLowC": 5.7,
+        "avgPrecipitationMm": 104,
+        "rainyDayFraction": 0.3,
+        "recordHighC": 20.5,
+        "recordLowC": 0.1,
+        "avgWindKph": 14.3,
+        "peakWindKph": 32.9
+       }
+      },
+      "places": [],
+      "food": {
+       "dishes": [
+        "Baccal\u00e0 (battered salt cod)",
+        "Roman thin-crust pizza",
+        "Pizza al taglio",
+        "Gelato",
+        "Caff\u00e8 latte",
+        "Espresso macchiato"
+       ],
+       "advice": "For an affordable, authentic meal, look beyond tourist areas to residential neighbourhoods; many pizza restaurants serve pizza only in the evening. Pizza al taglio is sold by weight, while gelato is paid for before choosing flavours, and sitting inside usually costs extra.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Rome",
+        "url": "https://en.wikivoyage.org/wiki/Rome"
+       }
+      },
+      "itinerary": null,
+      "critique": null,
+      "missing": [
+       "travelMonth",
+       "budget"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "brief": {
+   "destination": "Paris",
+   "destinationCity": null,
+   "durationDays": 4,
+   "travelMonth": "October",
+   "budget": {
+    "amount": 2000,
+    "currency": "USD"
+   },
+   "partySize": null,
+   "pace": "packed",
+   "interests": [],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 160,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 1706,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 1555,
+     "summary": "Paris \u2192 Paris, France"
+    }
+   },
+   {
+    "t": 1706,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Paris",
+      "destinationCity": null,
+      "durationDays": 4,
+      "travelMonth": "October",
+      "budget": {
+       "amount": 2000,
+       "currency": "USD"
+      },
+      "partySize": null,
+      "pace": "packed",
+      "interests": [],
+      "constraints": []
+     },
+     "place": {
+      "name": "Paris",
+      "country": "France",
+      "countryCode": "FR",
+      "admin1": "\u00cele-de-France Region",
+      "latitude": 48.85341,
+      "longitude": 2.3488,
+      "timezone": "Europe/Paris",
+      "population": 2138551
+     },
+     "alternatives": []
+    }
+   },
+   {
+    "t": 1707,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 1707,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 1707,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 1707,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 3637,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 1886,
+     "summary": "5 dishes"
+    }
+   },
+   {
+    "t": 3760,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 2041,
+     "summary": "17.6/9.7C in October"
+    }
+   },
+   {
+    "t": 4328,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 2605,
+     "summary": "Paris guide"
+    }
+   },
+   {
+    "t": 6843,
+    "e": {
+     "type": "agent:done",
+     "agent": "places",
+     "ms": 5132,
+     "summary": "16 places"
+    }
+   },
+   {
+    "t": 6843,
+    "e": {
+     "type": "agent:start",
+     "agent": "composer"
+    }
+   },
+   {
+    "t": 8409,
+    "e": {
+     "type": "agent:done",
+     "agent": "composer",
+     "ms": 1567,
+     "summary": "4 days, 23km"
+    }
+   },
+   {
+    "t": 8409,
+    "e": {
+     "type": "agent:start",
+     "agent": "critic"
+    }
+   },
+   {
+    "t": 10204,
+    "e": {
+     "type": "agent:done",
+     "agent": "critic",
+     "ms": 1705,
+     "summary": "approved, 0 note(s)"
+    }
+   },
+   {
+    "t": 10204,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Paris",
+       "destinationCity": null,
+       "durationDays": 4,
+       "travelMonth": "October",
+       "budget": {
+        "amount": 2000,
+        "currency": "USD"
+       },
+       "partySize": null,
+       "pace": "packed",
+       "interests": [],
+       "constraints": []
+      },
+      "place": {
+       "name": "Paris",
+       "country": "France",
+       "countryCode": "FR",
+       "admin1": "\u00cele-de-France Region",
+       "latitude": 48.85341,
+       "longitude": 2.3488,
+       "timezone": "Europe/Paris",
+       "population": 2138551
+      },
+      "alternatives": [],
+      "destination": {
+       "overview": "Paris is France\u2019s capital on the River Seine and a major centre for culture, art, fashion, food and design. Visitors come for landmarks such as the Eiffel Tower, the Louvre and Notre-Dame, as well as its historic riverbanks, fashion houses and restaurants.",
+       "gettingAround": "The M\u00e9tro and RER are the main ways to travel around Paris, complemented by Transilien trains, trams and buses.",
+       "getIn": "The main airport is Charles de Gaulle, north of the city. RER line B connects it to central Paris; a full-fare single ticket costs \u20ac14, and trains run about every 10 minutes.",
+       "bestTime": null,
+       "activities": [
+        {
+         "name": "Paris By Scooter",
+         "description": "All Vespa scooter rentals and Paris guided City tours include the collect and picked up from, your hotel in Paris.",
+         "url": "http://parisbyscooter.com/"
+        },
+        {
+         "name": "French Open",
+         "description": "One of the four tennis Grand Slam tournaments.",
+         "url": null
+        },
+        {
+         "name": "Stade de France",
+         "description": "France's national stadium has a capacity of 81,338, and hosts concerts and various events.",
+         "url": null
+        },
+        {
+         "name": "Maison Europ\u00e9ene de la Photographie",
+         "description": "Important center for contemporary photography with a large exposition area having three or four major expositions per year dedicated to contemporary photography.",
+         "url": "https://www.mep-fr.org/english/"
+        },
+        {
+         "name": "Better Paris Photos",
+         "description": "Better Paris Photos offers instructional tours and workshops that combine hands-on learning of essential photographic techniques with guiding to, and commentary about, the most photogenic spots of\u2026",
+         "url": "http://www.betterparisphotos.com/tours"
+        },
+        {
+         "name": "Le Foodist",
+         "description": "In the Latin Quarter, Le Foodist is an cooking school that offers French Cooking, Pastry and Baking Classes, Wine Tastings initiations, Food Tours and Hosted Gastronomic Dinners.",
+         "url": "http://www.lefoodist.com/"
+        },
+        {
+         "name": "Le Cordon Bleu Paris",
+         "description": "Offering both long-term professional programs as well as short term hourly sessions, Le Cordon Bleu is one of the most famous culinary schools located in the heart of Paris.",
+         "url": "https://www.cordonbleu.edu/paris/home/en"
+        },
+        {
+         "name": "La Cuisine Paris",
+         "description": "La Cuisine Paris is an English-friendly culinary school located in the heart of Paris, right on the Seine that offers expert teaching of the essential techniques of cuisine fran\u00e7aise.",
+         "url": "http://lacuisineparis.com/"
+        }
+       ],
+       "safety": "Pickpocketing and scams are common; take particular care with cash at ATMs, and be more alert at night in some areas, including parts of the 18th, 19th and 20th arrondissements.",
+       "etiquette": "Use basic courtesies such as saying \u201cBonjour\u201d when entering a shop and \u201cExcusez-moi\u201d to get someone\u2019s attention; use \u201cvous\u201d with people you do not know.",
+       "source": {
+        "title": "Paris",
+        "url": "https://en.wikivoyage.org/wiki/Paris"
+       }
+      },
+      "climate": {
+       "normals": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 17.6,
+        "avgLowC": 9.7,
+        "avgPrecipitationMm": 85,
+        "rainyDayFraction": 0.41,
+        "recordHighC": 27,
+        "recordLowC": 3,
+        "avgWindKph": 18.9,
+        "peakWindKph": 50.7
+       },
+       "year": {
+        "January": {
+         "month": "January",
+         "yearsSampled": 5,
+         "avgHighC": 7.1,
+         "avgLowC": 1.6,
+         "avgPrecipitationMm": 82,
+         "rainyDayFraction": 0.39,
+         "recordHighC": 15.3,
+         "recordLowC": -5.6,
+         "avgWindKph": 20.6,
+         "peakWindKph": 43.7
+        },
+        "February": {
+         "month": "February",
+         "yearsSampled": 5,
+         "avgHighC": 9.8,
+         "avgLowC": 3.1,
+         "avgPrecipitationMm": 47,
+         "rainyDayFraction": 0.33,
+         "recordHighC": 18.4,
+         "recordLowC": -6,
+         "avgWindKph": 20,
+         "peakWindKph": 48.2
+        },
+        "March": {
+         "month": "March",
+         "yearsSampled": 5,
+         "avgHighC": 12.9,
+         "avgLowC": 4.1,
+         "avgPrecipitationMm": 60,
+         "rainyDayFraction": 0.4,
+         "recordHighC": 23.5,
+         "recordLowC": -3.5,
+         "avgWindKph": 18.9,
+         "peakWindKph": 42.6
+        },
+        "April": {
+         "month": "April",
+         "yearsSampled": 5,
+         "avgHighC": 15.4,
+         "avgLowC": 5.7,
+         "avgPrecipitationMm": 57,
+         "rainyDayFraction": 0.34,
+         "recordHighC": 29,
+         "recordLowC": -2.2,
+         "avgWindKph": 19,
+         "peakWindKph": 39.8
+        },
+        "May": {
+         "month": "May",
+         "yearsSampled": 5,
+         "avgHighC": 19.3,
+         "avgLowC": 9.8,
+         "avgPrecipitationMm": 76,
+         "rainyDayFraction": 0.41,
+         "recordHighC": 29.9,
+         "recordLowC": 3.2,
+         "avgWindKph": 18.4,
+         "peakWindKph": 35
+        },
+        "June": {
+         "month": "June",
+         "yearsSampled": 5,
+         "avgHighC": 24.3,
+         "avgLowC": 14,
+         "avgPrecipitationMm": 82,
+         "rainyDayFraction": 0.38,
+         "recordHighC": 35.8,
+         "recordLowC": 6.3,
+         "avgWindKph": 16.6,
+         "peakWindKph": 30.5
+        },
+        "July": {
+         "month": "July",
+         "yearsSampled": 5,
+         "avgHighC": 24.9,
+         "avgLowC": 15.1,
+         "avgPrecipitationMm": 89,
+         "rainyDayFraction": 0.36,
+         "recordHighC": 38.9,
+         "recordLowC": 10.1,
+         "avgWindKph": 17.1,
+         "peakWindKph": 34.8
+        },
+        "August": {
+         "month": "August",
+         "yearsSampled": 5,
+         "avgHighC": 25.1,
+         "avgLowC": 15.2,
+         "avgPrecipitationMm": 69,
+         "rainyDayFraction": 0.3,
+         "recordHighC": 35,
+         "recordLowC": 10.4,
+         "avgWindKph": 16.4,
+         "peakWindKph": 44.3
+        },
+        "September": {
+         "month": "September",
+         "yearsSampled": 5,
+         "avgHighC": 21.6,
+         "avgLowC": 12.6,
+         "avgPrecipitationMm": 78,
+         "rainyDayFraction": 0.38,
+         "recordHighC": 33.7,
+         "recordLowC": 4.4,
+         "avgWindKph": 16.9,
+         "peakWindKph": 34
+        },
+        "October": {
+         "month": "October",
+         "yearsSampled": 5,
+         "avgHighC": 17.6,
+         "avgLowC": 9.7,
+         "avgPrecipitationMm": 85,
+         "rainyDayFraction": 0.41,
+         "recordHighC": 27,
+         "recordLowC": 3,
+         "avgWindKph": 18.9,
+         "peakWindKph": 50.7
+        },
+        "November": {
+         "month": "November",
+         "yearsSampled": 5,
+         "avgHighC": 11.2,
+         "avgLowC": 5.5,
+         "avgPrecipitationMm": 73,
+         "rainyDayFraction": 0.43,
+         "recordHighC": 18.5,
+         "recordLowC": -2.5,
+         "avgWindKph": 19.1,
+         "peakWindKph": 47.3
+        },
+        "December": {
+         "month": "December",
+         "yearsSampled": 5,
+         "avgHighC": 8.6,
+         "avgLowC": 3.7,
+         "avgPrecipitationMm": 70,
+         "rainyDayFraction": 0.37,
+         "recordHighC": 15.9,
+         "recordLowC": -5.5,
+         "avgWindKph": 19.1,
+         "peakWindKph": 38.3
+        }
+       },
+       "summary": "October in Paris is generally mild, with daytime highs around 17.6C and cooler nights near 9.7C. Rain is fairly frequent, so sightseeing may include some wet days.",
+       "packing": [
+        "A light-to-medium jacket for evenings near 9.7C.",
+        "Layers for mild afternoons around 17.6C.",
+        "A compact umbrella or rain jacket, as 41% of days have meaningful rain.",
+        "Comfortable shoes suitable for wet streets."
+       ],
+       "caution": "Meaningful rain falls on 41% of days, so plan for wet weather on a substantial share of your sightseeing days.",
+       "comfortRating": 3
+      },
+      "climateYear": {
+       "January": {
+        "month": "January",
+        "yearsSampled": 5,
+        "avgHighC": 7.1,
+        "avgLowC": 1.6,
+        "avgPrecipitationMm": 82,
+        "rainyDayFraction": 0.39,
+        "recordHighC": 15.3,
+        "recordLowC": -5.6,
+        "avgWindKph": 20.6,
+        "peakWindKph": 43.7
+       },
+       "February": {
+        "month": "February",
+        "yearsSampled": 5,
+        "avgHighC": 9.8,
+        "avgLowC": 3.1,
+        "avgPrecipitationMm": 47,
+        "rainyDayFraction": 0.33,
+        "recordHighC": 18.4,
+        "recordLowC": -6,
+        "avgWindKph": 20,
+        "peakWindKph": 48.2
+       },
+       "March": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 12.9,
+        "avgLowC": 4.1,
+        "avgPrecipitationMm": 60,
+        "rainyDayFraction": 0.4,
+        "recordHighC": 23.5,
+        "recordLowC": -3.5,
+        "avgWindKph": 18.9,
+        "peakWindKph": 42.6
+       },
+       "April": {
+        "month": "April",
+        "yearsSampled": 5,
+        "avgHighC": 15.4,
+        "avgLowC": 5.7,
+        "avgPrecipitationMm": 57,
+        "rainyDayFraction": 0.34,
+        "recordHighC": 29,
+        "recordLowC": -2.2,
+        "avgWindKph": 19,
+        "peakWindKph": 39.8
+       },
+       "May": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 19.3,
+        "avgLowC": 9.8,
+        "avgPrecipitationMm": 76,
+        "rainyDayFraction": 0.41,
+        "recordHighC": 29.9,
+        "recordLowC": 3.2,
+        "avgWindKph": 18.4,
+        "peakWindKph": 35
+       },
+       "June": {
+        "month": "June",
+        "yearsSampled": 5,
+        "avgHighC": 24.3,
+        "avgLowC": 14,
+        "avgPrecipitationMm": 82,
+        "rainyDayFraction": 0.38,
+        "recordHighC": 35.8,
+        "recordLowC": 6.3,
+        "avgWindKph": 16.6,
+        "peakWindKph": 30.5
+       },
+       "July": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 24.9,
+        "avgLowC": 15.1,
+        "avgPrecipitationMm": 89,
+        "rainyDayFraction": 0.36,
+        "recordHighC": 38.9,
+        "recordLowC": 10.1,
+        "avgWindKph": 17.1,
+        "peakWindKph": 34.8
+       },
+       "August": {
+        "month": "August",
+        "yearsSampled": 5,
+        "avgHighC": 25.1,
+        "avgLowC": 15.2,
+        "avgPrecipitationMm": 69,
+        "rainyDayFraction": 0.3,
+        "recordHighC": 35,
+        "recordLowC": 10.4,
+        "avgWindKph": 16.4,
+        "peakWindKph": 44.3
+       },
+       "September": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 21.6,
+        "avgLowC": 12.6,
+        "avgPrecipitationMm": 78,
+        "rainyDayFraction": 0.38,
+        "recordHighC": 33.7,
+        "recordLowC": 4.4,
+        "avgWindKph": 16.9,
+        "peakWindKph": 34
+       },
+       "October": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 17.6,
+        "avgLowC": 9.7,
+        "avgPrecipitationMm": 85,
+        "rainyDayFraction": 0.41,
+        "recordHighC": 27,
+        "recordLowC": 3,
+        "avgWindKph": 18.9,
+        "peakWindKph": 50.7
+       },
+       "November": {
+        "month": "November",
+        "yearsSampled": 5,
+        "avgHighC": 11.2,
+        "avgLowC": 5.5,
+        "avgPrecipitationMm": 73,
+        "rainyDayFraction": 0.43,
+        "recordHighC": 18.5,
+        "recordLowC": -2.5,
+        "avgWindKph": 19.1,
+        "peakWindKph": 47.3
+       },
+       "December": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 8.6,
+        "avgLowC": 3.7,
+        "avgPrecipitationMm": 70,
+        "rainyDayFraction": 0.37,
+        "recordHighC": 15.9,
+        "recordLowC": -5.5,
+        "avgWindKph": 19.1,
+        "peakWindKph": 38.3
+       }
+      },
+      "places": [
+       {
+        "title": "Eiffel Tower",
+        "latitude": 48.858,
+        "longitude": 2.2953,
+        "distanceM": 3947,
+        "viewsPerDay": null,
+        "summary": "No other monument better symbolizes Paris.",
+        "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tour%20Eiffel%20Wikimedia%20Commons.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": "Eiffel Tower",
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Arc de Triomphe de l'\u00c9toile",
+        "latitude": 48.8738,
+        "longitude": 2.295,
+        "distanceM": 4542,
+        "viewsPerDay": null,
+        "summary": "The Arc de Triomphe exudes grandeur and offers a central view of the city.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Arc%20de%20Triomphe%20de%20l'%C3%89toile%20in%20July%202011.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Champs-\u00c9lys\u00e9es",
+        "latitude": 48.86967,
+        "longitude": 2.30786,
+        "distanceM": 3498,
+        "viewsPerDay": null,
+        "summary": "Widely regarded to be one of the most recognizable avenues in the world",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Champs-%C3%89lys%C3%A9es%20from%20the%20Arc%20de%20Triomphe.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Notre Dame Cathedral",
+        "latitude": 48.853,
+        "longitude": 2.3498,
+        "distanceM": 86,
+        "viewsPerDay": null,
+        "summary": "Impressive Gothic cathedral that was the inspiration for Victor Hugo's novel The Hunchback of Notre Dame.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": null,
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Sacr\u00e9 Coeur",
+        "latitude": 48.886694,
+        "longitude": 2.343,
+        "distanceM": 3725,
+        "viewsPerDay": null,
+        "summary": "A church perched on top of the highest point in Paris. Behind the church is the artists' area, in front are spectacular views of the whole city.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sacre%20Coeur%20Parijs.JPG?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Opera Garnier",
+        "latitude": 48.871944,
+        "longitude": 2.331667,
+        "distanceM": 2412,
+        "viewsPerDay": null,
+        "summary": "Masterpiece of theatre architecture of the 19th century built by Charles Garnier and inaugurated in 1875 housing the Paris Opera since it was founded by Louis XIV.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Opera%20full%20frontal%20architecture%2C%20May%202009.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Catacombes de Paris",
+        "latitude": 48.83397,
+        "longitude": 2.33245,
+        "distanceM": 2471,
+        "viewsPerDay": null,
+        "summary": "Used to store the exhumed bones from the overflowing Paris cemetery. The bones of more than 6 million bodies lie here.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Catacombes%20de%20Paris.JPG?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Grande Arche de la D\u00e9fense",
+        "latitude": 48.892778,
+        "longitude": 2.235833,
+        "distanceM": 9350,
+        "viewsPerDay": null,
+        "summary": "A modern office-building variant of the Arc de Triomphe.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris%20-%20Blick%20vom%20gro%C3%9Fen%20Triumphbogen.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Panth\u00e9on",
+        "latitude": 48.846111,
+        "longitude": 2.345833,
+        "distanceM": 840,
+        "viewsPerDay": null,
+        "summary": "Underneath, the final resting place for the great heroes of the French Republic including Voltaire, Victor Hugo, and Marie Sk\u0142odowska-Curie; above, a marvellous view of the city.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panth%C3%A9on%20Paris%202.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "P\u00e8re-Lachaise Cemetery",
+        "latitude": 48.861944,
+        "longitude": 2.394167,
+        "distanceM": 3452,
+        "viewsPerDay": null,
+        "summary": "Unlike any cemetery in the world. Ornate grave stones, monuments set among tree lined lanes. See the graves of Jim Morrison, Oscar Wilde, and Fr\u00e9d\u00e9ric Chopin, among many others.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A8re-Lachaise%20-%20entr%C3%A9e%20principale%2001.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Sainte-Chapelle",
+        "latitude": 48.855369,
+        "longitude": 2.345028,
+        "distanceM": 352,
+        "viewsPerDay": null,
+        "summary": "Exquisite stained glass chapel. More beautiful interior than the gloomy Notre Dame Cathedral.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sainte%20chapelle%20superior.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "The Louvre",
+        "latitude": 48.861089,
+        "longitude": 2.33575,
+        "distanceM": 1281,
+        "viewsPerDay": null,
+        "summary": "One of the finest museums in the world of art and culture. Home of the Mona Lisa and innumerable others. Enormous building and collection, plan at least two visits..",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cour%20Napol%C3%A9on%20at%20night%20-%20Louvre.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Mus\u00e9e d'Orsay",
+        "latitude": 48.86,
+        "longitude": 2.326389,
+        "distanceM": 1796,
+        "viewsPerDay": null,
+        "summary": "Incredible collection housed in a former railway station. Works by the great artists of the 19th century (1848-1914) including Monet's \"Blue Water Lilies, Renoir's \"Bal du moulin de la Galette\", van Gogh's \"Bedroom in Arles\", Whistler's \"The Artists Mother\", etc.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/MuseeOrsay%2020070324.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Rodin Museum",
+        "latitude": 48.855356,
+        "longitude": 2.315819,
+        "distanceM": 2423,
+        "viewsPerDay": null,
+        "summary": "Collection and archives dedicated to the sculptor Auguste Rodin, in a charming home with garden.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Musee%20Rodin.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Picasso Museum",
+        "latitude": 48.859731,
+        "longitude": 2.362439,
+        "distanceM": 1221,
+        "viewsPerDay": null,
+        "summary": "Contains the master's own collection.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%B4tel%20Sal%C3%A9.JPG?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Mus\u00e9e Marmottan-Monet",
+        "latitude": 48.859361,
+        "longitude": 2.2675,
+        "distanceM": 5985,
+        "viewsPerDay": null,
+        "summary": "Over 300 paintings of Claude Monet. Also, the works of Berthe Morisot, Edgar Degas, \u00c9douard Manet and Pierre-Auguste Renoir. \"Impression Soleil Levant\" by Monet is on display.",
+        "url": "https://en.wikivoyage.org/wiki/Paris",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20Marmottan%20Paris.JPG?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       }
+      ],
+      "food": {
+       "dishes": [
+        "Croissants",
+        "Panino",
+        "Cr\u00eape",
+        "Felafel pita",
+        "Take-out Chinese"
+       ],
+       "advice": "For budget meals, try a walking lunch from a food stand or inexpensive caf\u00e9; for dinner, consider a \u20ac20\u201340 prix-fixe menu. Research restaurants and get personal recommendations rather than choosing at random, and book trendy places well in advance; lunch is usually easier and less expensive to reserve.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Paris",
+        "url": "https://en.wikivoyage.org/wiki/Paris"
+       }
+      },
+      "itinerary": {
+       "days": [
+        {
+         "day": 1,
+         "title": "Paris day 1",
+         "note": "",
+         "places": [
+          {
+           "title": "P\u00e8re-Lachaise Cemetery",
+           "latitude": 48.861944,
+           "longitude": 2.394167,
+           "distanceM": 3452,
+           "viewsPerDay": null,
+           "summary": "Unlike any cemetery in the world. Ornate grave stones, monuments set among tree lined lanes. See the graves of Jim Morrison, Oscar Wilde, and Fr\u00e9d\u00e9ric Chopin, among many others.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A8re-Lachaise%20-%20entr%C3%A9e%20principale%2001.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Picasso Museum",
+           "latitude": 48.859731,
+           "longitude": 2.362439,
+           "distanceM": 1221,
+           "viewsPerDay": null,
+           "summary": "Contains the master's own collection.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%B4tel%20Sal%C3%A9.JPG?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Notre Dame Cathedral",
+           "latitude": 48.853,
+           "longitude": 2.3498,
+           "distanceM": 86,
+           "viewsPerDay": null,
+           "summary": "Impressive Gothic cathedral that was the inspiration for Victor Hugo's novel The Hunchback of Notre Dame.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": null,
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Sainte-Chapelle",
+           "latitude": 48.855369,
+           "longitude": 2.345028,
+           "distanceM": 352,
+           "viewsPerDay": null,
+           "summary": "Exquisite stained glass chapel. More beautiful interior than the gloomy Notre Dame Cathedral.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sainte%20chapelle%20superior.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          }
+         ],
+         "travelKm": 4
+        },
+        {
+         "day": 2,
+         "title": "Paris day 2",
+         "note": "",
+         "places": [
+          {
+           "title": "Catacombes de Paris",
+           "latitude": 48.83397,
+           "longitude": 2.33245,
+           "distanceM": 2471,
+           "viewsPerDay": null,
+           "summary": "Used to store the exhumed bones from the overflowing Paris cemetery. The bones of more than 6 million bodies lie here.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Catacombes%20de%20Paris.JPG?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Panth\u00e9on",
+           "latitude": 48.846111,
+           "longitude": 2.345833,
+           "distanceM": 840,
+           "viewsPerDay": null,
+           "summary": "Underneath, the final resting place for the great heroes of the French Republic including Voltaire, Victor Hugo, and Marie Sk\u0142odowska-Curie; above, a marvellous view of the city.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panth%C3%A9on%20Paris%202.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Rodin Museum",
+           "latitude": 48.855356,
+           "longitude": 2.315819,
+           "distanceM": 2423,
+           "viewsPerDay": null,
+           "summary": "Collection and archives dedicated to the sculptor Auguste Rodin, in a charming home with garden.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Musee%20Rodin.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Mus\u00e9e d'Orsay",
+           "latitude": 48.86,
+           "longitude": 2.326389,
+           "distanceM": 1796,
+           "viewsPerDay": null,
+           "summary": "Incredible collection housed in a former railway station. Works by the great artists of the 19th century (1848-1914) including Monet's \"Blue Water Lilies, Renoir's \"Bal du moulin de la Galette\", van Gogh's \"Bedroom in Arles\", Whistler's \"The Artists Mother\", etc.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/MuseeOrsay%2020070324.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          }
+         ],
+         "travelKm": 5
+        },
+        {
+         "day": 3,
+         "title": "Paris day 3",
+         "note": "",
+         "places": [
+          {
+           "title": "Sacr\u00e9 Coeur",
+           "latitude": 48.886694,
+           "longitude": 2.343,
+           "distanceM": 3725,
+           "viewsPerDay": null,
+           "summary": "A church perched on top of the highest point in Paris. Behind the church is the artists' area, in front are spectacular views of the whole city.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sacre%20Coeur%20Parijs.JPG?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Opera Garnier",
+           "latitude": 48.871944,
+           "longitude": 2.331667,
+           "distanceM": 2412,
+           "viewsPerDay": null,
+           "summary": "Masterpiece of theatre architecture of the 19th century built by Charles Garnier and inaugurated in 1875 housing the Paris Opera since it was founded by Louis XIV.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Opera%20full%20frontal%20architecture%2C%20May%202009.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "The Louvre",
+           "latitude": 48.861089,
+           "longitude": 2.33575,
+           "distanceM": 1281,
+           "viewsPerDay": null,
+           "summary": "One of the finest museums in the world of art and culture. Home of the Mona Lisa and innumerable others. Enormous building and collection, plan at least two visits..",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cour%20Napol%C3%A9on%20at%20night%20-%20Louvre.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Champs-\u00c9lys\u00e9es",
+           "latitude": 48.86967,
+           "longitude": 2.30786,
+           "distanceM": 3498,
+           "viewsPerDay": null,
+           "summary": "Widely regarded to be one of the most recognizable avenues in the world",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Champs-%C3%89lys%C3%A9es%20from%20the%20Arc%20de%20Triomphe.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          }
+         ],
+         "travelKm": 5.3
+        },
+        {
+         "day": 4,
+         "title": "Paris day 4",
+         "note": "",
+         "places": [
+          {
+           "title": "Grande Arche de la D\u00e9fense",
+           "latitude": 48.892778,
+           "longitude": 2.235833,
+           "distanceM": 9350,
+           "viewsPerDay": null,
+           "summary": "A modern office-building variant of the Arc de Triomphe.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris%20-%20Blick%20vom%20gro%C3%9Fen%20Triumphbogen.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Mus\u00e9e Marmottan-Monet",
+           "latitude": 48.859361,
+           "longitude": 2.2675,
+           "distanceM": 5985,
+           "viewsPerDay": null,
+           "summary": "Over 300 paintings of Claude Monet. Also, the works of Berthe Morisot, Edgar Degas, \u00c9douard Manet and Pierre-Auguste Renoir. \"Impression Soleil Levant\" by Monet is on display.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20Marmottan%20Paris.JPG?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Arc de Triomphe de l'\u00c9toile",
+           "latitude": 48.8738,
+           "longitude": 2.295,
+           "distanceM": 4542,
+           "viewsPerDay": null,
+           "summary": "The Arc de Triomphe exudes grandeur and offers a central view of the city.",
+           "url": "https://en.wikivoyage.org/wiki/Paris",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Arc%20de%20Triomphe%20de%20l'%C3%89toile%20in%20July%202011.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Eiffel Tower",
+           "latitude": 48.858,
+           "longitude": 2.2953,
+           "distanceM": 3947,
+           "viewsPerDay": null,
+           "summary": "No other monument better symbolizes Paris.",
+           "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tour%20Eiffel%20Wikimedia%20Commons.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": "Eiffel Tower",
+           "category": "landmark",
+           "why": ""
+          }
+         ],
+         "travelKm": 8.7
+        }
+       ],
+       "unscheduledDays": 0,
+       "droppedForPace": 0,
+       "totalTravelKm": 23
+      },
+      "critique": {
+       "defects": [],
+       "approved": true
+      },
+      "missing": []
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "brief": {
+   "destination": "Barcelona",
+   "destinationCity": null,
+   "durationDays": null,
+   "travelMonth": "July",
+   "budget": null,
+   "partySize": 4,
+   "pace": null,
+   "interests": [
+    "beaches",
+    "architecture"
+   ],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 167,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 1731,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 1566,
+     "summary": "Barcelona \u2192 Barcelona, Spain"
+    }
+   },
+   {
+    "t": 1731,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Barcelona",
+      "destinationCity": null,
+      "durationDays": null,
+      "travelMonth": "July",
+      "budget": null,
+      "partySize": 4,
+      "pace": null,
+      "interests": [
+       "beaches",
+       "architecture"
+      ],
+      "constraints": []
+     },
+     "place": {
+      "name": "Barcelona",
+      "country": "Spain",
+      "countryCode": "ES",
+      "admin1": "Catalonia",
+      "latitude": 41.38879,
+      "longitude": 2.15899,
+      "timezone": "Europe/Madrid",
+      "population": 1686208
+     },
+     "alternatives": [
+      {
+       "name": "Barcelona",
+       "country": "Venezuela",
+       "countryCode": "VE",
+       "admin1": "Anzo\u00e1tegui",
+       "latitude": 10.1384,
+       "longitude": -64.68769,
+       "timezone": "America/Caracas",
+       "population": 815141
+      },
+      {
+       "name": "Barcelona",
+       "country": "Brazil",
+       "countryCode": "BR",
+       "admin1": "Rio Grande do Norte",
+       "latitude": -5.95056,
+       "longitude": -35.92639,
+       "timezone": "America/Fortaleza",
+       "population": 3986
+      },
+      {
+       "name": "Barcelona",
+       "country": "Philippines",
+       "countryCode": "PH",
+       "admin1": "Caraga",
+       "latitude": 8.15917,
+       "longitude": 126.43417,
+       "timezone": "Asia/Manila",
+       "population": 3541
+      }
+     ]
+    }
+   },
+   {
+    "t": 1731,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 1731,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 1731,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 1731,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 3626,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 1824,
+     "summary": "5 dishes"
+    }
+   },
+   {
+    "t": 4036,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 2193,
+     "summary": "28.8/21.3C in July"
+    }
+   },
+   {
+    "t": 5061,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 3248,
+     "summary": "Barcelona guide"
+    }
+   },
+   {
+    "t": 5061,
+    "e": {
+     "type": "agent:failed",
+     "agent": "places",
+     "ms": 3259,
+     "reason": "Something went wrong while building the plan. Try again."
+    }
+   },
+   {
+    "t": 5061,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "composer",
+     "reason": "no places to arrange"
+    }
+   },
+   {
+    "t": 5061,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "critic",
+     "reason": "no itinerary to review"
+    }
+   },
+   {
+    "t": 5061,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Barcelona",
+       "destinationCity": null,
+       "durationDays": null,
+       "travelMonth": "July",
+       "budget": null,
+       "partySize": 4,
+       "pace": null,
+       "interests": [
+        "beaches",
+        "architecture"
+       ],
+       "constraints": []
+      },
+      "place": {
+       "name": "Barcelona",
+       "country": "Spain",
+       "countryCode": "ES",
+       "admin1": "Catalonia",
+       "latitude": 41.38879,
+       "longitude": 2.15899,
+       "timezone": "Europe/Madrid",
+       "population": 1686208
+      },
+      "alternatives": [
+       {
+        "name": "Barcelona",
+        "country": "Venezuela",
+        "countryCode": "VE",
+        "admin1": "Anzo\u00e1tegui",
+        "latitude": 10.1384,
+        "longitude": -64.68769,
+        "timezone": "America/Caracas",
+        "population": 815141
+       },
+       {
+        "name": "Barcelona",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "admin1": "Rio Grande do Norte",
+        "latitude": -5.95056,
+        "longitude": -35.92639,
+        "timezone": "America/Fortaleza",
+        "population": 3986
+       },
+       {
+        "name": "Barcelona",
+        "country": "Philippines",
+        "countryCode": "PH",
+        "admin1": "Caraga",
+        "latitude": 8.15917,
+        "longitude": 126.43417,
+        "timezone": "Asia/Manila",
+        "population": 3541
+       }
+      ],
+      "destination": {
+       "overview": "Barcelona is Spain\u2019s second-largest city and the capital of Catalonia, with a medieval Old Town, a distinctive 19th-century street grid, sandy beaches and hillside parks. Visitors come for its history and design, especially Antoni Gaud\u00ed\u2019s buildings such as the Sagrada Fam\u00edlia, as well as its port, nightlife and broad range of attractions.",
+       "gettingAround": "The metro, city and intercity buses, trams and commuter trains serve Barcelona and its surrounding area. The city is in public-transport fare zone 1, and T-mobilitat provides a rechargeable card or app for contactless travel.",
+       "getIn": "Barcelona El Prat (BCN) is the main airport and the closest to the city; the city centre can be reached from both terminals by metro, train or bus. Some low-cost flights use Girona or Reus airports, each roughly 100 km from Barcelona.",
+       "bestTime": "Winter, including January and February, can suit visitors seeking to avoid large crowds, while August is especially busy and many shops and restaurants close from early August to early September.",
+       "activities": [
+        {
+         "name": "Barcelona Segway Day",
+         "description": "Visit Barrio Gotic and Barceloneta.",
+         "url": "http://barcelonasegwayday.com"
+        },
+        {
+         "name": "Cable car",
+         "description": "Ride the Cable Way to get from the sea front to Montju\u00efc mountain in Sants-Montju\u00efc.",
+         "url": "https://www.holabarcelona.com/tickets/cable-car-montjuic-barcelona"
+        },
+        {
+         "name": "Artoba Tours",
+         "description": "City and day tours of Barcelona and Catalonia led by a professional archaeologist.",
+         "url": "https://www.artobatours.com"
+        },
+        {
+         "name": "Spanish Civil War tours",
+         "description": "Walking tour of Barcelona visiting key sites relating to the Spanish Civil War, covering themes such as Anarchism, the International Brigades, George Orwell and the realities of daily life and\u2026",
+         "url": "https://thespanishcivilwar.com/"
+        },
+        {
+         "name": "S\u00f3nar",
+         "description": "An annual three-day music festival.",
+         "url": "https://sonar.es/"
+        },
+        {
+         "name": "Monegros Desert Festival",
+         "description": "The most famous and biggest one day/night electronic music festivals in Spain is in the desert of Fraga, from Barcelona.",
+         "url": "http://www.monegrosfestival.com"
+        },
+        {
+         "name": "Festes de la Merc\u00e8",
+         "description": "Barcelona's main annual festival around 24 September, encompassing many events such as human towers (castellers), free live music events on the streets, firework displays, and processions of wooden\u2026",
+         "url": "https://www.barcelona.cat/lamerce/en"
+        },
+        {
+         "name": "Festes de Gr\u00e0cia",
+         "description": "The Festes de Gracia is a Catalonian celebration, held around 15 August each year to commemorate the Assumption.",
+         "url": null
+        }
+       ],
+       "safety": "Pickpocketing is the main risk for visitors, especially in crowded places such as public transport, stations, La Rambla and Raval; keep valuables out of trouser and bag pockets.",
+       "etiquette": "Do not wear beachwear when visiting churches, restaurants or other places away from the beach.",
+       "source": {
+        "title": "Barcelona",
+        "url": "https://en.wikivoyage.org/wiki/Barcelona"
+       }
+      },
+      "climate": {
+       "normals": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 28.8,
+        "avgLowC": 21.3,
+        "avgPrecipitationMm": 50,
+        "rainyDayFraction": 0.2,
+        "recordHighC": 37,
+        "recordLowC": 17.4,
+        "avgWindKph": 19.8,
+        "peakWindKph": 41
+       },
+       "year": {
+        "January": {
+         "month": "January",
+         "yearsSampled": 5,
+         "avgHighC": 14,
+         "avgLowC": 4.5,
+         "avgPrecipitationMm": 18,
+         "rainyDayFraction": 0.11,
+         "recordHighC": 20.3,
+         "recordLowC": -0.9,
+         "avgWindKph": 16,
+         "peakWindKph": 38
+        },
+        "February": {
+         "month": "February",
+         "yearsSampled": 5,
+         "avgHighC": 15.2,
+         "avgLowC": 6.1,
+         "avgPrecipitationMm": 31,
+         "rainyDayFraction": 0.21,
+         "recordHighC": 21.9,
+         "recordLowC": 1.1,
+         "avgWindKph": 16.8,
+         "peakWindKph": 42.5
+        },
+        "March": {
+         "month": "March",
+         "yearsSampled": 5,
+         "avgHighC": 16,
+         "avgLowC": 8.2,
+         "avgPrecipitationMm": 69,
+         "rainyDayFraction": 0.3,
+         "recordHighC": 26.4,
+         "recordLowC": 1.2,
+         "avgWindKph": 20.2,
+         "peakWindKph": 38.2
+        },
+        "April": {
+         "month": "April",
+         "yearsSampled": 5,
+         "avgHighC": 18.1,
+         "avgLowC": 9.7,
+         "avgPrecipitationMm": 58,
+         "rainyDayFraction": 0.23,
+         "recordHighC": 27.2,
+         "recordLowC": 2.1,
+         "avgWindKph": 19.7,
+         "peakWindKph": 36.9
+        },
+        "May": {
+         "month": "May",
+         "yearsSampled": 5,
+         "avgHighC": 21.4,
+         "avgLowC": 13.4,
+         "avgPrecipitationMm": 59,
+         "rainyDayFraction": 0.28,
+         "recordHighC": 31.5,
+         "recordLowC": 7.7,
+         "avgWindKph": 18.3,
+         "peakWindKph": 31.1
+        },
+        "June": {
+         "month": "June",
+         "yearsSampled": 5,
+         "avgHighC": 26.8,
+         "avgLowC": 19.3,
+         "avgPrecipitationMm": 34,
+         "rainyDayFraction": 0.19,
+         "recordHighC": 34.6,
+         "recordLowC": 13.1,
+         "avgWindKph": 18.9,
+         "peakWindKph": 32.4
+        },
+        "July": {
+         "month": "July",
+         "yearsSampled": 5,
+         "avgHighC": 28.8,
+         "avgLowC": 21.3,
+         "avgPrecipitationMm": 50,
+         "rainyDayFraction": 0.2,
+         "recordHighC": 37,
+         "recordLowC": 17.4,
+         "avgWindKph": 19.8,
+         "peakWindKph": 41
+        },
+        "August": {
+         "month": "August",
+         "yearsSampled": 5,
+         "avgHighC": 29.3,
+         "avgLowC": 21.5,
+         "avgPrecipitationMm": 47,
+         "rainyDayFraction": 0.18,
+         "recordHighC": 36.2,
+         "recordLowC": 15.5,
+         "avgWindKph": 18,
+         "peakWindKph": 27.9
+        },
+        "September": {
+         "month": "September",
+         "yearsSampled": 5,
+         "avgHighC": 25.6,
+         "avgLowC": 18,
+         "avgPrecipitationMm": 115,
+         "rainyDayFraction": 0.34,
+         "recordHighC": 30.3,
+         "recordLowC": 11,
+         "avgWindKph": 17.6,
+         "peakWindKph": 34.2
+        },
+        "October": {
+         "month": "October",
+         "yearsSampled": 5,
+         "avgHighC": 22.7,
+         "avgLowC": 15,
+         "avgPrecipitationMm": 68,
+         "rainyDayFraction": 0.28,
+         "recordHighC": 29,
+         "recordLowC": 9.1,
+         "avgWindKph": 17.1,
+         "peakWindKph": 40.4
+        },
+        "November": {
+         "month": "November",
+         "yearsSampled": 5,
+         "avgHighC": 18,
+         "avgLowC": 9.6,
+         "avgPrecipitationMm": 51,
+         "rainyDayFraction": 0.23,
+         "recordHighC": 26.6,
+         "recordLowC": 3,
+         "avgWindKph": 16.7,
+         "peakWindKph": 38.9
+        },
+        "December": {
+         "month": "December",
+         "yearsSampled": 5,
+         "avgHighC": 15.4,
+         "avgLowC": 6,
+         "avgPrecipitationMm": 48,
+         "rainyDayFraction": 0.19,
+         "recordHighC": 22.1,
+         "recordLowC": 0.2,
+         "avgWindKph": 14.4,
+         "peakWindKph": 35.1
+        }
+       },
+       "summary": "July in Barcelona is typically warm, with average highs of 28.8\u00b0C and lows of 21.3\u00b0C. Rain affects about 20% of days, so most days are relatively dry.",
+       "packing": [
+        "Lightweight, breathable clothing for average highs of 28.8\u00b0C.",
+        "A light layer for evenings, when lows average 21.3\u00b0C.",
+        "Comfortable walking shoes for sightseeing.",
+        "A compact umbrella or light rain jacket for the 20% of days with meaningful rain."
+       ],
+       "caution": null,
+       "comfortRating": 4
+      },
+      "climateYear": {
+       "January": {
+        "month": "January",
+        "yearsSampled": 5,
+        "avgHighC": 14,
+        "avgLowC": 4.5,
+        "avgPrecipitationMm": 18,
+        "rainyDayFraction": 0.11,
+        "recordHighC": 20.3,
+        "recordLowC": -0.9,
+        "avgWindKph": 16,
+        "peakWindKph": 38
+       },
+       "February": {
+        "month": "February",
+        "yearsSampled": 5,
+        "avgHighC": 15.2,
+        "avgLowC": 6.1,
+        "avgPrecipitationMm": 31,
+        "rainyDayFraction": 0.21,
+        "recordHighC": 21.9,
+        "recordLowC": 1.1,
+        "avgWindKph": 16.8,
+        "peakWindKph": 42.5
+       },
+       "March": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 16,
+        "avgLowC": 8.2,
+        "avgPrecipitationMm": 69,
+        "rainyDayFraction": 0.3,
+        "recordHighC": 26.4,
+        "recordLowC": 1.2,
+        "avgWindKph": 20.2,
+        "peakWindKph": 38.2
+       },
+       "April": {
+        "month": "April",
+        "yearsSampled": 5,
+        "avgHighC": 18.1,
+        "avgLowC": 9.7,
+        "avgPrecipitationMm": 58,
+        "rainyDayFraction": 0.23,
+        "recordHighC": 27.2,
+        "recordLowC": 2.1,
+        "avgWindKph": 19.7,
+        "peakWindKph": 36.9
+       },
+       "May": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 21.4,
+        "avgLowC": 13.4,
+        "avgPrecipitationMm": 59,
+        "rainyDayFraction": 0.28,
+        "recordHighC": 31.5,
+        "recordLowC": 7.7,
+        "avgWindKph": 18.3,
+        "peakWindKph": 31.1
+       },
+       "June": {
+        "month": "June",
+        "yearsSampled": 5,
+        "avgHighC": 26.8,
+        "avgLowC": 19.3,
+        "avgPrecipitationMm": 34,
+        "rainyDayFraction": 0.19,
+        "recordHighC": 34.6,
+        "recordLowC": 13.1,
+        "avgWindKph": 18.9,
+        "peakWindKph": 32.4
+       },
+       "July": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 28.8,
+        "avgLowC": 21.3,
+        "avgPrecipitationMm": 50,
+        "rainyDayFraction": 0.2,
+        "recordHighC": 37,
+        "recordLowC": 17.4,
+        "avgWindKph": 19.8,
+        "peakWindKph": 41
+       },
+       "August": {
+        "month": "August",
+        "yearsSampled": 5,
+        "avgHighC": 29.3,
+        "avgLowC": 21.5,
+        "avgPrecipitationMm": 47,
+        "rainyDayFraction": 0.18,
+        "recordHighC": 36.2,
+        "recordLowC": 15.5,
+        "avgWindKph": 18,
+        "peakWindKph": 27.9
+       },
+       "September": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 25.6,
+        "avgLowC": 18,
+        "avgPrecipitationMm": 115,
+        "rainyDayFraction": 0.34,
+        "recordHighC": 30.3,
+        "recordLowC": 11,
+        "avgWindKph": 17.6,
+        "peakWindKph": 34.2
+       },
+       "October": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 22.7,
+        "avgLowC": 15,
+        "avgPrecipitationMm": 68,
+        "rainyDayFraction": 0.28,
+        "recordHighC": 29,
+        "recordLowC": 9.1,
+        "avgWindKph": 17.1,
+        "peakWindKph": 40.4
+       },
+       "November": {
+        "month": "November",
+        "yearsSampled": 5,
+        "avgHighC": 18,
+        "avgLowC": 9.6,
+        "avgPrecipitationMm": 51,
+        "rainyDayFraction": 0.23,
+        "recordHighC": 26.6,
+        "recordLowC": 3,
+        "avgWindKph": 16.7,
+        "peakWindKph": 38.9
+       },
+       "December": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 15.4,
+        "avgLowC": 6,
+        "avgPrecipitationMm": 48,
+        "rainyDayFraction": 0.19,
+        "recordHighC": 22.1,
+        "recordLowC": 0.2,
+        "avgWindKph": 14.4,
+        "peakWindKph": 35.1
+       }
+      },
+      "places": [],
+      "food": {
+       "dishes": [
+        "Catalan tapas",
+        "Olives",
+        "Caf\u00e9 con hielo",
+        "Waffles",
+        "Beef or chicken shawarma"
+       ],
+       "advice": "For better value, look in residential districts such as Gr\u00e0cia and choose places locals frequent; in Barceloneta, head into the backstreets rather than the touristy seafront. Many restaurants offer a three-course men\u00fa del d\u00eda, usually for \u20ac12\u2013\u20ac20, and weekday lunch specials at some smart restaurants run from 14:00 to 16:00.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Barcelona",
+        "url": "https://en.wikivoyage.org/wiki/Barcelona"
+       }
+      },
+      "itinerary": null,
+      "critique": null,
+      "missing": [
+       "durationDays",
+       "budget"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "brief": {
+   "destination": "Istanbul",
+   "destinationCity": null,
+   "durationDays": 6,
+   "travelMonth": "September",
+   "budget": {
+    "amount": 1500,
+    "currency": "EUR"
+   },
+   "partySize": null,
+   "pace": "moderate",
+   "interests": [],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 151,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 1996,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 1844,
+     "summary": "Istanbul \u2192 Istanbul, Republic of T\u00fcrkiye"
+    }
+   },
+   {
+    "t": 1996,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Istanbul",
+      "destinationCity": null,
+      "durationDays": 6,
+      "travelMonth": "September",
+      "budget": {
+       "amount": 1500,
+       "currency": "EUR"
+      },
+      "partySize": null,
+      "pace": "moderate",
+      "interests": [],
+      "constraints": []
+     },
+     "place": {
+      "name": "Istanbul",
+      "country": "Republic of T\u00fcrkiye",
+      "countryCode": "TR",
+      "admin1": "Istanbul",
+      "latitude": 41.01384,
+      "longitude": 28.94966,
+      "timezone": "Europe/Istanbul",
+      "population": 15701602
+     },
+     "alternatives": []
+    }
+   },
+   {
+    "t": 1996,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 1996,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 1996,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 1996,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 4037,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 1965,
+     "summary": "6 dishes"
+    }
+   },
+   {
+    "t": 4150,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 2141,
+     "summary": "25.6/18.4C in September"
+    }
+   },
+   {
+    "t": 4857,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 2755,
+     "summary": "Istanbul guide"
+    }
+   },
+   {
+    "t": 5298,
+    "e": {
+     "type": "agent:failed",
+     "agent": "places",
+     "ms": 3293,
+     "reason": "Something went wrong while building the plan. Try again."
+    }
+   },
+   {
+    "t": 5299,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "composer",
+     "reason": "no places to arrange"
+    }
+   },
+   {
+    "t": 5299,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "critic",
+     "reason": "no itinerary to review"
+    }
+   },
+   {
+    "t": 5299,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Istanbul",
+       "destinationCity": null,
+       "durationDays": 6,
+       "travelMonth": "September",
+       "budget": {
+        "amount": 1500,
+        "currency": "EUR"
+       },
+       "partySize": null,
+       "pace": "moderate",
+       "interests": [],
+       "constraints": []
+      },
+      "place": {
+       "name": "Istanbul",
+       "country": "Republic of T\u00fcrkiye",
+       "countryCode": "TR",
+       "admin1": "Istanbul",
+       "latitude": 41.01384,
+       "longitude": 28.94966,
+       "timezone": "Europe/Istanbul",
+       "population": 15701602
+      },
+      "alternatives": [],
+      "destination": {
+       "overview": "Istanbul is Turkey\u2019s financial and cultural centre, a vast city straddling Europe and Asia on the Bosphorus. Visitors come for its more than 2,000 years of history, shaped by its past as the capitals of the Byzantine and Ottoman empires.",
+       "gettingAround": "Visitors can use the tram, metro, bus and boat network; an Istanbulkart or tickets are needed. Public transport can take some figuring out, and walking or taxis may complete the journey.",
+       "getIn": "Most visitors arrive at Istanbul Airport (IST), 30 km northwest of the city, which has extensive international and domestic flights. The M11 metro, public buses and taxis connect the airport with the city; the guide describes the metro as a fast, affordable option.",
+       "bestTime": null,
+       "activities": [],
+       "safety": "Drivers often ignore road rules, so check both directions and stay alert even at crosswalks or when you have a green light.",
+       "etiquette": null,
+       "source": {
+        "title": "Istanbul",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul"
+       }
+      },
+      "climate": {
+       "normals": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 25.6,
+        "avgLowC": 18.4,
+        "avgPrecipitationMm": 54,
+        "rainyDayFraction": 0.22,
+        "recordHighC": 32.3,
+        "recordLowC": 9.7,
+        "avgWindKph": 22.4,
+        "peakWindKph": 40.9
+       },
+       "year": {
+        "January": {
+         "month": "January",
+         "yearsSampled": 5,
+         "avgHighC": 10.5,
+         "avgLowC": 5.1,
+         "avgPrecipitationMm": 87,
+         "rainyDayFraction": 0.37,
+         "recordHighC": 17.7,
+         "recordLowC": -4.1,
+         "avgWindKph": 23.7,
+         "peakWindKph": 44.7
+        },
+        "February": {
+         "month": "February",
+         "yearsSampled": 5,
+         "avgHighC": 10,
+         "avgLowC": 4.1,
+         "avgPrecipitationMm": 74,
+         "rainyDayFraction": 0.35,
+         "recordHighC": 19.3,
+         "recordLowC": -3.7,
+         "avgWindKph": 22.9,
+         "peakWindKph": 51.9
+        },
+        "March": {
+         "month": "March",
+         "yearsSampled": 5,
+         "avgHighC": 12.1,
+         "avgLowC": 5.2,
+         "avgPrecipitationMm": 73,
+         "rainyDayFraction": 0.39,
+         "recordHighC": 25.3,
+         "recordLowC": -6.9,
+         "avgWindKph": 21.2,
+         "peakWindKph": 41.2
+        },
+        "April": {
+         "month": "April",
+         "yearsSampled": 5,
+         "avgHighC": 16.5,
+         "avgLowC": 8.9,
+         "avgPrecipitationMm": 71,
+         "rainyDayFraction": 0.35,
+         "recordHighC": 26,
+         "recordLowC": 2.1,
+         "avgWindKph": 21.1,
+         "peakWindKph": 39.4
+        },
+        "May": {
+         "month": "May",
+         "yearsSampled": 5,
+         "avgHighC": 21,
+         "avgLowC": 12.8,
+         "avgPrecipitationMm": 60,
+         "rainyDayFraction": 0.27,
+         "recordHighC": 30.9,
+         "recordLowC": 6.2,
+         "avgWindKph": 20.4,
+         "peakWindKph": 42.5
+        },
+        "June": {
+         "month": "June",
+         "yearsSampled": 5,
+         "avgHighC": 26.5,
+         "avgLowC": 18.4,
+         "avgPrecipitationMm": 37,
+         "rainyDayFraction": 0.18,
+         "recordHighC": 35.1,
+         "recordLowC": 12.1,
+         "avgWindKph": 21,
+         "peakWindKph": 40.3
+        },
+        "July": {
+         "month": "July",
+         "yearsSampled": 5,
+         "avgHighC": 30.3,
+         "avgLowC": 21.6,
+         "avgPrecipitationMm": 20,
+         "rainyDayFraction": 0.1,
+         "recordHighC": 38.2,
+         "recordLowC": 15.9,
+         "avgWindKph": 23.6,
+         "peakWindKph": 36
+        },
+        "August": {
+         "month": "August",
+         "yearsSampled": 5,
+         "avgHighC": 29.9,
+         "avgLowC": 22.1,
+         "avgPrecipitationMm": 15,
+         "rainyDayFraction": 0.08,
+         "recordHighC": 36.8,
+         "recordLowC": 16.7,
+         "avgWindKph": 24.3,
+         "peakWindKph": 40
+        },
+        "September": {
+         "month": "September",
+         "yearsSampled": 5,
+         "avgHighC": 25.6,
+         "avgLowC": 18.4,
+         "avgPrecipitationMm": 54,
+         "rainyDayFraction": 0.22,
+         "recordHighC": 32.3,
+         "recordLowC": 9.7,
+         "avgWindKph": 22.4,
+         "peakWindKph": 40.9
+        },
+        "October": {
+         "month": "October",
+         "yearsSampled": 5,
+         "avgHighC": 20.2,
+         "avgLowC": 14,
+         "avgPrecipitationMm": 51,
+         "rainyDayFraction": 0.22,
+         "recordHighC": 28.9,
+         "recordLowC": 8.3,
+         "avgWindKph": 21,
+         "peakWindKph": 34.1
+        },
+        "November": {
+         "month": "November",
+         "yearsSampled": 5,
+         "avgHighC": 16.8,
+         "avgLowC": 11,
+         "avgPrecipitationMm": 107,
+         "rainyDayFraction": 0.29,
+         "recordHighC": 27.3,
+         "recordLowC": 2.3,
+         "avgWindKph": 22.4,
+         "peakWindKph": 56.4
+        },
+        "December": {
+         "month": "December",
+         "yearsSampled": 5,
+         "avgHighC": 12.4,
+         "avgLowC": 7.5,
+         "avgPrecipitationMm": 96,
+         "rainyDayFraction": 0.39,
+         "recordHighC": 19.7,
+         "recordLowC": -1.6,
+         "avgWindKph": 21.4,
+         "peakWindKph": 44.7
+        }
+       },
+       "summary": "September is typically warm, with daytime highs around 25.6C and nights near 18.4C. Rain is occasional, affecting 22% of days, while average peak winds are 22.4km/h.",
+       "packing": [
+        "Light, breathable daytime clothing for highs near 25.6C.",
+        "A light layer for evenings around 18.4C.",
+        "A compact umbrella or light rain jacket, as 22% of days have meaningful rain.",
+        "Comfortable walking shoes for sightseeing, including on occasional wet days."
+       ],
+       "caution": null,
+       "comfortRating": 5
+      },
+      "climateYear": {
+       "January": {
+        "month": "January",
+        "yearsSampled": 5,
+        "avgHighC": 10.5,
+        "avgLowC": 5.1,
+        "avgPrecipitationMm": 87,
+        "rainyDayFraction": 0.37,
+        "recordHighC": 17.7,
+        "recordLowC": -4.1,
+        "avgWindKph": 23.7,
+        "peakWindKph": 44.7
+       },
+       "February": {
+        "month": "February",
+        "yearsSampled": 5,
+        "avgHighC": 10,
+        "avgLowC": 4.1,
+        "avgPrecipitationMm": 74,
+        "rainyDayFraction": 0.35,
+        "recordHighC": 19.3,
+        "recordLowC": -3.7,
+        "avgWindKph": 22.9,
+        "peakWindKph": 51.9
+       },
+       "March": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 12.1,
+        "avgLowC": 5.2,
+        "avgPrecipitationMm": 73,
+        "rainyDayFraction": 0.39,
+        "recordHighC": 25.3,
+        "recordLowC": -6.9,
+        "avgWindKph": 21.2,
+        "peakWindKph": 41.2
+       },
+       "April": {
+        "month": "April",
+        "yearsSampled": 5,
+        "avgHighC": 16.5,
+        "avgLowC": 8.9,
+        "avgPrecipitationMm": 71,
+        "rainyDayFraction": 0.35,
+        "recordHighC": 26,
+        "recordLowC": 2.1,
+        "avgWindKph": 21.1,
+        "peakWindKph": 39.4
+       },
+       "May": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 21,
+        "avgLowC": 12.8,
+        "avgPrecipitationMm": 60,
+        "rainyDayFraction": 0.27,
+        "recordHighC": 30.9,
+        "recordLowC": 6.2,
+        "avgWindKph": 20.4,
+        "peakWindKph": 42.5
+       },
+       "June": {
+        "month": "June",
+        "yearsSampled": 5,
+        "avgHighC": 26.5,
+        "avgLowC": 18.4,
+        "avgPrecipitationMm": 37,
+        "rainyDayFraction": 0.18,
+        "recordHighC": 35.1,
+        "recordLowC": 12.1,
+        "avgWindKph": 21,
+        "peakWindKph": 40.3
+       },
+       "July": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 30.3,
+        "avgLowC": 21.6,
+        "avgPrecipitationMm": 20,
+        "rainyDayFraction": 0.1,
+        "recordHighC": 38.2,
+        "recordLowC": 15.9,
+        "avgWindKph": 23.6,
+        "peakWindKph": 36
+       },
+       "August": {
+        "month": "August",
+        "yearsSampled": 5,
+        "avgHighC": 29.9,
+        "avgLowC": 22.1,
+        "avgPrecipitationMm": 15,
+        "rainyDayFraction": 0.08,
+        "recordHighC": 36.8,
+        "recordLowC": 16.7,
+        "avgWindKph": 24.3,
+        "peakWindKph": 40
+       },
+       "September": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 25.6,
+        "avgLowC": 18.4,
+        "avgPrecipitationMm": 54,
+        "rainyDayFraction": 0.22,
+        "recordHighC": 32.3,
+        "recordLowC": 9.7,
+        "avgWindKph": 22.4,
+        "peakWindKph": 40.9
+       },
+       "October": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 20.2,
+        "avgLowC": 14,
+        "avgPrecipitationMm": 51,
+        "rainyDayFraction": 0.22,
+        "recordHighC": 28.9,
+        "recordLowC": 8.3,
+        "avgWindKph": 21,
+        "peakWindKph": 34.1
+       },
+       "November": {
+        "month": "November",
+        "yearsSampled": 5,
+        "avgHighC": 16.8,
+        "avgLowC": 11,
+        "avgPrecipitationMm": 107,
+        "rainyDayFraction": 0.29,
+        "recordHighC": 27.3,
+        "recordLowC": 2.3,
+        "avgWindKph": 22.4,
+        "peakWindKph": 56.4
+       },
+       "December": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 12.4,
+        "avgLowC": 7.5,
+        "avgPrecipitationMm": 96,
+        "rainyDayFraction": 0.39,
+        "recordHighC": 19.7,
+        "recordLowC": -1.6,
+        "avgWindKph": 21.4,
+        "peakWindKph": 44.7
+       }
+      },
+      "places": [],
+      "food": {
+       "dishes": [
+        "Bal\u0131k-ekmek (fish sandwich)",
+        "D\u00f6ner",
+        "D\u00fcr\u00fcm kebap",
+        "Kokore\u00e7",
+        "Lahmacun",
+        "Kumpir"
+       ],
+       "advice": "For a traditional selection of soups, main courses and desserts, look for an esnaf lokantas\u0131. Street snacks are sold from carts and stands around the city; prices for corn and fresh juice vary by cart, shop and area.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Istanbul",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul"
+       }
+      },
+      "itinerary": null,
+      "critique": null,
+      "missing": []
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "brief": {
+   "destination": "Florence",
+   "destinationCity": null,
+   "durationDays": 3,
+   "travelMonth": null,
+   "budget": null,
+   "partySize": null,
+   "pace": "relaxed",
+   "interests": [
+    "art museums"
+   ],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 139,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 1400,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 1257,
+     "summary": "Florence \u2192 Florence, Italy"
+    }
+   },
+   {
+    "t": 1400,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Florence",
+      "destinationCity": null,
+      "durationDays": 3,
+      "travelMonth": null,
+      "budget": null,
+      "partySize": null,
+      "pace": "relaxed",
+      "interests": [
+       "art museums"
+      ],
+      "constraints": []
+     },
+     "place": {
+      "name": "Florence",
+      "country": "Italy",
+      "countryCode": "IT",
+      "admin1": "Tuscany",
+      "latitude": 43.77925,
+      "longitude": 11.24626,
+      "timezone": "Europe/Rome",
+      "population": 367150
+     },
+     "alternatives": []
+    }
+   },
+   {
+    "t": 1400,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 1400,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 1400,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 1400,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 1752,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 254,
+     "summary": "12-month outlook"
+    }
+   },
+   {
+    "t": 3595,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 2151,
+     "summary": "6 dishes"
+    }
+   },
+   {
+    "t": 4619,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 3167,
+     "summary": "Florence guide"
+    }
+   },
+   {
+    "t": 5918,
+    "e": {
+     "type": "agent:done",
+     "agent": "places",
+     "ms": 4519,
+     "summary": "6 places"
+    }
+   },
+   {
+    "t": 5919,
+    "e": {
+     "type": "agent:start",
+     "agent": "composer"
+    }
+   },
+   {
+    "t": 7724,
+    "e": {
+     "type": "agent:done",
+     "agent": "composer",
+     "ms": 1808,
+     "summary": "3 days, 1.4km"
+    }
+   },
+   {
+    "t": 7724,
+    "e": {
+     "type": "agent:start",
+     "agent": "critic"
+    }
+   },
+   {
+    "t": 9608,
+    "e": {
+     "type": "agent:done",
+     "agent": "critic",
+     "ms": 1884,
+     "summary": "approved, 0 note(s)"
+    }
+   },
+   {
+    "t": 9608,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Florence",
+       "destinationCity": null,
+       "durationDays": 3,
+       "travelMonth": null,
+       "budget": null,
+       "partySize": null,
+       "pace": "relaxed",
+       "interests": [
+        "art museums"
+       ],
+       "constraints": []
+      },
+      "place": {
+       "name": "Florence",
+       "country": "Italy",
+       "countryCode": "IT",
+       "admin1": "Tuscany",
+       "latitude": 43.77925,
+       "longitude": 11.24626,
+       "timezone": "Europe/Rome",
+       "population": 367150
+      },
+      "alternatives": [],
+      "destination": {
+       "overview": "Florence is Tuscany\u2019s capital and the birthplace of the Italian Renaissance, with major museums, art galleries and architecture shaped by the powerful families and artists who lived there. It is also associated with Dante and the Tuscan dialect that became the basis of standard Italian.",
+       "gettingAround": "The historic center is compact, and most major sights are within walking distance; crossing it takes about half an hour. City bike rentals are also available, including at SMN station.",
+       "getIn": "Florence\u2019s Amerigo Vespucci Airport is 4 km northwest of the center; tram T2 connects it to SMN station in about 20 minutes, or a taxi to the historic center costs a flat \u20ac25. Bologna Airport is another option, about an hour away by car or train.",
+       "bestTime": null,
+       "activities": [
+        {
+         "name": "Enjoy the view from the Piazzale Michelangelo",
+         "description": "It's a big square on a hill, but somewhat distant from the traditional tourist sites.",
+         "url": null
+        },
+        {
+         "name": "Firenze Rafting",
+         "description": "Guided rafting trips on the Arno through the historic centre, passing beneath Ponte Vecchio.",
+         "url": "https://www.firenzerafting.it/"
+        },
+        {
+         "name": "Impruneta spa",
+         "description": "The thermal waters of Impruneta spring from two sources and are used to treat respiratory diseases, liver, gastrointestinal, and skin allergies.",
+         "url": "http://terme.borghitoscani.com/terme-di-impruneta.asp"
+        },
+        {
+         "name": "Florence Photography Workshop & Tour",
+         "description": "Discover Florence with your camera and with a professional photography teacher (a Vogue-featured American photographer) and an official Florence guide at your side.",
+         "url": "http://www.florenceinferno.com/walking-tours/photography-workshop/"
+        },
+        {
+         "name": "ABC School",
+         "description": "Italian language school offering language and cultural courses since 1982.",
+         "url": "http://www.abcschool.com"
+        },
+        {
+         "name": "Centro Machiavelli",
+         "description": "Italian language and cultural school for foreigners.",
+         "url": "http://www.centromachiavelli.it/en/"
+        },
+        {
+         "name": "Istituto Galilei",
+         "description": "Italian language school specializing in one-to-one, personalized and small group (max 4 people) full immersion courses.",
+         "url": "http://www.galilei.it"
+        },
+        {
+         "name": "Michelangelo Institute",
+         "description": "Italian study programmes for foreign students.",
+         "url": "http://www.michelangelo-edu.it/"
+        }
+       ],
+       "safety": "Pickpockets and purse-snatchers target crowds, especially around SMN station and on buses; some approach visitors near Ponte Vecchio at night pretending to be drunk and friendly.",
+       "etiquette": "At restaurants, don\u2019t sit at a table after paying at the takeaway counter; ask the price before choosing table service.",
+       "source": {
+        "title": "Florence",
+        "url": "https://en.wikivoyage.org/wiki/Florence"
+       }
+      },
+      "climate": null,
+      "climateYear": {
+       "January": {
+        "month": "January",
+        "yearsSampled": 5,
+        "avgHighC": 11.1,
+        "avgLowC": 2.9,
+        "avgPrecipitationMm": 97,
+        "rainyDayFraction": 0.36,
+        "recordHighC": 16.8,
+        "recordLowC": -4.3,
+        "avgWindKph": 15.2,
+        "peakWindKph": 37.6
+       },
+       "February": {
+        "month": "February",
+        "yearsSampled": 5,
+        "avgHighC": 13.6,
+        "avgLowC": 3.8,
+        "avgPrecipitationMm": 91,
+        "rainyDayFraction": 0.31,
+        "recordHighC": 22.5,
+        "recordLowC": -4.8,
+        "avgWindKph": 13.8,
+        "peakWindKph": 31.4
+       },
+       "March": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 15.9,
+        "avgLowC": 4.8,
+        "avgPrecipitationMm": 100,
+        "rainyDayFraction": 0.32,
+        "recordHighC": 25.7,
+        "recordLowC": -3.3,
+        "avgWindKph": 15.6,
+        "peakWindKph": 30.5
+       },
+       "April": {
+        "month": "April",
+        "yearsSampled": 5,
+        "avgHighC": 18.8,
+        "avgLowC": 7.1,
+        "avgPrecipitationMm": 92,
+        "rainyDayFraction": 0.38,
+        "recordHighC": 27.7,
+        "recordLowC": -2,
+        "avgWindKph": 15.9,
+        "peakWindKph": 30.5
+       },
+       "May": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 23.2,
+        "avgLowC": 11.8,
+        "avgPrecipitationMm": 104,
+        "rainyDayFraction": 0.4,
+        "recordHighC": 33.2,
+        "recordLowC": 6.8,
+        "avgWindKph": 15,
+        "peakWindKph": 29.6
+       },
+       "June": {
+        "month": "June",
+        "yearsSampled": 5,
+        "avgHighC": 30.1,
+        "avgLowC": 17,
+        "avgPrecipitationMm": 45,
+        "rainyDayFraction": 0.21,
+        "recordHighC": 39,
+        "recordLowC": 9.7,
+        "avgWindKph": 14.3,
+        "peakWindKph": 24.2
+       },
+       "July": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 33,
+        "avgLowC": 19.2,
+        "avgPrecipitationMm": 34,
+        "rainyDayFraction": 0.17,
+        "recordHighC": 38.4,
+        "recordLowC": 12.7,
+        "avgWindKph": 15.2,
+        "peakWindKph": 27.1
+       },
+       "August": {
+        "month": "August",
+        "yearsSampled": 5,
+        "avgHighC": 32.8,
+        "avgLowC": 19.2,
+        "avgPrecipitationMm": 60,
+        "rainyDayFraction": 0.21,
+        "recordHighC": 39.2,
+        "recordLowC": 11.9,
+        "avgWindKph": 15,
+        "peakWindKph": 28.4
+       },
+       "September": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 26.8,
+        "avgLowC": 15.2,
+        "avgPrecipitationMm": 136,
+        "rainyDayFraction": 0.33,
+        "recordHighC": 35.6,
+        "recordLowC": 7.4,
+        "avgWindKph": 14.1,
+        "peakWindKph": 31.4
+       },
+       "October": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 22.2,
+        "avgLowC": 11.9,
+        "avgPrecipitationMm": 115,
+        "rainyDayFraction": 0.34,
+        "recordHighC": 31,
+        "recordLowC": 3.4,
+        "avgWindKph": 13.4,
+        "peakWindKph": 34.1
+       },
+       "November": {
+        "month": "November",
+        "yearsSampled": 5,
+        "avgHighC": 15.8,
+        "avgLowC": 6.8,
+        "avgPrecipitationMm": 133,
+        "rainyDayFraction": 0.43,
+        "recordHighC": 22.5,
+        "recordLowC": -2.9,
+        "avgWindKph": 15,
+        "peakWindKph": 35.6
+       },
+       "December": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 12.4,
+        "avgLowC": 3.9,
+        "avgPrecipitationMm": 119,
+        "rainyDayFraction": 0.44,
+        "recordHighC": 20.4,
+        "recordLowC": -3,
+        "avgWindKph": 12.9,
+        "peakWindKph": 41.6
+       }
+      },
+      "places": [
+       {
+        "title": "Santa Maria del Fiore",
+        "latitude": 43.773232,
+        "longitude": 11.255992,
+        "distanceM": 1029,
+        "viewsPerDay": null,
+        "summary": "The cathedral interior is to a basilica pattern; it's vast and at first feels dark and empty. Give your eyes time to adjust, and admire the stained glass windows, funeral monument of Bishop d'Orso, and altar of St Zanobius. Below is the Crypt (M-Sa 10:00-17:00) with remains of the preceding cathedral of Santa Reparata, and the tomb of Brunelleschi. Giotto is believed to lie here somewhere, but his",
+        "url": "https://en.wikipedia.org/wiki/Florence_Cathedral",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Duomo%20Firenze.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": "Florence Cathedral",
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Galleria degli Uffizi",
+        "latitude": 43.768439,
+        "longitude": 11.2559,
+        "distanceM": 1430,
+        "viewsPerDay": null,
+        "summary": "Outstanding fine art museum with Renaissance paintings and sculptures from classical antiquity. It's in a late 16th-century palazzo designed by Vasari, in two wings enclosing a long narrow courtyard, effectively a street, an innovation in its day. Originally the palazzo was magistrates' offices (hence \"Uffizi\") and state archives; then it came to house the Medici's vast art collection. However, on",
+        "url": "https://en.wikipedia.org/wiki/Uffizi",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Galleria%20degli%20Uffizi%20court%20crop.JPG?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": "Uffizi",
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Bargello",
+        "latitude": 43.7704,
+        "longitude": 11.25801,
+        "distanceM": 1363,
+        "viewsPerDay": null,
+        "summary": "Used as a barracks and prison until the 19th century, this museum houses some of the best Renaissance and Mannerist sculpture. Big names here include Michelangelo, Donatello, Ammannati, Bandinelli, Andrea and Jacopo Sansovino, Desiderio da Settignano, Giambologna, and Antonio Rossellino. It also displays ceramics, textiles & tapestries, ivory, silver, armour and coins. Allow two hours. Not nearly ",
+        "url": "https://en.wikipedia.org/wiki/Bargello",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sala%20del%20Verrocchio%20museo%20nazionale%20del%20Bargello%20Firenze.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": "Bargello",
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Galleria dell'Accademia",
+        "latitude": 43.77691,
+        "longitude": 11.25848,
+        "distanceM": 1015,
+        "viewsPerDay": null,
+        "summary": "Highlights are Michelangelo's original David (the one in Piazza della Signoria is a copy) and his unfinished Slaves. It also includes Florentine painting, a museum of musical instruments, and Russian icons. No photography is allowed inside. N.B. the \"Accademia di Belle Arti\" next door is a university department, not connected with the Gallery.",
+        "url": "https://en.wikivoyage.org/wiki/Florence",
+        "imageUrl": null,
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Palazzo Pitti",
+        "latitude": 43.765,
+        "longitude": 11.25,
+        "distanceM": 1613,
+        "viewsPerDay": null,
+        "summary": "The original Pitti was a banker; the palace has housed royalty but became best known for its Medici family treasures. It's now divided into four museums (same ticket): ground floor is the Treasury of the Grand Dukes; first floor houses the Palatine Gallery and the Royal and Imperial Apartments, second floor is the Modern Art Gallery and the Museum of Costume and Fashion. The Boboli gardens are jus",
+        "url": "https://en.wikipedia.org/wiki/Palazzo_Pitti",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Florence-PalaisPitti.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": "Palazzo Pitti",
+        "category": "landmark",
+        "why": ""
+       },
+       {
+        "title": "Museo Galileo",
+        "latitude": 43.767756,
+        "longitude": 11.255956,
+        "distanceM": 1497,
+        "viewsPerDay": null,
+        "summary": "This museum shows the evolution of the instruments used in various scientific fields such as mathematics, physics, biology, chemistry, astronomy. The room of Galileo Galilei shows some of his original instruments as well as models from his drawings. The room of Spheres and Globes houses an excellent cartographic collection. In a rather macabre twist the museum also has the middle finger of Galileo",
+        "url": "https://en.wikipedia.org/wiki/Museo_Galileo",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Firenze-museo%20storia%20della%20scienza.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": "Museo Galileo",
+        "category": "landmark",
+        "why": ""
+       }
+      ],
+      "food": {
+       "dishes": [
+        "bistecca alla fiorentina",
+        "crostini toscani",
+        "lampredotto",
+        "schiacciata sandwiches",
+        "cantuccini (biscotti di Prato)",
+        "Chianti"
+       ],
+       "advice": "Dinner usually starts between 19:00 and 21:00. Ask the price before sitting at a table: takeaway or standing prices can differ from table service, and check the price per 100 g when ordering bistecca alla fiorentina.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Florence",
+        "url": "https://en.wikivoyage.org/wiki/Florence"
+       }
+      },
+      "itinerary": {
+       "days": [
+        {
+         "day": 1,
+         "title": "Florence day 1",
+         "note": "",
+         "places": [
+          {
+           "title": "Galleria dell'Accademia",
+           "latitude": 43.77691,
+           "longitude": 11.25848,
+           "distanceM": 1015,
+           "viewsPerDay": null,
+           "summary": "Highlights are Michelangelo's original David (the one in Piazza della Signoria is a copy) and his unfinished Slaves. It also includes Florentine painting, a museum of musical instruments, and Russian icons. No photography is allowed inside. N.B. the \"Accademia di Belle Arti\" next door is a university department, not connected with the Gallery.",
+           "url": "https://en.wikivoyage.org/wiki/Florence",
+           "imageUrl": null,
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Santa Maria del Fiore",
+           "latitude": 43.773232,
+           "longitude": 11.255992,
+           "distanceM": 1029,
+           "viewsPerDay": null,
+           "summary": "The cathedral interior is to a basilica pattern; it's vast and at first feels dark and empty. Give your eyes time to adjust, and admire the stained glass windows, funeral monument of Bishop d'Orso, and altar of St Zanobius. Below is the Crypt (M-Sa 10:00-17:00) with remains of the preceding cathedral of Santa Reparata, and the tomb of Brunelleschi. Giotto is believed to lie here somewhere, but his",
+           "url": "https://en.wikipedia.org/wiki/Florence_Cathedral",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Duomo%20Firenze.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": "Florence Cathedral",
+           "category": "landmark",
+           "why": ""
+          }
+         ],
+         "travelKm": 0.5
+        },
+        {
+         "day": 2,
+         "title": "Florence day 2",
+         "note": "",
+         "places": [
+          {
+           "title": "Galleria degli Uffizi",
+           "latitude": 43.768439,
+           "longitude": 11.2559,
+           "distanceM": 1430,
+           "viewsPerDay": null,
+           "summary": "Outstanding fine art museum with Renaissance paintings and sculptures from classical antiquity. It's in a late 16th-century palazzo designed by Vasari, in two wings enclosing a long narrow courtyard, effectively a street, an innovation in its day. Originally the palazzo was magistrates' offices (hence \"Uffizi\") and state archives; then it came to house the Medici's vast art collection. However, on",
+           "url": "https://en.wikipedia.org/wiki/Uffizi",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Galleria%20degli%20Uffizi%20court%20crop.JPG?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": "Uffizi",
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Bargello",
+           "latitude": 43.7704,
+           "longitude": 11.25801,
+           "distanceM": 1363,
+           "viewsPerDay": null,
+           "summary": "Used as a barracks and prison until the 19th century, this museum houses some of the best Renaissance and Mannerist sculpture. Big names here include Michelangelo, Donatello, Ammannati, Bandinelli, Andrea and Jacopo Sansovino, Desiderio da Settignano, Giambologna, and Antonio Rossellino. It also displays ceramics, textiles & tapestries, ivory, silver, armour and coins. Allow two hours. Not nearly ",
+           "url": "https://en.wikipedia.org/wiki/Bargello",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sala%20del%20Verrocchio%20museo%20nazionale%20del%20Bargello%20Firenze.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": "Bargello",
+           "category": "landmark",
+           "why": ""
+          }
+         ],
+         "travelKm": 0.3
+        },
+        {
+         "day": 3,
+         "title": "Florence day 3",
+         "note": "",
+         "places": [
+          {
+           "title": "Palazzo Pitti",
+           "latitude": 43.765,
+           "longitude": 11.25,
+           "distanceM": 1613,
+           "viewsPerDay": null,
+           "summary": "The original Pitti was a banker; the palace has housed royalty but became best known for its Medici family treasures. It's now divided into four museums (same ticket): ground floor is the Treasury of the Grand Dukes; first floor houses the Palatine Gallery and the Royal and Imperial Apartments, second floor is the Modern Art Gallery and the Museum of Costume and Fashion. The Boboli gardens are jus",
+           "url": "https://en.wikipedia.org/wiki/Palazzo_Pitti",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Florence-PalaisPitti.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": "Palazzo Pitti",
+           "category": "landmark",
+           "why": ""
+          },
+          {
+           "title": "Museo Galileo",
+           "latitude": 43.767756,
+           "longitude": 11.255956,
+           "distanceM": 1497,
+           "viewsPerDay": null,
+           "summary": "This museum shows the evolution of the instruments used in various scientific fields such as mathematics, physics, biology, chemistry, astronomy. The room of Galileo Galilei shows some of his original instruments as well as models from his drawings. The room of Spheres and Globes houses an excellent cartographic collection. In a rather macabre twist the museum also has the middle finger of Galileo",
+           "url": "https://en.wikipedia.org/wiki/Museo_Galileo",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Firenze-museo%20storia%20della%20scienza.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": "Museo Galileo",
+           "category": "landmark",
+           "why": ""
+          }
+         ],
+         "travelKm": 0.6
+        }
+       ],
+       "unscheduledDays": 0,
+       "droppedForPace": 0,
+       "totalTravelKm": 1.4
+      },
+      "critique": {
+       "defects": [],
+       "approved": true
+      },
+      "missing": [
+       "travelMonth",
+       "budget"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "brief": {
+   "destination": "Marrakesh",
+   "destinationCity": null,
+   "durationDays": 4,
+   "travelMonth": "March",
+   "budget": null,
+   "partySize": 2,
+   "pace": null,
+   "interests": [
+    "markets",
+    "food"
+   ],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 136,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 2278,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 2142,
+     "summary": "Marrakesh \u2192 Marrakesh, Morocco"
+    }
+   },
+   {
+    "t": 2279,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Marrakesh",
+      "destinationCity": null,
+      "durationDays": 4,
+      "travelMonth": "March",
+      "budget": null,
+      "partySize": 2,
+      "pace": null,
+      "interests": [
+       "markets",
+       "food"
+      ],
+      "constraints": []
+     },
+     "place": {
+      "name": "Marrakesh",
+      "country": "Morocco",
+      "countryCode": "MA",
+      "admin1": "Marrakesh-Safi",
+      "latitude": 31.63416,
+      "longitude": -7.99994,
+      "timezone": "Africa/Casablanca",
+      "population": 995871
+     },
+     "alternatives": []
+    }
+   },
+   {
+    "t": 2279,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 2279,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 2279,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 2279,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 4270,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 1938,
+     "summary": "6 dishes"
+    }
+   },
+   {
+    "t": 4708,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 2425,
+     "summary": "23.5/9.9C in March"
+    }
+   },
+   {
+    "t": 4837,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 2554,
+     "summary": "Marrakech guide"
+    }
+   },
+   {
+    "t": 7342,
+    "e": {
+     "type": "agent:done",
+     "agent": "places",
+     "ms": 5048,
+     "summary": "12 places"
+    }
+   },
+   {
+    "t": 7342,
+    "e": {
+     "type": "agent:start",
+     "agent": "composer"
+    }
+   },
+   {
+    "t": 10233,
+    "e": {
+     "type": "agent:done",
+     "agent": "composer",
+     "ms": 2907,
+     "summary": "4 days, 4.2km"
+    }
+   },
+   {
+    "t": 10233,
+    "e": {
+     "type": "agent:start",
+     "agent": "critic"
+    }
+   },
+   {
+    "t": 11916,
+    "e": {
+     "type": "agent:done",
+     "agent": "critic",
+     "ms": 1677,
+     "summary": "approved, 0 note(s)"
+    }
+   },
+   {
+    "t": 11917,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Marrakesh",
+       "destinationCity": null,
+       "durationDays": 4,
+       "travelMonth": "March",
+       "budget": null,
+       "partySize": 2,
+       "pace": null,
+       "interests": [
+        "markets",
+        "food"
+       ],
+       "constraints": []
+      },
+      "place": {
+       "name": "Marrakesh",
+       "country": "Morocco",
+       "countryCode": "MA",
+       "admin1": "Marrakesh-Safi",
+       "latitude": 31.63416,
+       "longitude": -7.99994,
+       "timezone": "Africa/Casablanca",
+       "population": 995871
+      },
+      "alternatives": [],
+      "destination": {
+       "overview": "Marrakech is one of Morocco\u2019s imperial cities and its main tourist destination. It is divided between the historic Medina, with narrow passageways, local shops and the Djemaa El-Fna square, and Gueliz, the modern European-style district with restaurants and big-brand stores.",
+       "gettingAround": "The Medina is explored on foot, with substantial walking. Buses and petits taxis serve the rest of the city; buses connect major areas and the airport.",
+       "getIn": "Marrakech-Menara Airport has flights from many European cities and domestic Moroccan destinations. Connections from Casablanca take about 45 minutes by air.",
+       "bestTime": null,
+       "activities": [
+        {
+         "name": "Chez Ali Fantasia",
+         "description": "Horse show, acrobats on Arabian horses firing rifles in the air, horseback acrobatics, belly dancing, etc.",
+         "url": "https://www.fantasia-marrakech.com/"
+        },
+        {
+         "name": "Stade de Marrakesh",
+         "description": "This is multi-use but mostly for football, with a capacity of 41,356.",
+         "url": null
+        },
+        {
+         "name": "Marrakech Paragliding",
+         "description": "Leave the city behind and discover the incredible beauty of Morocco from above!",
+         "url": "https://marrakechparaglidingactivity.com/"
+        },
+        {
+         "name": "Moratra Medina walking tour",
+         "description": "A 2- to 4-hour walk through the old city with a licensed local guide, covering how the souks and their crafts are organised and landmarks such as the Bahia Palace, Ben Youssef Madrasa and the Saadian\u2026",
+         "url": "https://moratra.com/marrakech-medina-walking-tour/"
+        },
+        {
+         "name": "Les Bains de Marrakech",
+         "description": "Tourists-oriented in good sense: couples can have hammam together in a private room.",
+         "url": "http://www.lesbainsdemarrakech.com"
+        },
+        {
+         "name": "Thai marrakech",
+         "description": "Bann Thai institute is a beauty center based in the heart of Marrakech.",
+         "url": "http://www.massage-thai-marrakech.com/hammam-marrakech/"
+        },
+        {
+         "name": "Hamam Essalama",
+         "description": "Friendly staff, however, no English or French (other locals helped without any problem)",
+         "url": null
+        },
+        {
+         "name": "\u00d4 Bain de Lina",
+         "description": "Friendly staff, however, no English or French; other customers likely to help you out.",
+         "url": "https://www.massage-marrakech.ma/"
+        }
+       ],
+       "safety": "The guide warns that thefts occur and that scammers may falsely claim a Medina street is closed to lure visitors into a quiet alley.",
+       "etiquette": null,
+       "source": {
+        "title": "Marrakech",
+        "url": "https://en.wikivoyage.org/wiki/Marrakech"
+       }
+      },
+      "climate": {
+       "normals": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 23.5,
+        "avgLowC": 9.9,
+        "avgPrecipitationMm": 37,
+        "rainyDayFraction": 0.17,
+        "recordHighC": 36.5,
+        "recordLowC": 4.5,
+        "avgWindKph": 17.2,
+        "peakWindKph": 38.7
+       },
+       "year": {
+        "January": {
+         "month": "January",
+         "yearsSampled": 5,
+         "avgHighC": 21.3,
+         "avgLowC": 6.7,
+         "avgPrecipitationMm": 13,
+         "rainyDayFraction": 0.09,
+         "recordHighC": 28.9,
+         "recordLowC": 0.9,
+         "avgWindKph": 12.6,
+         "peakWindKph": 31.2
+        },
+        "February": {
+         "month": "February",
+         "yearsSampled": 5,
+         "avgHighC": 22.4,
+         "avgLowC": 8.2,
+         "avgPrecipitationMm": 39,
+         "rainyDayFraction": 0.15,
+         "recordHighC": 31.7,
+         "recordLowC": 0.4,
+         "avgWindKph": 14.2,
+         "peakWindKph": 25.7
+        },
+        "March": {
+         "month": "March",
+         "yearsSampled": 5,
+         "avgHighC": 23.5,
+         "avgLowC": 9.9,
+         "avgPrecipitationMm": 37,
+         "rainyDayFraction": 0.17,
+         "recordHighC": 36.5,
+         "recordLowC": 4.5,
+         "avgWindKph": 17.2,
+         "peakWindKph": 38.7
+        },
+        "April": {
+         "month": "April",
+         "yearsSampled": 5,
+         "avgHighC": 27.9,
+         "avgLowC": 13,
+         "avgPrecipitationMm": 23,
+         "rainyDayFraction": 0.1,
+         "recordHighC": 41.2,
+         "recordLowC": 7.2,
+         "avgWindKph": 19,
+         "peakWindKph": 33.2
+        },
+        "May": {
+         "month": "May",
+         "yearsSampled": 5,
+         "avgHighC": 31.6,
+         "avgLowC": 15.7,
+         "avgPrecipitationMm": 8,
+         "rainyDayFraction": 0.08,
+         "recordHighC": 43.2,
+         "recordLowC": 9.8,
+         "avgWindKph": 19.7,
+         "peakWindKph": 30.6
+        },
+        "June": {
+         "month": "June",
+         "yearsSampled": 5,
+         "avgHighC": 34.5,
+         "avgLowC": 18.7,
+         "avgPrecipitationMm": 1,
+         "rainyDayFraction": 0,
+         "recordHighC": 45.4,
+         "recordLowC": 13.9,
+         "avgWindKph": 19.4,
+         "peakWindKph": 29.3
+        },
+        "July": {
+         "month": "July",
+         "yearsSampled": 5,
+         "avgHighC": 40.1,
+         "avgLowC": 21.9,
+         "avgPrecipitationMm": 0,
+         "rainyDayFraction": 0,
+         "recordHighC": 48.5,
+         "recordLowC": 15.4,
+         "avgWindKph": 18.6,
+         "peakWindKph": 29.2
+        },
+        "August": {
+         "month": "August",
+         "yearsSampled": 5,
+         "avgHighC": 39.2,
+         "avgLowC": 22.1,
+         "avgPrecipitationMm": 0,
+         "rainyDayFraction": 0,
+         "recordHighC": 47.5,
+         "recordLowC": 15.8,
+         "avgWindKph": 18.4,
+         "peakWindKph": 30.1
+        },
+        "September": {
+         "month": "September",
+         "yearsSampled": 5,
+         "avgHighC": 33.6,
+         "avgLowC": 19,
+         "avgPrecipitationMm": 7,
+         "rainyDayFraction": 0.03,
+         "recordHighC": 43,
+         "recordLowC": 12.9,
+         "avgWindKph": 17.6,
+         "peakWindKph": 33.8
+        },
+        "October": {
+         "month": "October",
+         "yearsSampled": 5,
+         "avgHighC": 30.9,
+         "avgLowC": 16.2,
+         "avgPrecipitationMm": 14,
+         "rainyDayFraction": 0.07,
+         "recordHighC": 40.5,
+         "recordLowC": 9.7,
+         "avgWindKph": 14.9,
+         "peakWindKph": 32.5
+        },
+        "November": {
+         "month": "November",
+         "yearsSampled": 5,
+         "avgHighC": 25.9,
+         "avgLowC": 11.2,
+         "avgPrecipitationMm": 10,
+         "rainyDayFraction": 0.07,
+         "recordHighC": 34.7,
+         "recordLowC": 4.3,
+         "avgWindKph": 13,
+         "peakWindKph": 25.9
+        },
+        "December": {
+         "month": "December",
+         "yearsSampled": 5,
+         "avgHighC": 21.2,
+         "avgLowC": 8,
+         "avgPrecipitationMm": 46,
+         "rainyDayFraction": 0.19,
+         "recordHighC": 28.4,
+         "recordLowC": 3.1,
+         "avgWindKph": 12.1,
+         "peakWindKph": 31.5
+        }
+       },
+       "summary": "March is generally mild and dry in Marrakesh, with warm afternoons around 23.5C and cooler nights near 9.9C. Meaningful rain falls on 17% of days, so most days are likely to be dry.",
+       "packing": [
+        "Lightweight daytime clothing for highs around 23.5C",
+        "A light jacket or sweater for evenings near 9.9C",
+        "Comfortable walking shoes for sightseeing",
+        "A compact umbrella or light rain layer, as 17% of days have meaningful rain"
+       ],
+       "caution": null,
+       "comfortRating": 5
+      },
+      "climateYear": {
+       "January": {
+        "month": "January",
+        "yearsSampled": 5,
+        "avgHighC": 21.3,
+        "avgLowC": 6.7,
+        "avgPrecipitationMm": 13,
+        "rainyDayFraction": 0.09,
+        "recordHighC": 28.9,
+        "recordLowC": 0.9,
+        "avgWindKph": 12.6,
+        "peakWindKph": 31.2
+       },
+       "February": {
+        "month": "February",
+        "yearsSampled": 5,
+        "avgHighC": 22.4,
+        "avgLowC": 8.2,
+        "avgPrecipitationMm": 39,
+        "rainyDayFraction": 0.15,
+        "recordHighC": 31.7,
+        "recordLowC": 0.4,
+        "avgWindKph": 14.2,
+        "peakWindKph": 25.7
+       },
+       "March": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 23.5,
+        "avgLowC": 9.9,
+        "avgPrecipitationMm": 37,
+        "rainyDayFraction": 0.17,
+        "recordHighC": 36.5,
+        "recordLowC": 4.5,
+        "avgWindKph": 17.2,
+        "peakWindKph": 38.7
+       },
+       "April": {
+        "month": "April",
+        "yearsSampled": 5,
+        "avgHighC": 27.9,
+        "avgLowC": 13,
+        "avgPrecipitationMm": 23,
+        "rainyDayFraction": 0.1,
+        "recordHighC": 41.2,
+        "recordLowC": 7.2,
+        "avgWindKph": 19,
+        "peakWindKph": 33.2
+       },
+       "May": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 31.6,
+        "avgLowC": 15.7,
+        "avgPrecipitationMm": 8,
+        "rainyDayFraction": 0.08,
+        "recordHighC": 43.2,
+        "recordLowC": 9.8,
+        "avgWindKph": 19.7,
+        "peakWindKph": 30.6
+       },
+       "June": {
+        "month": "June",
+        "yearsSampled": 5,
+        "avgHighC": 34.5,
+        "avgLowC": 18.7,
+        "avgPrecipitationMm": 1,
+        "rainyDayFraction": 0,
+        "recordHighC": 45.4,
+        "recordLowC": 13.9,
+        "avgWindKph": 19.4,
+        "peakWindKph": 29.3
+       },
+       "July": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 40.1,
+        "avgLowC": 21.9,
+        "avgPrecipitationMm": 0,
+        "rainyDayFraction": 0,
+        "recordHighC": 48.5,
+        "recordLowC": 15.4,
+        "avgWindKph": 18.6,
+        "peakWindKph": 29.2
+       },
+       "August": {
+        "month": "August",
+        "yearsSampled": 5,
+        "avgHighC": 39.2,
+        "avgLowC": 22.1,
+        "avgPrecipitationMm": 0,
+        "rainyDayFraction": 0,
+        "recordHighC": 47.5,
+        "recordLowC": 15.8,
+        "avgWindKph": 18.4,
+        "peakWindKph": 30.1
+       },
+       "September": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 33.6,
+        "avgLowC": 19,
+        "avgPrecipitationMm": 7,
+        "rainyDayFraction": 0.03,
+        "recordHighC": 43,
+        "recordLowC": 12.9,
+        "avgWindKph": 17.6,
+        "peakWindKph": 33.8
+       },
+       "October": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 30.9,
+        "avgLowC": 16.2,
+        "avgPrecipitationMm": 14,
+        "rainyDayFraction": 0.07,
+        "recordHighC": 40.5,
+        "recordLowC": 9.7,
+        "avgWindKph": 14.9,
+        "peakWindKph": 32.5
+       },
+       "November": {
+        "month": "November",
+        "yearsSampled": 5,
+        "avgHighC": 25.9,
+        "avgLowC": 11.2,
+        "avgPrecipitationMm": 10,
+        "rainyDayFraction": 0.07,
+        "recordHighC": 34.7,
+        "recordLowC": 4.3,
+        "avgWindKph": 13,
+        "peakWindKph": 25.9
+       },
+       "December": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 21.2,
+        "avgLowC": 8,
+        "avgPrecipitationMm": 46,
+        "rainyDayFraction": 0.19,
+        "recordHighC": 28.4,
+        "recordLowC": 3.1,
+        "avgWindKph": 12.1,
+        "peakWindKph": 31.5
+       }
+      },
+      "places": [
+       {
+        "title": "The Souks",
+        "latitude": 31.6271,
+        "longitude": -7.98727,
+        "distanceM": 1434,
+        "viewsPerDay": null,
+        "summary": "Markets of Marrakech, just adjacent to Place Djemaa El-Fna, are where you can buy almost anything, from spices to shoes, jellabas to kaftans, and tea pots to tagines. Undoubtedly, being a foreigner means you will end up paying higher prices than a native would, but be sure to bargain nonetheless. If you happen to run out of dirham, you will also find plenty of people in the souks who will eagerly ",
+        "url": "https://en.wikivoyage.org/wiki/Marrakech",
+        "imageUrl": null,
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "market",
+        "why": "browse spices, teapots and other market goods"
+       },
+       {
+        "title": "Jemaa el-Fnaa",
+        "latitude": 31.625833333333333,
+        "longitude": -7.989444444444445,
+        "distanceM": 1358,
+        "viewsPerDay": 107,
+        "summary": "Jemaa el-Fnaa (Arabic: \u0633\u0627\u062d\u0629 \u062c\u0627\u0645\u0639 \u0627\u0644\u0641\u0646\u0627\u0621, romanized: S\u0101\u1e25at J\u0101mi\u02bf al-Fan\u0101\u02be; Standard Moroccan Tamazight: \u2d4a\u2d30\u2d4e\u2d44 \u2d4d\u2d3c\u2d4f\u2d30, romanized: Jam\u025b Lfna), also Jemaa el-Fna, Djema el-Fna or Djemaa el-Fnaa, is a square and market place in the medina quarter (old city) of Marrakesh, Morocco. It remains the main square of Marrakesh, used by locals and tourists.",
+        "url": "https://en.wikipedia.org/wiki/Jemaa_el-Fnaa",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Djemaa_el_Fna.jpg/960px-Djemaa_el_Fna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageWidth": 640,
+        "imageHeight": 427,
+        "source": "both",
+        "articleTitle": "Jemaa el-Fnaa",
+        "category": "market",
+        "why": "experience Marrakesh\u2019s celebrated central square"
+       },
+       {
+        "title": "Medina",
+        "latitude": 31.63318,
+        "longitude": -7.98869,
+        "distanceM": 1071,
+        "viewsPerDay": null,
+        "summary": "The Medina is the old city quarter located within the sandstone city walls that give Marrakech the nickname the Red City. As an ancient hub, it contains a maze of narrow streets and outdoor marketplaces.",
+        "url": "https://en.wikivoyage.org/wiki/Marrakech",
+        "imageUrl": null,
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "neighbourhood",
+        "why": "wander the old city\u2019s maze of streets"
+       },
+       {
+        "title": "Moroccan Culinary Arts Museum",
+        "latitude": 31.62158,
+        "longitude": -7.98425,
+        "distanceM": 2040,
+        "viewsPerDay": null,
+        "summary": "If you are interested in food and eating culture, you will enjoy this museum. Audiovisual information about the rich culinary culture of Marocco, its ingredients, techniques and traditions. You can also touch and smell many things. They also sport a very well equipped cooking school.",
+        "url": "https://en.wikivoyage.org/wiki/Marrakech",
+        "imageUrl": null,
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "museum",
+        "why": "explore Moroccan ingredients and eating culture"
+       },
+       {
+        "title": "Tanneries",
+        "latitude": 31.63367,
+        "longitude": -7.97862,
+        "distanceM": 2019,
+        "viewsPerDay": null,
+        "summary": "Visiting the tanneries can be an interesting experience. Even if some people tell you the area is only for locals, it is possible to visit the Tanneries without paying a youngster. After finding a tannery, ask one of the workers if you can visit it and take pictures",
+        "url": "https://en.wikivoyage.org/wiki/Marrakech",
+        "imageUrl": null,
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "historic",
+        "why": "see the traditional tanneries"
+       },
+       {
+        "title": "Ben Youssef Madrasa",
+        "latitude": 31.631944444444446,
+        "longitude": -7.986194444444444,
+        "distanceM": 1324,
+        "viewsPerDay": 84,
+        "summary": "The Ben Youssef Madrasa (Arabic: \u0645\u062f\u0631\u0633\u0629 \u0627\u0628\u0646 \u064a\u0648\u0633\u0641; also transliterated as Bin Yusuf or Ibn Yusuf Madrasa) is an Islamic madrasa (college) in Marrakesh, Morocco. The madrasa is named after the adjacent Ben Youssef Mosque, and was commissioned in 1564\u201365 CE by the Saadian sultan Abdallah al-Ghalib.",
+        "url": "https://en.wikipedia.org/wiki/Ben_Youssef_Madrasa",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Coranic_School_%28106589859%29.jpeg/960px-Coranic_School_%28106589859%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageWidth": 640,
+        "imageHeight": 427,
+        "source": "both",
+        "articleTitle": "Ben Youssef Madrasa",
+        "category": "historic",
+        "why": "visit a historic Islamic college"
+       },
+       {
+        "title": "Bahia Palace",
+        "latitude": 31.621591666666667,
+        "longitude": -7.982230555555556,
+        "distanceM": 2183,
+        "viewsPerDay": 92,
+        "summary": "The Bahia Palace (Arabic: \u0642\u0635\u0631 \u0627\u0644\u0628\u0627\u0647\u064a\u0629) is a mid to late 19th-century palace in Marrakesh, Morocco. The palace was first begun by Si Musa, grand vizier under the Alawi sultan Muhammad ibn Abd al-Rahman, in the 1860s.",
+        "url": "https://en.wikipedia.org/wiki/Bahia_Palace",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Bahia_Palace_large_court.jpg/960px-Bahia_Palace_large_court.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageWidth": 640,
+        "imageHeight": 427,
+        "source": "both",
+        "articleTitle": "Bahia Palace",
+        "category": "historic",
+        "why": "explore a 19th-century palace"
+       },
+       {
+        "title": "El Badi Palace",
+        "latitude": 31.6187,
+        "longitude": -7.9853,
+        "distanceM": 2208,
+        "viewsPerDay": null,
+        "summary": "The palace complex is extensive, with ruins, courtyards, underground passages and exhibitions. The terrace offers views over the surrounding Medina and the Atlas Mountains on clear days. Allow around 45\u201390 minutes to explore the main areas. Visitors should check current information before travelling. (updated Aug 2026)",
+        "url": "https://en.wikipedia.org/wiki/Landmarks_of_Marrakesh%23Badi_Palace",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/El%20Badi%20Palace%20Panorama%202.jpg?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": "Landmarks of Marrakesh#Badi Palace",
+        "category": "historic",
+        "why": "wander palace ruins and view the Medina from the terrace"
+       },
+       {
+        "title": "Dar el Bacha",
+        "latitude": 31.631573,
+        "longitude": -7.992403,
+        "distanceM": 769,
+        "viewsPerDay": 34,
+        "summary": "Dar el Bacha (Arabic: \u062f\u0627\u0631 \u0627\u0644\u0628\u0627\u0634\u0627, lit. 'House of the Pasha') is a palace situated in the old medina of Marrakesh, Morocco.",
+        "url": "https://en.wikipedia.org/wiki/Dar_el_Bacha",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Dar_El_Bacha_Thami_EL_Glaoui.jpg/960px-Dar_El_Bacha_Thami_EL_Glaoui.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageWidth": 640,
+        "imageHeight": 427,
+        "source": "wikipedia",
+        "articleTitle": "Dar el Bacha",
+        "category": "historic",
+        "why": "see a palace in the old medina"
+       },
+       {
+        "title": "Marrakech Museum",
+        "latitude": 31.63158,
+        "longitude": -7.98633,
+        "distanceM": 1320,
+        "viewsPerDay": null,
+        "summary": "It's housed in the Dar Menebhi Palace, constructed at the end of the 19th century.",
+        "url": "https://en.wikipedia.org/wiki/Marrakech_Museum",
+        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20de%20Marrakech%2006.JPG?width=640",
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": "Marrakech Museum",
+        "category": "museum",
+        "why": "visit a museum housed in a 19th-century palace"
+       },
+       {
+        "title": "Maison de la Photographie",
+        "latitude": 31.63206,
+        "longitude": -7.98442,
+        "distanceM": 1488,
+        "viewsPerDay": null,
+        "summary": "A little photography museum, it has one of the highest roof terraces in the Medina. Ticket is also valid for Museum of Mouassin Music.",
+        "url": "https://en.wikivoyage.org/wiki/Marrakech",
+        "imageUrl": null,
+        "imageWidth": null,
+        "imageHeight": null,
+        "source": "wikivoyage",
+        "articleTitle": null,
+        "category": "museum",
+        "why": "see photography and a rooftop view of the Medina"
+       },
+       {
+        "title": "Majorelle Garden",
+        "latitude": 31.642777777777777,
+        "longitude": -8.003055555555555,
+        "distanceM": 1003,
+        "viewsPerDay": 131,
+        "summary": "The Majorelle Garden (French: Jardin Majorelle; Arabic: \u062d\u062f\u064a\u0642\u0629 \u0645\u0627\u062c\u0648\u0631\u064a\u0644, romanized: hadiqat mmajuril; Berber languages: \u2d53\u2d54\u2d5c\u2d49 \u2d4e\u2d30\u2d4a\u2d53\u2d54\u2d49\u2d4d, romanized: urti majuril) is a one-hectare (two-acre) botanical garden and artist's landscape garden in Marrakesh, Morocco. It was created by the French Orientalist artist Jacques Majorelle over almost forty years, starting in 1923, and features a Cubist villa designed",
+        "url": "https://en.wikipedia.org/wiki/Majorelle_Garden",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Le_jardin_des_majorelle_40.JPG/960px-Le_jardin_des_majorelle_40.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "imageWidth": 640,
+        "imageHeight": 425,
+        "source": "both",
+        "articleTitle": "Majorelle Garden",
+        "category": "park",
+        "why": "spend time in a notable garden"
+       }
+      ],
+      "food": {
+       "dishes": [
+        "Tajine",
+        "Couscous",
+        "Harira soup",
+        "Fried aubergines",
+        "Riifa",
+        "Jus d\u2019Orange (fresh orange juice)"
+       ],
+       "advice": "For a local market-food experience, eat at the Djemaa El-Fna stalls, where locals favour cheaper stalls without greeters. Prices vary; check drink prices before ordering, and note that stalls may bring starters without asking and charge for them.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Marrakech",
+        "url": "https://en.wikivoyage.org/wiki/Marrakech"
+       }
+      },
+      "itinerary": {
+       "days": [
+        {
+         "day": 1,
+         "title": "Garden and old medina",
+         "note": "These stops are within 1.7 km of one another, so leave room to wander the medina streets.",
+         "places": [
+          {
+           "title": "Majorelle Garden",
+           "latitude": 31.642777777777777,
+           "longitude": -8.003055555555555,
+           "distanceM": 1003,
+           "viewsPerDay": 131,
+           "summary": "The Majorelle Garden (French: Jardin Majorelle; Arabic: \u062d\u062f\u064a\u0642\u0629 \u0645\u0627\u062c\u0648\u0631\u064a\u0644, romanized: hadiqat mmajuril; Berber languages: \u2d53\u2d54\u2d5c\u2d49 \u2d4e\u2d30\u2d4a\u2d53\u2d54\u2d49\u2d4d, romanized: urti majuril) is a one-hectare (two-acre) botanical garden and artist's landscape garden in Marrakesh, Morocco. It was created by the French Orientalist artist Jacques Majorelle over almost forty years, starting in 1923, and features a Cubist villa designed",
+           "url": "https://en.wikipedia.org/wiki/Majorelle_Garden",
+           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Le_jardin_des_majorelle_40.JPG/960px-Le_jardin_des_majorelle_40.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+           "imageWidth": 640,
+           "imageHeight": 425,
+           "source": "both",
+           "articleTitle": "Majorelle Garden",
+           "category": "park",
+           "why": "spend time in a notable garden"
+          },
+          {
+           "title": "Dar el Bacha",
+           "latitude": 31.631573,
+           "longitude": -7.992403,
+           "distanceM": 769,
+           "viewsPerDay": 34,
+           "summary": "Dar el Bacha (Arabic: \u062f\u0627\u0631 \u0627\u0644\u0628\u0627\u0634\u0627, lit. 'House of the Pasha') is a palace situated in the old medina of Marrakesh, Morocco.",
+           "url": "https://en.wikipedia.org/wiki/Dar_el_Bacha",
+           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Dar_El_Bacha_Thami_EL_Glaoui.jpg/960px-Dar_El_Bacha_Thami_EL_Glaoui.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+           "imageWidth": 640,
+           "imageHeight": 427,
+           "source": "wikipedia",
+           "articleTitle": "Dar el Bacha",
+           "category": "historic",
+           "why": "see a palace in the old medina"
+          },
+          {
+           "title": "Medina",
+           "latitude": 31.63318,
+           "longitude": -7.98869,
+           "distanceM": 1071,
+           "viewsPerDay": null,
+           "summary": "The Medina is the old city quarter located within the sandstone city walls that give Marrakech the nickname the Red City. As an ancient hub, it contains a maze of narrow streets and outdoor marketplaces.",
+           "url": "https://en.wikivoyage.org/wiki/Marrakech",
+           "imageUrl": null,
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "neighbourhood",
+           "why": "wander the old city\u2019s maze of streets"
+          }
+         ],
+         "travelKm": 2
+        },
+        {
+         "day": 2,
+         "title": "Palace and markets",
+         "note": "The stops are within 0.7 km of one another, making it easy to browse the souks before reaching the square.",
+         "places": [
+          {
+           "title": "Marrakech Museum",
+           "latitude": 31.63158,
+           "longitude": -7.98633,
+           "distanceM": 1320,
+           "viewsPerDay": null,
+           "summary": "It's housed in the Dar Menebhi Palace, constructed at the end of the 19th century.",
+           "url": "https://en.wikipedia.org/wiki/Marrakech_Museum",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Museo%20de%20Marrakech%2006.JPG?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": "Marrakech Museum",
+           "category": "museum",
+           "why": "visit a museum housed in a 19th-century palace"
+          },
+          {
+           "title": "The Souks",
+           "latitude": 31.6271,
+           "longitude": -7.98727,
+           "distanceM": 1434,
+           "viewsPerDay": null,
+           "summary": "Markets of Marrakech, just adjacent to Place Djemaa El-Fna, are where you can buy almost anything, from spices to shoes, jellabas to kaftans, and tea pots to tagines. Undoubtedly, being a foreigner means you will end up paying higher prices than a native would, but be sure to bargain nonetheless. If you happen to run out of dirham, you will also find plenty of people in the souks who will eagerly ",
+           "url": "https://en.wikivoyage.org/wiki/Marrakech",
+           "imageUrl": null,
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "market",
+           "why": "browse spices, teapots and other market goods"
+          },
+          {
+           "title": "Jemaa el-Fnaa",
+           "latitude": 31.625833333333333,
+           "longitude": -7.989444444444445,
+           "distanceM": 1358,
+           "viewsPerDay": 107,
+           "summary": "Jemaa el-Fnaa (Arabic: \u0633\u0627\u062d\u0629 \u062c\u0627\u0645\u0639 \u0627\u0644\u0641\u0646\u0627\u0621, romanized: S\u0101\u1e25at J\u0101mi\u02bf al-Fan\u0101\u02be; Standard Moroccan Tamazight: \u2d4a\u2d30\u2d4e\u2d44 \u2d4d\u2d3c\u2d4f\u2d30, romanized: Jam\u025b Lfna), also Jemaa el-Fna, Djema el-Fna or Djemaa el-Fnaa, is a square and market place in the medina quarter (old city) of Marrakesh, Morocco. It remains the main square of Marrakesh, used by locals and tourists.",
+           "url": "https://en.wikipedia.org/wiki/Jemaa_el-Fnaa",
+           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Djemaa_el_Fna.jpg/960px-Djemaa_el_Fna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+           "imageWidth": 640,
+           "imageHeight": 427,
+           "source": "both",
+           "articleTitle": "Jemaa el-Fnaa",
+           "category": "market",
+           "why": "experience Marrakesh\u2019s celebrated central square"
+          }
+         ],
+         "travelKm": 0.8
+        },
+        {
+         "day": 3,
+         "title": "Medina heritage and views",
+         "note": "These stops are within 0.7 km of one another, with a rooftop view to finish the day.",
+         "places": [
+          {
+           "title": "Tanneries",
+           "latitude": 31.63367,
+           "longitude": -7.97862,
+           "distanceM": 2019,
+           "viewsPerDay": null,
+           "summary": "Visiting the tanneries can be an interesting experience. Even if some people tell you the area is only for locals, it is possible to visit the Tanneries without paying a youngster. After finding a tannery, ask one of the workers if you can visit it and take pictures",
+           "url": "https://en.wikivoyage.org/wiki/Marrakech",
+           "imageUrl": null,
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "historic",
+           "why": "see the traditional tanneries"
+          },
+          {
+           "title": "Ben Youssef Madrasa",
+           "latitude": 31.631944444444446,
+           "longitude": -7.986194444444444,
+           "distanceM": 1324,
+           "viewsPerDay": 84,
+           "summary": "The Ben Youssef Madrasa (Arabic: \u0645\u062f\u0631\u0633\u0629 \u0627\u0628\u0646 \u064a\u0648\u0633\u0641; also transliterated as Bin Yusuf or Ibn Yusuf Madrasa) is an Islamic madrasa (college) in Marrakesh, Morocco. The madrasa is named after the adjacent Ben Youssef Mosque, and was commissioned in 1564\u201365 CE by the Saadian sultan Abdallah al-Ghalib.",
+           "url": "https://en.wikipedia.org/wiki/Ben_Youssef_Madrasa",
+           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Coranic_School_%28106589859%29.jpeg/960px-Coranic_School_%28106589859%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+           "imageWidth": 640,
+           "imageHeight": 427,
+           "source": "both",
+           "articleTitle": "Ben Youssef Madrasa",
+           "category": "historic",
+           "why": "visit a historic Islamic college"
+          },
+          {
+           "title": "Maison de la Photographie",
+           "latitude": 31.63206,
+           "longitude": -7.98442,
+           "distanceM": 1488,
+           "viewsPerDay": null,
+           "summary": "A little photography museum, it has one of the highest roof terraces in the Medina. Ticket is also valid for Museum of Mouassin Music.",
+           "url": "https://en.wikivoyage.org/wiki/Marrakech",
+           "imageUrl": null,
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "museum",
+           "why": "see photography and a rooftop view of the Medina"
+          }
+         ],
+         "travelKm": 0.9
+        },
+        {
+         "day": 4,
+         "title": "Palaces and food culture",
+         "note": "The stops are within 0.4 km of one another, and the palace terrace offers a view to end the day.",
+         "places": [
+          {
+           "title": "Bahia Palace",
+           "latitude": 31.621591666666667,
+           "longitude": -7.982230555555556,
+           "distanceM": 2183,
+           "viewsPerDay": 92,
+           "summary": "The Bahia Palace (Arabic: \u0642\u0635\u0631 \u0627\u0644\u0628\u0627\u0647\u064a\u0629) is a mid to late 19th-century palace in Marrakesh, Morocco. The palace was first begun by Si Musa, grand vizier under the Alawi sultan Muhammad ibn Abd al-Rahman, in the 1860s.",
+           "url": "https://en.wikipedia.org/wiki/Bahia_Palace",
+           "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Bahia_Palace_large_court.jpg/960px-Bahia_Palace_large_court.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+           "imageWidth": 640,
+           "imageHeight": 427,
+           "source": "both",
+           "articleTitle": "Bahia Palace",
+           "category": "historic",
+           "why": "explore a 19th-century palace"
+          },
+          {
+           "title": "Moroccan Culinary Arts Museum",
+           "latitude": 31.62158,
+           "longitude": -7.98425,
+           "distanceM": 2040,
+           "viewsPerDay": null,
+           "summary": "If you are interested in food and eating culture, you will enjoy this museum. Audiovisual information about the rich culinary culture of Marocco, its ingredients, techniques and traditions. You can also touch and smell many things. They also sport a very well equipped cooking school.",
+           "url": "https://en.wikivoyage.org/wiki/Marrakech",
+           "imageUrl": null,
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": null,
+           "category": "museum",
+           "why": "explore Moroccan ingredients and eating culture"
+          },
+          {
+           "title": "El Badi Palace",
+           "latitude": 31.6187,
+           "longitude": -7.9853,
+           "distanceM": 2208,
+           "viewsPerDay": null,
+           "summary": "The palace complex is extensive, with ruins, courtyards, underground passages and exhibitions. The terrace offers views over the surrounding Medina and the Atlas Mountains on clear days. Allow around 45\u201390 minutes to explore the main areas. Visitors should check current information before travelling. (updated Aug 2026)",
+           "url": "https://en.wikipedia.org/wiki/Landmarks_of_Marrakesh%23Badi_Palace",
+           "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/El%20Badi%20Palace%20Panorama%202.jpg?width=640",
+           "imageWidth": null,
+           "imageHeight": null,
+           "source": "wikivoyage",
+           "articleTitle": "Landmarks of Marrakesh#Badi Palace",
+           "category": "historic",
+           "why": "wander palace ruins and view the Medina from the terrace"
+          }
+         ],
+         "travelKm": 0.5
+        }
+       ],
+       "unscheduledDays": 0,
+       "droppedForPace": 0,
+       "totalTravelKm": 4.2
+      },
+      "critique": {
+       "defects": [],
+       "approved": true
+      },
+      "missing": [
+       "budget"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "brief": {
+   "destination": "Prague",
+   "destinationCity": null,
+   "durationDays": 10,
+   "travelMonth": "December",
+   "budget": null,
+   "partySize": null,
+   "pace": null,
+   "interests": [],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 105,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 1699,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 1594,
+     "summary": "Prague \u2192 Prague, Czechia"
+    }
+   },
+   {
+    "t": 1699,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Prague",
+      "destinationCity": null,
+      "durationDays": 10,
+      "travelMonth": "December",
+      "budget": null,
+      "partySize": null,
+      "pace": null,
+      "interests": [],
+      "constraints": []
+     },
+     "place": {
+      "name": "Prague",
+      "country": "Czechia",
+      "countryCode": "CZ",
+      "admin1": "Prague",
+      "latitude": 50.08804,
+      "longitude": 14.42076,
+      "timezone": "Europe/Prague",
+      "population": 1165581
+     },
+     "alternatives": []
+    }
+   },
+   {
+    "t": 1699,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 1699,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 1699,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 1699,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 3661,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 1938,
+     "summary": "6 dishes"
+    }
+   },
+   {
+    "t": 3708,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 1998,
+     "summary": "4.5/-0.5C in December"
+    }
+   },
+   {
+    "t": 4410,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 2704,
+     "summary": "Prague guide"
+    }
+   },
+   {
+    "t": 4789,
+    "e": {
+     "type": "agent:failed",
+     "agent": "places",
+     "ms": 2990,
+     "reason": "Something went wrong while building the plan. Try again."
+    }
+   },
+   {
+    "t": 4789,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "composer",
+     "reason": "no places to arrange"
+    }
+   },
+   {
+    "t": 4789,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "critic",
+     "reason": "no itinerary to review"
+    }
+   },
+   {
+    "t": 4789,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Prague",
+       "destinationCity": null,
+       "durationDays": 10,
+       "travelMonth": "December",
+       "budget": null,
+       "partySize": null,
+       "pace": null,
+       "interests": [],
+       "constraints": []
+      },
+      "place": {
+       "name": "Prague",
+       "country": "Czechia",
+       "countryCode": "CZ",
+       "admin1": "Prague",
+       "latitude": 50.08804,
+       "longitude": 14.42076,
+       "timezone": "Europe/Prague",
+       "population": 1165581
+      },
+      "alternatives": [],
+      "destination": {
+       "overview": "Prague is the capital of the Czech Republic, known for its compact medieval centre of cobbled lanes, courtyards, cathedrals and church spires beneath the 9th-century castle. Visitors come for its historic architecture and cultural attractions, alongside museums, music and a lively pub scene.",
+       "gettingAround": "The city is walkable, though cobbled streets can make walking difficult for some visitors. Public transport is convenient: buses connect to metro stations, while trams and the metro serve historic areas that buses do not enter.",
+       "getIn": "V\u00e1clav Havel Airport is 20 km northwest of the city centre; reaching the centre takes about 30 minutes by car or 35\u201345 minutes by public transport, changing from a bus or trolleybus to the metro or another service.",
+       "bestTime": null,
+       "activities": [
+        {
+         "name": "Prague Spring",
+         "description": "The most famous classical music festival in the Czech republic.",
+         "url": "http://www.festival.cz"
+        },
+        {
+         "name": "Signal Festival",
+         "description": "A weekend in October, during which many historic buildings are lighted by spectacular video-mappings and many light-and-sound installations are set up at different places in the city centre\u2026",
+         "url": "https://www.signalfestival.com/en/"
+        },
+        {
+         "name": "Wine Boat",
+         "description": "The 1-hour cruise includes a visit of Prague Venice river canal as well as wine tasting of local wines.",
+         "url": "https://www.wineboat.cz"
+        },
+        {
+         "name": "Prague Steam Boats",
+         "description": "Offer one hour cruises, as well as cruises to the Zoo and full day cruises to Slapy water dam.",
+         "url": "https://www.praguesteamboats.com"
+        },
+        {
+         "name": "Cruise Prague",
+         "description": "Offers a wide range of regular and private cruises.",
+         "url": "http://www.cruise-prague.cz"
+        },
+        {
+         "name": "JazzBoat",
+         "description": "Combines cruising and jazz concerts.",
+         "url": "http://www.jazzboat.cz"
+        },
+        {
+         "name": "Football",
+         "description": "The city's leading soccer team is SK Slavia Praha.",
+         "url": null
+        },
+        {
+         "name": "We Bike Prague",
+         "description": "With We Bike Prague team you can easily discover the city of Prague and the area around.",
+         "url": "http://www.webikeprague.com {{dead link|June 2020|December 2020}}"
+        }
+       ],
+       "safety": "Pickpocketing is common, especially around top tourist attractions and major public transport hubs, so keep valuables secure and in sight.",
+       "etiquette": "Keep noise down in residential buildings, and be especially quiet if smoking outside after 22:00.",
+       "source": {
+        "title": "Prague",
+        "url": "https://en.wikivoyage.org/wiki/Prague"
+       }
+      },
+      "climate": {
+       "normals": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 4.5,
+        "avgLowC": -0.5,
+        "avgPrecipitationMm": 50,
+        "rainyDayFraction": 0.33,
+        "recordHighC": 16.6,
+        "recordLowC": -11.4,
+        "avgWindKph": 16.8,
+        "peakWindKph": 42.3
+       },
+       "year": {
+        "January": {
+         "month": "January",
+         "yearsSampled": 5,
+         "avgHighC": 4.4,
+         "avgLowC": -1.2,
+         "avgPrecipitationMm": 43,
+         "rainyDayFraction": 0.39,
+         "recordHighC": 15.9,
+         "recordLowC": -10.1,
+         "avgWindKph": 20.6,
+         "peakWindKph": 45
+        },
+        "February": {
+         "month": "February",
+         "yearsSampled": 5,
+         "avgHighC": 6.5,
+         "avgLowC": -0.9,
+         "avgPrecipitationMm": 39,
+         "rainyDayFraction": 0.35,
+         "recordHighC": 14.7,
+         "recordLowC": -19.5,
+         "avgWindKph": 19.4,
+         "peakWindKph": 52.8
+        },
+        "March": {
+         "month": "March",
+         "yearsSampled": 5,
+         "avgHighC": 10.9,
+         "avgLowC": 0.8,
+         "avgPrecipitationMm": 29,
+         "rainyDayFraction": 0.28,
+         "recordHighC": 22.5,
+         "recordLowC": -5.7,
+         "avgWindKph": 17.4,
+         "peakWindKph": 39.5
+        },
+        "April": {
+         "month": "April",
+         "yearsSampled": 5,
+         "avgHighC": 14.1,
+         "avgLowC": 3.9,
+         "avgPrecipitationMm": 50,
+         "rainyDayFraction": 0.33,
+         "recordHighC": 27.6,
+         "recordLowC": -3.8,
+         "avgWindKph": 18.7,
+         "peakWindKph": 37.7
+        },
+        "May": {
+         "month": "May",
+         "yearsSampled": 5,
+         "avgHighC": 19.5,
+         "avgLowC": 8.9,
+         "avgPrecipitationMm": 69,
+         "rainyDayFraction": 0.38,
+         "recordHighC": 30.5,
+         "recordLowC": 2.9,
+         "avgWindKph": 18.5,
+         "peakWindKph": 35.7
+        },
+        "June": {
+         "month": "June",
+         "yearsSampled": 5,
+         "avgHighC": 25.4,
+         "avgLowC": 14.2,
+         "avgPrecipitationMm": 72,
+         "rainyDayFraction": 0.36,
+         "recordHighC": 36.4,
+         "recordLowC": 5.9,
+         "avgWindKph": 17,
+         "peakWindKph": 30.1
+        },
+        "July": {
+         "month": "July",
+         "yearsSampled": 5,
+         "avgHighC": 26,
+         "avgLowC": 15.5,
+         "avgPrecipitationMm": 68,
+         "rainyDayFraction": 0.44,
+         "recordHighC": 36.1,
+         "recordLowC": 9.3,
+         "avgWindKph": 17.1,
+         "peakWindKph": 28.1
+        },
+        "August": {
+         "month": "August",
+         "yearsSampled": 5,
+         "avgHighC": 25.3,
+         "avgLowC": 15.1,
+         "avgPrecipitationMm": 91,
+         "rainyDayFraction": 0.38,
+         "recordHighC": 36.4,
+         "recordLowC": 8.2,
+         "avgWindKph": 15.5,
+         "peakWindKph": 33
+        },
+        "September": {
+         "month": "September",
+         "yearsSampled": 5,
+         "avgHighC": 21.2,
+         "avgLowC": 11.5,
+         "avgPrecipitationMm": 68,
+         "rainyDayFraction": 0.28,
+         "recordHighC": 33.2,
+         "recordLowC": 3.4,
+         "avgWindKph": 16.1,
+         "peakWindKph": 42.5
+        },
+        "October": {
+         "month": "October",
+         "yearsSampled": 5,
+         "avgHighC": 15.7,
+         "avgLowC": 7.1,
+         "avgPrecipitationMm": 41,
+         "rainyDayFraction": 0.34,
+         "recordHighC": 28.4,
+         "recordLowC": -0.6,
+         "avgWindKph": 17.1,
+         "peakWindKph": 54.1
+        },
+        "November": {
+         "month": "November",
+         "yearsSampled": 5,
+         "avgHighC": 7.9,
+         "avgLowC": 1.6,
+         "avgPrecipitationMm": 51,
+         "rainyDayFraction": 0.3,
+         "recordHighC": 16.4,
+         "recordLowC": -7.9,
+         "avgWindKph": 16.3,
+         "peakWindKph": 43.3
+        },
+        "December": {
+         "month": "December",
+         "yearsSampled": 5,
+         "avgHighC": 4.5,
+         "avgLowC": -0.5,
+         "avgPrecipitationMm": 50,
+         "rainyDayFraction": 0.33,
+         "recordHighC": 16.6,
+         "recordLowC": -11.4,
+         "avgWindKph": 16.8,
+         "peakWindKph": 42.3
+        }
+       },
+       "summary": "December in Prague is cold, with average highs around 4.5\u00b0C and lows just below freezing. Rain affects about a third of days, while typical peak winds are light.",
+       "packing": [
+        "Warm insulated coat for daytime highs around 4.5\u00b0C.",
+        "Thermal layers for lows near -0.5\u00b0C.",
+        "Hat, gloves, and a scarf for time outdoors in near-freezing weather.",
+        "Water-resistant shoes or a compact umbrella, since 33% of days have meaningful rain."
+       ],
+       "caution": "Average lows of -0.5\u00b0C fall below freezing, so outdoor sightseeing can feel icy and calls for warm layers and care on slippery surfaces.",
+       "comfortRating": 2
+      },
+      "climateYear": {
+       "January": {
+        "month": "January",
+        "yearsSampled": 5,
+        "avgHighC": 4.4,
+        "avgLowC": -1.2,
+        "avgPrecipitationMm": 43,
+        "rainyDayFraction": 0.39,
+        "recordHighC": 15.9,
+        "recordLowC": -10.1,
+        "avgWindKph": 20.6,
+        "peakWindKph": 45
+       },
+       "February": {
+        "month": "February",
+        "yearsSampled": 5,
+        "avgHighC": 6.5,
+        "avgLowC": -0.9,
+        "avgPrecipitationMm": 39,
+        "rainyDayFraction": 0.35,
+        "recordHighC": 14.7,
+        "recordLowC": -19.5,
+        "avgWindKph": 19.4,
+        "peakWindKph": 52.8
+       },
+       "March": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 10.9,
+        "avgLowC": 0.8,
+        "avgPrecipitationMm": 29,
+        "rainyDayFraction": 0.28,
+        "recordHighC": 22.5,
+        "recordLowC": -5.7,
+        "avgWindKph": 17.4,
+        "peakWindKph": 39.5
+       },
+       "April": {
+        "month": "April",
+        "yearsSampled": 5,
+        "avgHighC": 14.1,
+        "avgLowC": 3.9,
+        "avgPrecipitationMm": 50,
+        "rainyDayFraction": 0.33,
+        "recordHighC": 27.6,
+        "recordLowC": -3.8,
+        "avgWindKph": 18.7,
+        "peakWindKph": 37.7
+       },
+       "May": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 19.5,
+        "avgLowC": 8.9,
+        "avgPrecipitationMm": 69,
+        "rainyDayFraction": 0.38,
+        "recordHighC": 30.5,
+        "recordLowC": 2.9,
+        "avgWindKph": 18.5,
+        "peakWindKph": 35.7
+       },
+       "June": {
+        "month": "June",
+        "yearsSampled": 5,
+        "avgHighC": 25.4,
+        "avgLowC": 14.2,
+        "avgPrecipitationMm": 72,
+        "rainyDayFraction": 0.36,
+        "recordHighC": 36.4,
+        "recordLowC": 5.9,
+        "avgWindKph": 17,
+        "peakWindKph": 30.1
+       },
+       "July": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 26,
+        "avgLowC": 15.5,
+        "avgPrecipitationMm": 68,
+        "rainyDayFraction": 0.44,
+        "recordHighC": 36.1,
+        "recordLowC": 9.3,
+        "avgWindKph": 17.1,
+        "peakWindKph": 28.1
+       },
+       "August": {
+        "month": "August",
+        "yearsSampled": 5,
+        "avgHighC": 25.3,
+        "avgLowC": 15.1,
+        "avgPrecipitationMm": 91,
+        "rainyDayFraction": 0.38,
+        "recordHighC": 36.4,
+        "recordLowC": 8.2,
+        "avgWindKph": 15.5,
+        "peakWindKph": 33
+       },
+       "September": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 21.2,
+        "avgLowC": 11.5,
+        "avgPrecipitationMm": 68,
+        "rainyDayFraction": 0.28,
+        "recordHighC": 33.2,
+        "recordLowC": 3.4,
+        "avgWindKph": 16.1,
+        "peakWindKph": 42.5
+       },
+       "October": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 15.7,
+        "avgLowC": 7.1,
+        "avgPrecipitationMm": 41,
+        "rainyDayFraction": 0.34,
+        "recordHighC": 28.4,
+        "recordLowC": -0.6,
+        "avgWindKph": 17.1,
+        "peakWindKph": 54.1
+       },
+       "November": {
+        "month": "November",
+        "yearsSampled": 5,
+        "avgHighC": 7.9,
+        "avgLowC": 1.6,
+        "avgPrecipitationMm": 51,
+        "rainyDayFraction": 0.3,
+        "recordHighC": 16.4,
+        "recordLowC": -7.9,
+        "avgWindKph": 16.3,
+        "peakWindKph": 43.3
+       },
+       "December": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 4.5,
+        "avgLowC": -0.5,
+        "avgPrecipitationMm": 50,
+        "rainyDayFraction": 0.33,
+        "recordHighC": 16.6,
+        "recordLowC": -11.4,
+        "avgWindKph": 16.8,
+        "peakWindKph": 42.3
+       }
+      },
+      "places": [],
+      "food": {
+       "dishes": [
+        "Sv\u00ed\u010dkov\u00e1",
+        "Ovocn\u00e9 knedl\u00edky (fruit dumplings)",
+        "P\u00e1rek v rohl\u00edku (Czech-style hot dog)",
+        "Chleb\u00ed\u010dek (open-faced sandwich)",
+        "Pilsner Urquell",
+        "Staropramen"
+       ],
+       "advice": "Lunch is traditionally the main meal, and restaurants get crowded at lunch and dinner, so consider reserving or eating earlier. Check menu prices and any cover or table charges; tipping is not expected, though rounding up the bill is common when service is good.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Prague",
+        "url": "https://en.wikivoyage.org/wiki/Prague"
+       }
+      },
+      "itinerary": null,
+      "critique": null,
+      "missing": [
+       "budget"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "brief": {
+   "destination": "Mexico City",
+   "destinationCity": null,
+   "durationDays": 5,
+   "travelMonth": null,
+   "budget": null,
+   "partySize": 1,
+   "pace": "packed",
+   "interests": [
+    "street food"
+   ],
+   "constraints": []
+  },
+  "events": [
+   {
+    "t": 115,
+    "e": {
+     "type": "agent:start",
+     "agent": "intake"
+    }
+   },
+   {
+    "t": 1682,
+    "e": {
+     "type": "agent:done",
+     "agent": "intake",
+     "ms": 1459,
+     "summary": "Mexico City \u2192 Mexico City, Mexico"
+    }
+   },
+   {
+    "t": 1682,
+    "e": {
+     "type": "brief",
+     "brief": {
+      "destination": "Mexico City",
+      "destinationCity": null,
+      "durationDays": 5,
+      "travelMonth": null,
+      "budget": null,
+      "partySize": 1,
+      "pace": "packed",
+      "interests": [
+       "street food"
+      ],
+      "constraints": []
+     },
+     "place": {
+      "name": "Mexico City",
+      "country": "Mexico",
+      "countryCode": "MX",
+      "admin1": "Mexico City",
+      "latitude": 19.42847,
+      "longitude": -99.12766,
+      "timezone": "America/Mexico_City",
+      "population": 12294193
+     },
+     "alternatives": []
+    }
+   },
+   {
+    "t": 1682,
+    "e": {
+     "type": "agent:start",
+     "agent": "destination"
+    }
+   },
+   {
+    "t": 1682,
+    "e": {
+     "type": "agent:start",
+     "agent": "climate"
+    }
+   },
+   {
+    "t": 1682,
+    "e": {
+     "type": "agent:start",
+     "agent": "places"
+    }
+   },
+   {
+    "t": 1682,
+    "e": {
+     "type": "agent:start",
+     "agent": "food"
+    }
+   },
+   {
+    "t": 2059,
+    "e": {
+     "type": "agent:done",
+     "agent": "climate",
+     "ms": 391,
+     "summary": "12-month outlook"
+    }
+   },
+   {
+    "t": 3711,
+    "e": {
+     "type": "agent:done",
+     "agent": "food",
+     "ms": 2115,
+     "summary": "6 dishes"
+    }
+   },
+   {
+    "t": 4550,
+    "e": {
+     "type": "agent:failed",
+     "agent": "places",
+     "ms": 2902,
+     "reason": "Something went wrong while building the plan. Try again."
+    }
+   },
+   {
+    "t": 4748,
+    "e": {
+     "type": "agent:done",
+     "agent": "destination",
+     "ms": 3158,
+     "summary": "Mexico City guide"
+    }
+   },
+   {
+    "t": 4748,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "composer",
+     "reason": "no places to arrange"
+    }
+   },
+   {
+    "t": 4748,
+    "e": {
+     "type": "agent:skipped",
+     "agent": "critic",
+     "reason": "no itinerary to review"
+    }
+   },
+   {
+    "t": 4748,
+    "e": {
+     "type": "complete",
+     "result": {
+      "brief": {
+       "destination": "Mexico City",
+       "destinationCity": null,
+       "durationDays": 5,
+       "travelMonth": null,
+       "budget": null,
+       "partySize": 1,
+       "pace": "packed",
+       "interests": [
+        "street food"
+       ],
+       "constraints": []
+      },
+      "place": {
+       "name": "Mexico City",
+       "country": "Mexico",
+       "countryCode": "MX",
+       "admin1": "Mexico City",
+       "latitude": 19.42847,
+       "longitude": -99.12766,
+       "timezone": "America/Mexico_City",
+       "population": 12294193
+      },
+      "alternatives": [],
+      "destination": {
+       "overview": "Mexico City is Mexico\u2019s capital and largest city, with a metropolitan population of about 22 million. Its center stands on the ruins of the Aztec capital Tenochtitlan, and its historic center, Luis Barrag\u00e1n sites and university campus are among the city\u2019s UNESCO World Heritage Sites.",
+       "gettingAround": "Use the city\u2019s Metro, Metrob\u00fas, light rail, RTP buses and trolleybuses; private minibuses and vans reach more destinations but are described as less reliable and safe. Taxis and ride-hailing services are also available; driving is not a good way to see the city.",
+       "getIn": "Most travellers arrive by air at Benito Ju\u00e1rez International Airport, in the eastern part of the city; downtown hotels can be about 15 minutes away by taxi when traffic is light, though the guide notes that this is rare. The city\u2019s other airport, Felipe \u00c1ngeles, mainly serves domestic flights.",
+       "bestTime": null,
+       "activities": [
+        {
+         "name": "Wise Men's day",
+         "description": "Most Mexican kids receive toys from the Three Wise Men (Reyes Magos).",
+         "url": null
+        },
+        {
+         "name": "Art Week",
+         "description": "Each year in February, the world of contemporary art focuses on Mexico City's Art Week when parties, celebrations, special gallery exhibitions and myriad galas take place throughout the city.",
+         "url": null
+        },
+        {
+         "name": "Independence Day \"Yell\"",
+         "description": "In the evening, the President of the country (or the city mayor) salutes the crowds from the presidential balcony in the National Palace in the Constitution Square (Zocalo) and shouts the famous\u2026",
+         "url": null
+        },
+        {
+         "name": "Independence Parade",
+         "description": "In the morning, there is a military parade that runs across Paseo de la Reforma, turns right at Juarez Avenue which later becomes Madero Street and ends at the Zocalo.",
+         "url": null
+        },
+        {
+         "name": "Alebrijes Parade",
+         "description": "Alebrijes are brightly colored fanciful animal figures that are one of Mexico's most iconic pop art genres.",
+         "url": null
+        },
+        {
+         "name": "Day of the Dead",
+         "description": "Mexico is one of the few countries in the world that celebrates this day (Dia de los Muertos), in which people go to the cemeteries to offer tribute to their departed ones, and decorate their graves\u2026",
+         "url": null
+        },
+        {
+         "name": "Six Flags Mexico",
+         "description": "Largest amusement park in Latin America.",
+         "url": null
+        },
+        {
+         "name": "Parque Aztlan",
+         "description": "Small urban amusement park in the heart of Chapultepec Park.",
+         "url": null
+        }
+       ],
+       "safety": "Be especially vigilant at night around Garibaldi Square and the northern part of the Centro Hist\u00f3rico; travelling alone at night in some areas, including Plaza Garibaldi, is not advised because of pickpocketing.",
+       "etiquette": null,
+       "source": {
+        "title": "Mexico City",
+        "url": "https://en.wikivoyage.org/wiki/Mexico_City"
+       }
+      },
+      "climate": null,
+      "climateYear": {
+       "January": {
+        "month": "January",
+        "yearsSampled": 5,
+        "avgHighC": 23,
+        "avgLowC": 7.6,
+        "avgPrecipitationMm": 6,
+        "rainyDayFraction": 0.06,
+        "recordHighC": 27.6,
+        "recordLowC": 1,
+        "avgWindKph": 17.4,
+        "peakWindKph": 32.9
+       },
+       "February": {
+        "month": "February",
+        "yearsSampled": 5,
+        "avgHighC": 24.9,
+        "avgLowC": 8,
+        "avgPrecipitationMm": 8,
+        "rainyDayFraction": 0.05,
+        "recordHighC": 29.8,
+        "recordLowC": 1.3,
+        "avgWindKph": 18.9,
+        "peakWindKph": 36.6
+       },
+       "March": {
+        "month": "March",
+        "yearsSampled": 5,
+        "avgHighC": 27.7,
+        "avgLowC": 10.4,
+        "avgPrecipitationMm": 9,
+        "rainyDayFraction": 0.07,
+        "recordHighC": 32.5,
+        "recordLowC": 3.5,
+        "avgWindKph": 21.3,
+        "peakWindKph": 38.5
+       },
+       "April": {
+        "month": "April",
+        "yearsSampled": 5,
+        "avgHighC": 28.2,
+        "avgLowC": 12.1,
+        "avgPrecipitationMm": 19,
+        "rainyDayFraction": 0.16,
+        "recordHighC": 33,
+        "recordLowC": 6.9,
+        "avgWindKph": 22.1,
+        "peakWindKph": 37.2
+       },
+       "May": {
+        "month": "May",
+        "yearsSampled": 5,
+        "avgHighC": 28.3,
+        "avgLowC": 13.5,
+        "avgPrecipitationMm": 78,
+        "rainyDayFraction": 0.37,
+        "recordHighC": 33.7,
+        "recordLowC": 7.4,
+        "avgWindKph": 20.2,
+        "peakWindKph": 34.9
+       },
+       "June": {
+        "month": "June",
+        "yearsSampled": 5,
+        "avgHighC": 25.4,
+        "avgLowC": 13.5,
+        "avgPrecipitationMm": 196,
+        "rainyDayFraction": 0.63,
+        "recordHighC": 34.2,
+        "recordLowC": 10.4,
+        "avgWindKph": 17.9,
+        "peakWindKph": 32.7
+       },
+       "July": {
+        "month": "July",
+        "yearsSampled": 5,
+        "avgHighC": 23.1,
+        "avgLowC": 12.8,
+        "avgPrecipitationMm": 234,
+        "rainyDayFraction": 0.83,
+        "recordHighC": 27.5,
+        "recordLowC": 10.7,
+        "avgWindKph": 14.7,
+        "peakWindKph": 27.5
+       },
+       "August": {
+        "month": "August",
+        "yearsSampled": 5,
+        "avgHighC": 22.9,
+        "avgLowC": 12.6,
+        "avgPrecipitationMm": 252,
+        "rainyDayFraction": 0.9,
+        "recordHighC": 25.5,
+        "recordLowC": 10.2,
+        "avgWindKph": 14.2,
+        "peakWindKph": 26.9
+       },
+       "September": {
+        "month": "September",
+        "yearsSampled": 5,
+        "avgHighC": 22.9,
+        "avgLowC": 12.6,
+        "avgPrecipitationMm": 250,
+        "rainyDayFraction": 0.83,
+        "recordHighC": 27.9,
+        "recordLowC": 9.3,
+        "avgWindKph": 14.8,
+        "peakWindKph": 31.1
+       },
+       "October": {
+        "month": "October",
+        "yearsSampled": 5,
+        "avgHighC": 22.9,
+        "avgLowC": 11.2,
+        "avgPrecipitationMm": 92,
+        "rainyDayFraction": 0.37,
+        "recordHighC": 28.3,
+        "recordLowC": 6,
+        "avgWindKph": 16.8,
+        "peakWindKph": 31.3
+       },
+       "November": {
+        "month": "November",
+        "yearsSampled": 5,
+        "avgHighC": 24,
+        "avgLowC": 9.4,
+        "avgPrecipitationMm": 10,
+        "rainyDayFraction": 0.08,
+        "recordHighC": 28.5,
+        "recordLowC": 4,
+        "avgWindKph": 16.8,
+        "peakWindKph": 28.5
+       },
+       "December": {
+        "month": "December",
+        "yearsSampled": 5,
+        "avgHighC": 22,
+        "avgLowC": 8,
+        "avgPrecipitationMm": 11,
+        "rainyDayFraction": 0.1,
+        "recordHighC": 26.3,
+        "recordLowC": 1.6,
+        "avgWindKph": 14.6,
+        "peakWindKph": 29
+       }
+      },
+      "places": [],
+      "food": {
+       "dishes": [
+        "Tacos al pastor",
+        "Tacos de tripa",
+        "Tacos de suadero",
+        "Tacos de barbacoa",
+        "Tacos de canasta",
+        "Huaraches"
+       ],
+       "advice": "For street food, look for busy puestos: hygiene varies, and the guide recommends choosing a stand with plenty of customers. Markets such as Mercado La Merced and Mercado San Juan Arcos de Belem have food stalls; tacos and tortas are common at street stands.",
+       "dietaryNote": null,
+       "source": {
+        "title": "Mexico City",
+        "url": "https://en.wikivoyage.org/wiki/Mexico_City"
+       }
+      },
+      "itinerary": null,
+      "critique": null,
+      "missing": [
+       "travelMonth",
+       "budget"
+      ]
+     }
+    }
+   }
+  ]
+ }
+]
