@@ -117,19 +117,23 @@ export async function getDestinationGuide(
   name: string,
   options: GuideOptions = {}
 ): Promise<DestinationGuide | null> {
-  // Destination and food agents request the same guide concurrently; the cache
-  // collapses that into one upstream call. Keyed on length too, since food asks
-  // for longer sections than destination does.
+  // Destination and food request the same guide at different lengths. Cache the
+  // whole guide and trim per caller: keying on length fetched it twice.
   const { maxSectionChars = 1200 } = options;
-  return cached(`guide:${name.toLowerCase()}:${maxSectionChars}`, TTL.guide, () =>
-    fetchDestinationGuide(name, maxSectionChars)
+  const guide = await cached(`guide:${name.toLowerCase()}`, TTL.guide, () =>
+    fetchDestinationGuide(name)
   );
+  if (!guide) return null;
+
+  return {
+    ...guide,
+    sections: Object.fromEntries(
+      Object.entries(guide.sections).map(([k, body]) => [k, body.slice(0, maxSectionChars)])
+    ),
+  };
 }
 
-async function fetchDestinationGuide(
-  name: string,
-  maxSectionChars: number
-): Promise<DestinationGuide | null> {
+async function fetchDestinationGuide(name: string): Promise<DestinationGuide | null> {
   const title = await resolveTitle(name);
   if (!title) return null;
 
@@ -148,13 +152,13 @@ async function fetchDestinationGuide(
   const sections: Record<string, string> = {};
 
   // The lead paragraph has no header and is the best one-line summary.
-  if (all.Intro) sections.Intro = all.Intro.slice(0, maxSectionChars);
+  if (all.Intro) sections.Intro = all.Intro;
 
   for (const wanted of USEFUL_SECTIONS) {
     const body = all[wanted];
     if (body) {
       const cleaned = body.replace(/\n{3,}/g, "\n\n").trim();
-      if (cleaned.length > 40) sections[wanted] = cleaned.slice(0, maxSectionChars);
+      if (cleaned.length > 40) sections[wanted] = cleaned;
     }
   }
 

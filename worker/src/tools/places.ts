@@ -14,11 +14,12 @@
  * Kinkaku-ji 306 — against Yowa famine 6 and the City Fire Department 2.
  * Roughly a 100x separation between attractions and noise.
  *
- * Three batched calls per destination, regardless of how many candidates.
+ * Batched, and capped at MAX_WIKI_CALLS per destination.
  * No LLM involved.
  */
 
 import { cached, TTL } from "../utils/cache";
+import { CallBudget, CallBudgetExceeded } from "../utils/callBudget";
 
 const WIKI_API = "https://en.wikipedia.org/w/api.php";
 const USER_AGENT = "ai-travel-agent/0.2 (https://travel-agent-111.pages.dev/)";
@@ -29,13 +30,21 @@ const EXTRACT_BATCH = 20;
 const PAGEVIEW_BATCH = 50;
 
 /**
- * Ceiling on candidates sent for ranking; 500 = 10 pageview batches.
- * The cap sorts by distance, which is a poor proxy for interest, so it must sit
- * comfortably above what a single city search returns (Florence 435, Kyoto 429)
- * — at 300 it cut Fushimi Inari at 6.2km and the Uffizi out of a centre that
- * has 300+ geotagged articles inside 400m.
+ * Most Wikipedia calls one lookup may make, leaving room under Cloudflare's 50
+ * subrequests for the geocoder, Wikivoyage, ERA5 and the model calls.
  */
-const MAX_CANDIDATE_POOL = 500;
+export const MAX_WIKI_CALLS = 32;
+/** Kept back from ranking so the winners still get descriptions and images. */
+const DETAIL_RESERVE = 6;
+
+/**
+ * Candidates ranked by pageviews. With a cold Wikipedia cache one 50-title batch
+ * can take about six continuation calls, so all 500 cannot be ranked inside the
+ * call cap. Article length picks these: it arrives free with the search and, on
+ * Lisbon and Kyoto, its top 200 held 28 of the 30 most-viewed places. Distance
+ * would not do — it once cut Fushimi Inari and the Uffizi.
+ */
+const RANK_POOL = 200;
 
 export interface NotablePlace {
   title: string;
@@ -46,6 +55,10 @@ export interface NotablePlace {
   viewsPerDay: number;
   summary: string;
   url: string;
+  /** Wikipedia's lead image, when it has one. Grounded imagery, same request. */
+  imageUrl: string | null;
+  imageWidth: number | null;
+  imageHeight: number | null;
 }
 
 /**
@@ -89,7 +102,13 @@ function isVisitable(title: string, destinationName: string): boolean {
  * POST rather than GET: a batch of 50 titles can blow past URL-length limits,
  * and MediaWiki accepts POST for read queries.
  */
-async function wikiCall(params: Record<string, string>): Promise<any> {
+async function wikiCall(
+  budget: CallBudget,
+  params: Record<string, string>,
+  reserve = 0
+): Promise<any> {
+  budget.take(reserve);
+
   const body = new URLSearchParams({
     format: "json",
     formatversion: "2",
@@ -124,14 +143,23 @@ async function wikiCall(params: Record<string, string>): Promise<any> {
  * Follows continuation until the batch is complete, merging pages by title.
  */
 async function wikiCallComplete(
+  budget: CallBudget,
   params: Record<string, string>,
+  reserve = 0,
   maxRounds = 8
 ): Promise<Map<string, any>> {
   const merged = new Map<string, any>();
   let cont: Record<string, string> = {};
 
   for (let round = 0; round < maxRounds; round++) {
-    const data = await wikiCall({ ...params, ...cont });
+    let data: any;
+    try {
+      data = await wikiCall(budget, { ...params, ...cont }, reserve);
+    } catch (err) {
+      // Out of budget mid-batch: what has arrived is real, so keep it.
+      if (err instanceof CallBudgetExceeded && merged.size > 0) return merged;
+      throw err;
+    }
 
     for (const page of data?.query?.pages ?? []) {
       if (typeof page?.title !== "string") continue;
@@ -188,10 +216,13 @@ async function withRetry<T>(fn: () => Promise<T>, label: string): Promise<T | nu
   try {
     return await fn();
   } catch (first) {
+    // Retrying cannot create budget.
+    if (first instanceof CallBudgetExceeded) throw first;
     await new Promise((r) => setTimeout(r, 400));
     try {
       return await fn();
     } catch (second) {
+      if (second instanceof CallBudgetExceeded) throw second;
       console.error(`${label} failed twice: ${second}`);
       return null;
     }
@@ -232,49 +263,90 @@ function searchPoints(
   return points;
 }
 
-/** Step 1 — candidates near the point. */
+interface Candidate {
+  title: string;
+  lat: number;
+  lon: number;
+  /** Metres from the trip's centre, not the search tile's. */
+  dist: number;
+  length: number;
+}
+
+/** Step 1 — candidates near the point, with article length in the same call. */
 async function geosearch(
+  budget: CallBudget,
   latitude: number,
   longitude: number,
+  centre: { lat: number; lon: number },
   radiusM: number,
   limit: number
-): Promise<{ title: string; lat: number; lon: number; dist: number }[]> {
-  const data = await wikiCall({
+): Promise<Candidate[]> {
+  const data = await wikiCall(budget, {
     action: "query",
-    list: "geosearch",
-    gscoord: `${latitude}|${longitude}`,
-    gsradius: String(radiusM),
-    gslimit: String(limit),
+    generator: "geosearch",
+    ggscoord: `${latitude}|${longitude}`,
+    ggsradius: String(radiusM),
+    ggslimit: String(limit),
+    prop: "info|coordinates",
+    colimit: "500",
+    codistancefrompoint: `${centre.lat}|${centre.lon}`,
   });
 
-  const results = data?.query?.geosearch;
-  if (!Array.isArray(results)) return [];
-
-  return results.filter(
-    (r: any) =>
-      typeof r?.title === "string" &&
-      typeof r?.lat === "number" &&
-      typeof r?.lon === "number"
-  );
+  const out: Candidate[] = [];
+  for (const page of data?.query?.pages ?? []) {
+    const c = page?.coordinates?.[0];
+    if (
+      typeof page?.title !== "string" ||
+      typeof c?.lat !== "number" ||
+      typeof c?.lon !== "number"
+    )
+      continue;
+    out.push({
+      title: page.title,
+      lat: c.lat,
+      lon: c.lon,
+      dist: typeof c.dist === "number" ? c.dist : 0,
+      length: typeof page.length === "number" ? page.length : 0,
+    });
+  }
+  return out;
 }
 
 /** Step 2 — notability, batched. */
-async function pageviews(titles: string[]): Promise<Map<string, number>> {
+async function pageviews(budget: CallBudget, titles: string[]): Promise<Map<string, number>> {
   const views = new Map<string, number>();
 
+  // Candidates arrive longest article first, so batches run most-promising
+  // first and an exhausted budget costs the tail.
   const groups = chunk(titles, PAGEVIEW_BATCH);
-  const batches = await mapWithConcurrency(groups, MAX_CONCURRENT_BATCHES, (group) =>
-    withRetry(
-      () =>
-        wikiCallComplete({
-          action: "query",
-          prop: "pageviews",
-          pvipdays: "30",
-          titles: group.join("|"),
-        }),
-      `Pageview batch of ${group.length}`
-    )
-  );
+
+  let cutShort = 0;
+  const batches = await mapWithConcurrency(groups, MAX_CONCURRENT_BATCHES, async (group) => {
+    try {
+      return await withRetry(
+        () =>
+          wikiCallComplete(
+            budget,
+            {
+              action: "query",
+              prop: "pageviews",
+              pvipdays: "30",
+              titles: group.join("|"),
+            },
+            DETAIL_RESERVE
+          ),
+        `Pageview batch of ${group.length}`
+      );
+    } catch (err) {
+      if (!(err instanceof CallBudgetExceeded)) throw err;
+      cutShort++;
+      return new Map<string, any>();
+    }
+  });
+
+  if (cutShort > 0) {
+    console.warn(`Call budget reached: ${cutShort}/${groups.length} pageview batches not ranked`);
+  }
 
   // ANY lost batch means real attractions are being scored zero and silently
   // dropped, so this is worth failing on rather than degrading quietly.
@@ -300,9 +372,19 @@ async function pageviews(titles: string[]): Promise<Map<string, number>> {
   return views;
 }
 
-/** Step 3 — descriptions for the winners, batched. */
-async function summaries(titles: string[]): Promise<Map<string, string>> {
-  const out = new Map<string, string>();
+interface PageDetail {
+  summary: string;
+  imageUrl: string | null;
+  imageWidth: number | null;
+  imageHeight: number | null;
+}
+
+/** Step 3 — descriptions AND lead images for the winners, in one batch. */
+async function pageDetails(
+  budget: CallBudget,
+  titles: string[]
+): Promise<Map<string, PageDetail>> {
+  const out = new Map<string, PageDetail>();
 
   // Extracts are cosmetic — a missing summary degrades gracefully.
   const batches = await mapWithConcurrency(
@@ -311,26 +393,41 @@ async function summaries(titles: string[]): Promise<Map<string, string>> {
     (group) =>
       withRetry(
         () =>
-          wikiCallComplete({
+          wikiCallComplete(budget, {
             action: "query",
-            prop: "extracts",
+            prop: "extracts|pageimages",
             exintro: "1",
             explaintext: "1",
+            piprop: "thumbnail",
+            pithumbsize: "640",
             titles: group.join("|"),
           }),
         `Extract batch of ${group.length}`
-      )
+      ).catch((err) => {
+        if (err instanceof CallBudgetExceeded) return null;
+        throw err;
+      })
   );
 
   for (const pages of batches) {
     if (!pages) continue;
     for (const page of pages.values()) {
-      if (typeof page?.title === "string" && typeof page?.extract === "string") {
+      if (typeof page?.title !== "string") continue;
+
+      let summary = "";
+      if (typeof page.extract === "string") {
         // First two sentences is plenty for a prompt, and keeps output tokens down.
         const trimmed = page.extract.replace(/\s+/g, " ").trim();
-        const cut = trimmed.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
-        out.set(page.title, cut.slice(0, 400));
+        summary = trimmed.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ").slice(0, 400);
       }
+
+      const thumb = page.thumbnail;
+      out.set(page.title, {
+        summary,
+        imageUrl: typeof thumb?.source === "string" ? thumb.source : null,
+        imageWidth: typeof thumb?.width === "number" ? thumb.width : null,
+        imageHeight: typeof thumb?.height === "number" ? thumb.height : null,
+      });
     }
   }
 
@@ -372,19 +469,27 @@ async function fetchNotablePlaces(
   minViewsPerDay: number,
   destinationName: string
 ): Promise<NotablePlace[]> {
+  const budget = new CallBudget(MAX_WIKI_CALLS);
+
   // 500 is the API maximum and it matters: geosearch returns NEAREST-first, so
   // a 100-candidate cap never escapes a dense city centre. At 100, Kyoto
   // returned none of Kinkaku-ji, Fushimi Inari or Kiyomizu-dera; at 500 it
   // returns 429 candidates spanning the full radius and finds all of them.
   const tiles = await Promise.all(
     searchPoints(latitude, longitude, radiusM).map((pt) =>
-      geosearch(pt.lat, pt.lon, GEOSEARCH_MAX_RADIUS_M, 500).catch(() => [])
+      geosearch(
+        budget,
+        pt.lat,
+        pt.lon,
+        { lat: latitude, lon: longitude },
+        GEOSEARCH_MAX_RADIUS_M,
+        500
+      ).catch(() => [])
     )
   );
 
-  // Tiles overlap, so the same article can arrive several times; keep the
-  // sighting closest to the true centre.
-  const byTitle = new Map<string, { title: string; lat: number; lon: number; dist: number }>();
+  // Tiles overlap, so the same article can arrive several times.
+  const byTitle = new Map<string, Candidate>();
   for (const tile of tiles) {
     for (const c of tile) {
       const existing = byTitle.get(c.title);
@@ -392,17 +497,14 @@ async function fetchNotablePlaces(
     }
   }
 
-  // Cap the pool before ranking: every extra candidate is pageview traffic, and
-  // beyond a few hundred the tail is noise. Nearest-first, since attractions
-  // cluster centrally.
   const visitable = [...byTitle.values()]
     .filter((c) => isVisitable(c.title, destinationName))
-    .sort((a, b) => a.dist - b.dist)
-    .slice(0, MAX_CANDIDATE_POOL);
+    .sort((a, b) => b.length - a.length)
+    .slice(0, RANK_POOL);
 
   if (visitable.length === 0) return [];
 
-  const views = await pageviews(visitable.map((c) => c.title));
+  const views = await pageviews(budget, visitable.map((c) => c.title));
 
   const ranked = visitable
     .map((c) => ({ ...c, views: views.get(c.title) ?? 0 }))
@@ -412,17 +514,23 @@ async function fetchNotablePlaces(
 
   if (ranked.length === 0) return [];
 
-  const extracts = await summaries(ranked.map((c) => c.title));
+  const details = await pageDetails(budget, ranked.map((c) => c.title));
 
-  return ranked.map((c) => ({
-    title: c.title,
-    latitude: c.lat,
-    longitude: c.lon,
-    distanceM: Math.round(c.dist),
-    viewsPerDay: c.views,
-    summary: extracts.get(c.title) ?? "",
-    url: `https://en.wikipedia.org/wiki/${encodeURIComponent(c.title.replace(/ /g, "_"))}`,
-  }));
+  return ranked.map((c) => {
+    const detail = details.get(c.title);
+    return {
+      title: c.title,
+      latitude: c.lat,
+      longitude: c.lon,
+      distanceM: Math.round(c.dist),
+      viewsPerDay: c.views,
+      summary: detail?.summary ?? "",
+      url: `https://en.wikipedia.org/wiki/${encodeURIComponent(c.title.replace(/ /g, "_"))}`,
+      imageUrl: detail?.imageUrl ?? null,
+      imageWidth: detail?.imageWidth ?? null,
+      imageHeight: detail?.imageHeight ?? null,
+    };
+  });
 }
 
 /**
