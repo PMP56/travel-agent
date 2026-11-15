@@ -1,0 +1,153 @@
+{
+ "ranAt": "2026-11-25T05:50:09.650Z",
+ "out": [
+  {
+   "name": "Lisbon",
+   "calls": 81,
+   "repeatCalls": 0,
+   "ms": 7737,
+   "places": 30,
+   "error": null,
+   "top": [
+    "Estado Novo (Portugal)",
+    "Kingdom of Portugal",
+    "Belém Tower",
+    "Estádio da Luz",
+    "Jerónimos Monastery",
+    "25 de Abril Bridge",
+    "Monument of the Discoveries",
+    "First Portuguese Republic",
+    "Portuguese Football Federation",
+    "Christ the King (Almada)",
+    "Amadora",
+    "Lisbon Regicide",
+    "Alfama",
+    "Lisbon Cathedral",
+    "Santa Justa Lift",
+    "Almada",
+    "PIDE",
+    "Avenida da Liberdade",
+    "Rua Augusta Arch",
+    "Calouste Gulbenkian Museum",
+    "Rádio e Televisão de Portugal",
+    "Expo '98",
+    "Rossio",
+    "National Republican Guard (Portugal)",
+    "Estádio do Restelo",
+    "Carmo Convent",
+    "Belém, Lisbon",
+    "Belém Palace",
+    "Palace of Ajuda",
+    "Caixa Geral de Depósitos"
+   ]
+  },
+  {
+   "name": "Kyoto",
+   "calls": 64,
+   "repeatCalls": 0,
+   "ms": 6077,
+   "places": 30,
+   "error": null,
+   "top": [
+    "Nintendo",
+    "Fushimi Inari-taisha",
+    "Kiyomizu-dera",
+    "Kinkaku-ji",
+    "Nijō Castle",
+    "Kyoto Imperial Palace",
+    "Heian-kyō",
+    "Kyoto Prefecture",
+    "Kenmu Restoration",
+    "Kyoto University",
+    "Ryōan-ji",
+    "Fushimi Castle",
+    "Sanjūsangen-dō",
+    "Mount Hiei",
+    "Mimizuka",
+    "Tō-ji",
+    "Arashiyama",
+    "Gion",
+    "Ginkaku-ji",
+    "Enryaku-ji",
+    "Rajōmon",
+    "Yasaka Pagoda",
+    "Ōtsu",
+    "Yasaka Shrine",
+    "Tenryū-ji",
+    "Doshisha University",
+    "Honnō-ji",
+    "Higashi Hongan-ji",
+    "Ritsumeikan University",
+    "Kyōto Station"
+   ]
+  },
+  {
+   "name": "Paris",
+   "calls": 61,
+   "repeatCalls": 1,
+   "ms": 5101,
+   "places": 0,
+   "error": "Error: 3/10 pageview batches failed; ranking would silently omit real places",
+   "top": []
+  },
+  {
+   "name": "Mexico City",
+   "calls": 1,
+   "repeatCalls": 0,
+   "ms": 104,
+   "places": 0,
+   "error": null,
+   "top": []
+  },
+  {
+   "name": "Florence",
+   "calls": 1,
+   "repeatCalls": 0,
+   "ms": 106,
+   "places": 0,
+   "error": null,
+   "top": []
+  },
+  {
+   "name": "Bangkok",
+   "calls": 1,
+   "repeatCalls": 0,
+   "ms": 98,
+   "places": 0,
+   "error": null,
+   "top": []
+  },
+  {
+   "name": "Santorini",
+   "calls": 22,
+   "repeatCalls": 0,
+   "ms": 2829,
+   "places": 11,
+   "error": null,
+   "top": [
+    "Minoan eruption",
+    "Akrotiri (prehistoric city)",
+    "Santorini caldera",
+    "Oia, Greece",
+    "Ios",
+    "Sea Diamond",
+    "Fira",
+    "Ancient Thera",
+    "Nea Kameni",
+    "Anafi",
+    "Akrotiri, Santorini"
+   ]
+  },
+  {
+   "name": "El Calafate",
+   "calls": 15,
+   "repeatCalls": 0,
+   "ms": 925,
+   "places": 1,
+   "error": null,
+   "top": [
+    "Lake Argentino"
+   ]
+  }
+ ]
+}
