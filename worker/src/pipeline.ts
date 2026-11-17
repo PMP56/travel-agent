@@ -7,6 +7,7 @@ import { runDestinationAgent, DestinationBrief } from "./agents/destination";
 import { runFoodAgent, FoodBrief } from "./agents/food";
 import { runComposer, Itinerary } from "./agents/compose";
 import { runCritic, Critique } from "./agents/critic";
+import { planRewrite, isBetter } from "./agents/rewrite";
 
 /**
  * The plan pipeline, in one place, emitting progress as it goes.
@@ -185,7 +186,7 @@ export async function runPipeline(
   ]);
 
   // 3. Composition needs the specialists' output, so it is necessarily serial.
-  const itinerary =
+  const firstDraft =
     place && places.length > 0
       ? await stage("composer", emit, null as Itinerary | null,
           (v) => (v ? `${v.days.length} days, ${v.totalTravelKm}km` : "failed"),
@@ -193,14 +194,49 @@ export async function runPipeline(
       : skip("composer", emit, "no places to arrange", null);
 
   // 4. The quality gate.
-  const critique = itinerary
+  let itinerary = firstDraft;
+  let critique = firstDraft
     ? await stage("critic", emit, null as Critique | null,
         (v) => (v ? (v.approved ? `approved, ${v.defects.length} note(s)` : `${v.defects.length} defect(s)`) : "failed"),
-        () => runCritic(ai, brief, itinerary, climate))
+        () => runCritic(ai, brief, firstDraft, climate))
     : skip("critic", emit, "no itinerary to review", null);
 
+  // 5. One rewrite, and only one: a blocking defect goes back to the composer
+  // without the offending stop. If that does not help, the first draft is shown
+  // with its faults still marked — never a broken plan presented as clean.
+  let usable = places;
+  const plan = itinerary && critique ? planRewrite(itinerary, critique, places) : null;
+  if (place && itinerary && critique && plan) {
+    const base = place;
+    const before = { critique, itinerary };
+    const droppedNote = plan.dropped.length ? `, dropped ${plan.dropped.join(", ")}` : "";
+
+    const draft = await stage("composer", emit, null as Itinerary | null,
+      (v): string => (v ? `rewrite: ${v.days.length} days${droppedNote}` : "rewrite failed"),
+      () => runComposer(ai, brief, base, plan.places, climate, plan.issues));
+
+    const verdict = draft
+      ? await stage("critic", emit, null as Critique | null,
+          (v) => {
+            if (!v || !isBetter(before, { critique: v, itinerary: draft }))
+              return "rewrite discarded, first draft kept";
+            return v.approved ? "approved after rewrite" : `${v.defects.length} defect(s) after rewrite`;
+          },
+          () => runCritic(ai, brief, draft, climate))
+      : null;
+
+    if (draft && verdict && isBetter(before, { critique: verdict, itinerary: draft })) {
+      itinerary = draft;
+      critique = { ...verdict, rewrite: { dropped: plan.dropped, outcome: "kept" } };
+      // Dropped stops must not come back as swap suggestions.
+      usable = plan.places;
+    } else {
+      critique = { ...critique, rewrite: { dropped: [], outcome: "discarded" } };
+    }
+  }
+
   return {
-    brief, place, alternatives, destination, climate, places, food,
+    brief, place, alternatives, destination, climate, places: usable, food,
     itinerary, critique,
     missing: missingBriefFields(brief),
   };

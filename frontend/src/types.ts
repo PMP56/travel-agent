@@ -133,11 +133,15 @@ export interface Defect {
   severity: "blocking" | "warning";
   day: number | null;
   issue: string;
+  place?: string;
 }
 
 export interface Critique {
   defects: Defect[];
   approved: boolean;
+  /** Absent on the bundled sample, which predates it. */
+  judged?: boolean;
+  rewrite?: { dropped: string[]; outcome: "kept" | "discarded" };
 }
 
 export interface PlanResult {

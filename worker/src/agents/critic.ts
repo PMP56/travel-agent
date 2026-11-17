@@ -28,16 +28,22 @@ export interface Defect {
   severity: DefectSeverity;
   day: number | null;
   issue: string;
+  /** Title of the one stop at fault, when there is one. Always a scheduled stop. */
+  place?: string;
 }
 
 export interface Critique {
   defects: Defect[];
   /** True when nothing blocking was found. */
   approved: boolean;
+  /** False when the model review failed and only the rule checks ran. */
+  judged: boolean;
+  /** Set when a blocking defect sent the plan back to the composer. */
+  rewrite?: { dropped: string[]; outcome: "kept" | "discarded" };
 }
 
 /** Facts, not opinions — these are computed, never asked. */
-function mechanicalChecks(
+export function mechanicalChecks(
   itinerary: Itinerary,
   brief: TripBrief,
   climate: ClimateGuidance | null
@@ -82,6 +88,7 @@ function mechanicalChecks(
         defects.push({
           severity: "blocking",
           day: day.day,
+          place: place.title,
           issue: `${place.title} already appears on day ${first}.`,
         });
       } else {
@@ -121,7 +128,7 @@ Do NOT report: distances, how many stops a day has, duplicates, or empty days. T
 
 If the itinerary has none of these problems, return an empty list. An empty list is a valid and common answer — do not invent a defect to seem useful.
 
-For each defect: severity is "blocking" if it would embarrass the planner in front of the client, otherwise "warning". day is the day number, or 0 if it concerns the whole trip. issue is one specific sentence.`;
+For each defect: severity is "blocking" if it would embarrass the planner in front of the client, otherwise "warning". day is the day number, or 0 if it concerns the whole trip. issue is one specific sentence. place is the exact name of the single stop at fault, or "" if the fault is not one stop.`;
 
 const CRITIC_JSON_SCHEMA = {
   type: "object",
@@ -134,8 +141,9 @@ const CRITIC_JSON_SCHEMA = {
           severity: { type: "string" },
           day: { type: "number" },
           issue: { type: "string" },
+          place: { type: "string" },
         },
-        required: ["severity", "day", "issue"],
+        required: ["severity", "day", "issue", "place"],
       },
     },
   },
@@ -168,7 +176,9 @@ export async function runCritic(
 ): Promise<Critique> {
   const mechanical = mechanicalChecks(itinerary, brief, climate);
 
+  const titles = new Set(itinerary.days.flatMap((d) => d.places.map((p) => p.title)));
   let judged: Defect[] = [];
+  let reviewed = false;
   try {
     const constraints = brief.constraints.length
       ? `Traveller constraints: ${brief.constraints.join(", ")}.`
@@ -183,12 +193,17 @@ export async function runCritic(
     });
 
     if (Array.isArray(raw?.defects)) {
+      reviewed = true;
       judged = raw.defects
         .filter((d: any) => typeof d?.issue === "string" && d.issue.trim())
         .map((d: any) => ({
           severity: d.severity === "blocking" ? "blocking" : "warning",
           day: typeof d.day === "number" && d.day > 0 ? Math.round(d.day) : null,
           issue: String(d.issue).trim().slice(0, 200),
+          // Only a title that is really in the plan; anything else is ignored.
+          ...(typeof d.place === "string" && titles.has(d.place.trim())
+            ? { place: d.place.trim() }
+            : {}),
         }))
         .slice(0, 8);
     }
@@ -201,5 +216,6 @@ export async function runCritic(
   return {
     defects,
     approved: !defects.some((d) => d.severity === "blocking"),
+    judged: reviewed,
   };
 }

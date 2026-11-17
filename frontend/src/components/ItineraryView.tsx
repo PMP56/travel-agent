@@ -36,6 +36,9 @@ interface ItineraryViewProps {
   itinerary: Itinerary;
   activeDay: number | null;
   unused: CuratedPlace[];
+  /** The place whose detail panel is open, if any. */
+  selectedPlace: CuratedPlace | null;
+  onSelect: (place: CuratedPlace) => void;
   onHoverPlace: (place: CuratedPlace | null) => void;
   onFocusDay: (day: number | null) => void;
   onReorder: (day: number, index: number, direction: -1 | 1) => void;
@@ -103,7 +106,7 @@ function IconButton({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="w-6 h-6 grid place-items-center rounded-xs border border-rule text-ink-faint hover:border-ink-faint hover:text-ink hover:bg-paper-sunken disabled:opacity-25 transition-colors"
+      className="w-6 h-6 grid place-items-center rounded-xs border border-rule text-ink-soft hover:border-ink-faint hover:text-ink hover:bg-paper-sunken disabled:opacity-25 transition-colors"
     >
       {children}
     </button>
@@ -118,6 +121,8 @@ function PlaceRow(props: {
   isFirst: boolean;
   isLast: boolean;
   unused: CuratedPlace[];
+  isSelected: boolean;
+  onSelect: (place: CuratedPlace) => void;
   onHover: (p: CuratedPlace | null) => void;
   onReorder: (day: number, index: number, direction: -1 | 1) => void;
   onMoveToDay: (day: number, index: number, toDay: number) => void;
@@ -125,8 +130,8 @@ function PlaceRow(props: {
   onSwap: (day: number, index: number, replacement: CuratedPlace) => void;
 }) {
   const {
-    place, index, dayNumber, dayCount, isFirst, isLast, unused,
-    onHover, onReorder, onMoveToDay, onRemove, onSwap,
+    place, index, dayNumber, dayCount, isFirst, isLast, unused, isSelected,
+    onSelect, onHover, onReorder, onMoveToDay, onRemove, onSwap,
   } = props;
   const [showSwap, setShowSwap] = useState(false);
 
@@ -136,25 +141,25 @@ function PlaceRow(props: {
       onMouseEnter={() => onHover(place)}
       onMouseLeave={() => onHover(null)}
     >
-      <div className="flex gap-3 py-3 px-3 -mx-3 rounded-sm hover:bg-paper-sunken/60 transition-colors">
+      <div
+        className={`flex gap-3 py-3 px-3 -mx-3 rounded-sm transition-colors ${
+          isSelected ? "bg-accent/8 ring-1 ring-accent/30" : "hover:bg-paper-sunken/60"
+        }`}
+      >
         <PlaceThumb place={place} />
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-2">
-            <a
-              href={place.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[14.5px] font-medium leading-snug hover:text-accent underline-offset-2 hover:underline"
+          <div className="flex items-start gap-2">
+            <button
+              type="button"
+              onClick={() => onSelect(place)}
+              aria-label={`Show details for ${place.title}`}
+              className={`text-[14.5px] font-medium leading-snug text-left underline-offset-2 hover:underline transition-colors ${
+                isSelected ? "text-accent underline" : "hover:text-accent"
+              }`}
             >
               {place.title}
-            </a>
-            <span
-              className="figure text-ink-faint shrink-0 pt-0.5"
-              title="average Wikipedia pageviews per day — how this place earned its slot"
-            >
-              {place.viewsPerDay.toLocaleString()}
-            </span>
+            </button>
           </div>
 
           {place.why && (
@@ -187,7 +192,7 @@ function PlaceRow(props: {
                 const target = parseInt(e.target.value, 10);
                 if (Number.isFinite(target)) onMoveToDay(dayNumber, index, target);
               }}
-              className="figure h-6 bg-transparent border border-rule rounded-xs text-ink-faint hover:border-ink-faint hover:text-ink transition-colors px-1"
+              className="figure h-6 bg-paper border border-rule rounded-xs text-ink-soft hover:border-ink-faint hover:text-ink transition-colors px-1"
             >
               <option value="">day…</option>
               {Array.from({ length: dayCount }, (_, i) => i + 1)
@@ -237,7 +242,7 @@ function PlaceRow(props: {
 }
 
 export default function ItineraryView({
-  itinerary, activeDay, unused, onHoverPlace, onFocusDay,
+  itinerary, activeDay, unused, selectedPlace, onSelect, onHoverPlace, onFocusDay,
   onReorder, onMoveToDay, onRemove, onSwap,
 }: ItineraryViewProps) {
   return (
@@ -291,6 +296,8 @@ export default function ItineraryView({
                     isFirst={i === 0}
                     isLast={i === day.places.length - 1}
                     unused={unused}
+                    isSelected={selectedPlace?.title === place.title}
+                    onSelect={onSelect}
                     onHover={onHoverPlace}
                     onReorder={onReorder}
                     onMoveToDay={onMoveToDay}

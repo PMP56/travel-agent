@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { TriangleAlert, Eye } from "lucide-react";
+import { TriangleAlert, Eye, X } from "lucide-react";
+import { useMediaQuery, DESKTOP_QUERY } from "./useMediaQuery";
 import { usePlanStream } from "./usePlanStream";
 import type { CuratedPlace, Itinerary } from "./types";
 import {
@@ -15,13 +16,15 @@ import ItineraryView from "./components/ItineraryView";
 // MapLibre is ~900kB of the bundle and the cold-start screen never shows a
 // map, so it loads only once a destination has been resolved.
 const MapView = lazy(() => import("./components/MapView"));
+const PlaceDetail = lazy(() => import("./components/PlaceDetail"));
 import PromptBar from "./components/PromptBar";
 import {
-  ClimatePanel,
   CritiquePanel,
-  DestinationPanel,
   FoodPanel,
+  DestinationPanelInline,
+  ClimatePanelInline,
 } from "./components/Dossier";
+import InfoPanel from "./components/InfoPanel";
 
 /**
  * Workspace shell.
@@ -57,6 +60,10 @@ function useTheme() {
 
 export default function App() {
   const plan = usePlanStream();
+  // Drives which layout is live, not merely which is visible — the map is a GL
+  // context and must exist once, and place detail is a column on desktop but a
+  // drawer on mobile.
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const [dark, setDark] = useTheme();
   const [hoveredPlace, setHoveredPlace] = useState<CuratedPlace | null>(null);
   const [activeDay, setActiveDay] = useState<number | null>(null);
@@ -65,6 +72,34 @@ export default function App() {
   // Tying them to a base rather than clearing them in an effect means a new
   // plan supersedes them during render, with no extra pass.
   const [edit, setEdit] = useState<{ base: unknown; itinerary: Itinerary } | null>(null);
+
+  /** Which place the detail panel is showing, if any. */
+  const [selectedPlace, setSelectedPlace] = useState<CuratedPlace | null>(null);
+
+  // Remembered, because three columns is a lot on a 1280px screen and the
+  // preference is personal rather than per-trip.
+  const [infoCollapsed, setInfoCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("infoPanel") === "collapsed";
+    } catch {
+      return false;
+    }
+  });
+
+  const setCollapsed = (next: boolean) => {
+    setInfoCollapsed(next);
+    try {
+      localStorage.setItem("infoPanel", next ? "collapsed" : "open");
+    } catch {
+      // Not remembering the preference is not worth breaking over.
+    }
+  };
+
+  /** Clicking a place opens the panel if it was collapsed. */
+  const selectPlace = (place: CuratedPlace) => {
+    setSelectedPlace(place);
+    if (infoCollapsed) setCollapsed(false);
+  };
 
   const { result, brief, place, running } = plan;
   // `error` belongs here. Without it a failed run cleared `running` while brief
@@ -143,9 +178,9 @@ export default function App() {
         </main>
       ) : (
         /* ---- Working view ---- */
-        <main className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(360px,460px)]">
+        <main className="flex-1 min-h-0 flex">
           {/* Dossier column */}
-          <div className="min-h-0 overflow-y-auto border-r border-rule">
+          <div className="flex-1 min-w-0 min-h-0 overflow-y-auto border-r border-rule">
             <div className="max-w-[900px] mx-auto px-5 py-4 space-y-5">
               <PromptBar
                 onSubmit={plan.submit}
@@ -199,32 +234,40 @@ export default function App() {
                 />
               )}
 
-              {/* Telemetry sits inline on narrow screens, in the rail on wide ones. */}
-              <div className="lg:hidden">
-                <AgentRail
-                  agents={plan.agents}
-                  running={plan.running}
-                  elapsedMs={plan.elapsedMs}
-                />
-              </div>
+              {/* Telemetry sits inline on narrow screens, in the rail on wide
+                  ones. Once the run finishes it collapses: seven completed rows
+                  above the itinerary is a lot of scrolling on a phone. */}
+              {(plan.running || !result) && (
+                <div className="lg:hidden">
+                  <AgentRail
+                    agents={plan.agents}
+                    running={plan.running}
+                    elapsedMs={plan.elapsedMs}
+                  />
+                </div>
+              )}
 
-              {/* Context comes BEFORE the itinerary. Weather and the character of
-                  the place are what you check before reading day one, and at the
-                  foot of the page they sat behind five day cards. */}
-              {result && (result.destination || result.climate) && (
-                <div className="grid lg:grid-cols-2 gap-3">
-                  {result.destination && <DestinationPanel brief={result.destination} />}
-                  {result.climate && (
-                    <ClimatePanel
-                      climate={result.climate}
-                      // Enabled in sample mode too: the brief's own month picker
-                      // is, and replan() clears isSample, so changing a month is
-                      // the natural path from looking at the sample to using it.
-                      onPickMonth={
-                        brief ? (month) => plan.replan({ ...brief, travelMonth: month }, place) : undefined
-                      }
+              {/* Below lg there is no map column, and a trip planner without a
+                  map is missing half the point — so it renders inline here
+                  instead, at a height that is usable without swallowing the
+                  screen. Only one instance exists either way. */}
+              {place && !isDesktop && (
+                <div className="lg:hidden h-[260px] rounded-sm overflow-hidden border border-rule relative">
+                  <Suspense
+                    fallback={
+                      <div className="h-full grid place-items-center bg-paper-sunken">
+                        <span className="figure text-ink-faint">loading map…</span>
+                      </div>
+                    }
+                  >
+                    <MapView
+                      place={place}
+                      itinerary={itinerary}
+                      places={places}
+                      hoveredPlace={hoveredPlace}
+                      activeDay={activeDay}
                     />
-                  )}
+                  </Suspense>
                 </div>
               )}
 
@@ -233,6 +276,8 @@ export default function App() {
                   itinerary={itinerary}
                   activeDay={activeDay}
                   unused={unused}
+                  selectedPlace={selectedPlace}
+                  onSelect={selectPlace}
                   onHoverPlace={setHoveredPlace}
                   onFocusDay={setActiveDay}
                   onReorder={(d, i, dir) => applyEdit(reorderWithinDay(itinerary, d, i, dir))}
@@ -240,6 +285,26 @@ export default function App() {
                   onRemove={(d, i) => applyEdit(removePlace(itinerary, d, i))}
                   onSwap={(d, i, r) => applyEdit(swapPlace(itinerary, d, i, r))}
                 />
+              )}
+
+              <div className="lg:hidden space-y-3">
+                {result?.destination && <DestinationPanelInline brief={result.destination} />}
+                {result?.climate && <ClimatePanelInline climate={result.climate} />}
+              </div>
+
+              {result && !plan.running && (
+                <details className="lg:hidden">
+                  <summary className="figure text-ink-faint cursor-pointer py-1">
+                    how this was built — 7 agents, real sources
+                  </summary>
+                  <div className="mt-2">
+                    <AgentRail
+                      agents={plan.agents}
+                      running={plan.running}
+                      elapsedMs={plan.elapsedMs}
+                    />
+                  </div>
+                </details>
               )}
 
               {result && (result.food || result.critique) && (
@@ -257,10 +322,23 @@ export default function App() {
             </div>
           </div>
 
+          <InfoPanel
+            result={result}
+            itinerary={itinerary}
+            selectedPlace={selectedPlace}
+            place={place}
+            collapsed={infoCollapsed}
+            onToggle={() => setCollapsed(!infoCollapsed)}
+            onClearSelection={() => setSelectedPlace(null)}
+            onPickMonth={
+              brief ? (month) => plan.replan({ ...brief, travelMonth: month }, place) : undefined
+            }
+          />
+
           {/* Map + telemetry rail */}
-          <aside className="hidden lg:flex flex-col min-h-0">
+          <aside className="hidden lg:flex flex-col min-h-0 w-[380px] xl:w-[420px] shrink-0">
             <div className="flex-1 min-h-0 relative">
-              {place ? (
+              {place && isDesktop ? (
                 <Suspense
                   fallback={
                     <div className="h-full grid place-items-center bg-paper-sunken">
@@ -292,6 +370,43 @@ export default function App() {
             </div>
           </aside>
         </main>
+      )}
+
+      {/* Mobile place detail. On desktop this lives in the middle column; here
+          there is no room for a third column, so it becomes a sheet. */}
+      {selectedPlace && !isDesktop && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 bg-paper flex flex-col"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Details for ${selectedPlace.title}`}
+        >
+          <header className="flex items-center gap-2 px-4 h-12 border-b border-rule-strong shrink-0">
+            <span className="eyebrow flex-1">Place</span>
+            <button
+              type="button"
+              onClick={() => setSelectedPlace(null)}
+              aria-label="Close details"
+              className="w-8 h-8 grid place-items-center rounded-xs text-ink-soft hover:text-ink hover:bg-paper-sunken transition-colors"
+            >
+              <X className="w-4 h-4" aria-hidden />
+            </button>
+          </header>
+          <div className="flex-1 min-h-0">
+            <Suspense
+              fallback={
+                <p className="figure text-ink-faint p-4">loading…</p>
+              }
+            >
+              <PlaceDetail
+                place={selectedPlace}
+                itinerary={itinerary}
+                onBack={() => setSelectedPlace(null)}
+                hideBack
+              />
+            </Suspense>
+          </div>
+        </div>
       )}
     </div>
   );

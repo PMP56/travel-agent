@@ -3,6 +3,7 @@ import { TripBrief } from "../schema/trip";
 import { ResolvedPlace } from "../tools/geocode";
 import { CuratedPlace } from "./places";
 import { ClimateGuidance } from "./climate";
+import { readNarratives } from "./narrative";
 import {
   clusterByDay,
   orderClusters,
@@ -86,7 +87,9 @@ export async function runComposer(
   brief: TripBrief,
   base: ResolvedPlace,
   places: CuratedPlace[],
-  climate: ClimateGuidance | null
+  climate: ClimateGuidance | null,
+  /** Faults a reviewer found in the previous draft, when this is a rewrite. */
+  reviewNotes: string[] = []
 ): Promise<Itinerary | null> {
   if (places.length === 0) return null;
 
@@ -101,7 +104,9 @@ export async function runComposer(
   const scheduled = places.slice(0, capacity);
   const dropped = places.length - scheduled.length;
 
-  const activeDays = Math.min(tripDays, Math.ceil(scheduled.length / perDay));
+  // Use every requested day that can have a stop. Filling days to the pace
+  // first left Bangkok with one full day out of seven.
+  const activeDays = Math.min(tripDays, scheduled.length);
 
   // Geometry first: this decides WHICH places share a day.
   const clusters = orderClusters(clusterByDay(scheduled, activeDays), base);
@@ -127,6 +132,11 @@ export async function runComposer(
       ? `Weather: typically ${climate.normals.avgHighC}C / ${climate.normals.avgLowC}C` +
         (climate.caution ? `. ${climate.caution}` : "")
       : "",
+    reviewNotes.length
+      ? `A reviewer rejected the previous draft. Do not repeat these faults:\n${reviewNotes
+          .map((n) => `- ${n}`)
+          .join("\n")}`
+      : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -139,19 +149,9 @@ export async function runComposer(
     maxTokens: 1200,
   });
 
-  const narratives = new Map<number, { title: string; order: number[]; note: string }>();
-  if (Array.isArray(raw?.days)) {
-    for (const d of raw.days) {
-      const dayNumber = typeof d?.day === "number" ? Math.round(d.day) : NaN;
-      if (!Number.isFinite(dayNumber)) continue;
-      narratives.set(dayNumber, {
-        title: typeof d?.title === "string" ? d.title.trim().slice(0, 60) : "",
-        order: Array.isArray(d?.order)
-          ? d.order.filter((n: unknown): n is number => typeof n === "number")
-          : [],
-        note: typeof d?.note === "string" ? d.note.trim().slice(0, 220) : "",
-      });
-    }
+  const narratives = readNarratives(raw, clusters.length);
+  if (narratives.size < clusters.length) {
+    console.warn(`composer: narrative for ${narratives.size}/${clusters.length} days`);
   }
 
   const days: ItineraryDay[] = clusters.map((cluster, i) => {
