@@ -25,6 +25,7 @@ import {
   ClimatePanelInline,
 } from "./components/Dossier";
 import InfoPanel from "./components/InfoPanel";
+import RoadBand from "./components/RoadBand";
 
 /**
  * Workspace shell.
@@ -64,6 +65,8 @@ export default function App() {
   // context and must exist once, and place detail is a column on desktop but a
   // drawer on mobile.
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  // The board drives itself from state, so it has to be told to stop.
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [dark, setDark] = useTheme();
   const [hoveredPlace, setHoveredPlace] = useState<CuratedPlace | null>(null);
   const [activeDay, setActiveDay] = useState<number | null>(null);
@@ -137,16 +140,19 @@ export default function App() {
 
       {!started ? (
         /* ---- Cold start: one question, centred ---- */
-        <main className="flex-1 overflow-y-auto">
-          <div className="w-full max-w-[860px] mx-auto px-6 pt-[clamp(32px,7vh,72px)] pb-16">
+        <>
+        {/* `safe center` rather than plain centring: a centred flex item that
+            outgrows its container overflows in both directions, and the top
+            becomes unreachable even with overflow-y-auto. `safe` falls back to
+            start-alignment exactly when that would happen. */}
+        <main className="relative z-10 flex-1 min-h-0 overflow-y-auto flex flex-col [justify-content:safe_center] pb-[calc(var(--band-h)*0.54)]">
+          <div className="w-full max-w-[860px] mx-auto px-6 py-6">
             <p className="eyebrow">Plan a trip</p>
             <h1 className="display text-[clamp(40px,6.5vw,76px)] mt-2 mb-4">
               Every place, verified.
             </h1>
-            <p className="text-[15px] text-ink-soft leading-relaxed mb-8 max-w-[52ch]">
-              Seven agents work in parallel over real sources. Nothing in your itinerary is
-              invented — every place carries its coordinates, its photograph and a link to
-              where it came from.
+            <p className="text-[17px] text-ink-soft leading-relaxed mb-8 max-w-[44ch]">
+              A day-by-day plan for anywhere you're going.
             </p>
 
             <PromptBar onSubmit={plan.submit} onCancel={plan.cancel} running={plan.running} />
@@ -154,28 +160,21 @@ export default function App() {
             <button
               type="button"
               onClick={plan.showSample}
-              className="figure mt-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-rule rounded-xs text-ink-soft hover:border-ink-faint hover:text-ink transition-colors"
+              className="figure mt-3 inline-flex items-start gap-1.5 text-left px-2.5 py-1.5 border border-rule rounded-xs text-ink-soft hover:border-ink-faint hover:text-ink transition-colors"
             >
-              <Eye className="w-3 h-3" aria-hidden />
+              {/* items-start, not items-center: on a narrow screen the label
+                  wraps to two lines and a centred icon floats away from it. */}
+              <Eye className="w-3 h-3 mt-0.5 shrink-0" aria-hidden />
               see a finished plan — no account, no waiting
             </button>
 
-            {/* The sources are the product's argument, so they get stated up front. */}
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px mt-10 bg-rule border border-rule rounded-sm overflow-hidden">
-              {[
-                ["Wikipedia", "places, ranked by real pageviews"],
-                ["Wikivoyage", "human-written local guides"],
-                ["ERA5", "five-year climate normals"],
-                ["OpenStreetMap", "the map beneath it all"],
-              ].map(([name, what]) => (
-                <div key={name} className="bg-paper-raised px-3 py-3">
-                  <dt className="text-[13px] font-semibold tracking-tight">{name}</dt>
-                  <dd className="figure text-ink-faint mt-1 leading-relaxed">{what}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
+
         </main>
+        {/* Fixed to the window rather than the document, so it stays put and
+            the page behind it never needs to scroll to reach it. */}
+        <RoadBand reduced={reducedMotion} />
+        </>
       ) : (
         /* ---- Working view ---- */
         <main className="flex-1 min-h-0 flex">

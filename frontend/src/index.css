@@ -51,6 +51,12 @@
 }
 
 :root {
+  /* Height of the fixed homepage band, and with it the scale of the scene.
+     38% of the window, with a floor derived from the width: the SVG is sliced,
+     so the band must stay at least vw * (viewBoxH / viewBoxW) tall or the top
+     of the scene is cropped and the clouds lose their heads. That floor only
+     bites on unusually wide, short windows; everywhere else this is plain 38vh. */
+  --band-h: clamp(230px, max(38vh, 15.5vw), 560px);
   /* Tells the browser which palette to paint native controls with — select
      popups, scrollbars, form widgets. Without it the day-picker dropdown
      renders unreadable in dark mode, because that popup is drawn by the
@@ -376,4 +382,137 @@ select optgroup {
   font-family: var(--font-mono);
   font-size: 10px;
   color: hsl(var(--ink-faint));
+}
+
+/* ---- Homepage road band -------------------------------------------------
+   Parallax with no 3D and no scroll listener, after Takane Ichinose's "Car in
+   a city animation parallax": every layer runs the same translation and
+   differs only in duration, so distance is expressed purely as speed. Each
+   strip is duplicated at its tile width and translated by exactly that width,
+   which makes the loop seamless without any per-element wrap keyframes.
+
+   The speed ladder is roughly halving, nearest first — 70, 35, 17, 6 units per
+   second. Keeping the ratios wide is what separates the layers; when they are
+   close the scene reads as one flat sheet sliding along.
+
+   transform-box: view-box so that px in these keyframes means user units.
+   ----------------------------------------------------------------------- */
+
+/* Full-bleed and pinned to the foot of the window. The height drives the
+   scale of the whole scene, because the SVG is sliced rather than fitted.
+
+   pointer-events: none so a decorative band can never swallow a click, and the
+   gradient gives it an opaque floor that occludes anything scrolling behind it
+   while keeping the sky edge soft rather than a ruled line. */
+/* A fixed background layer across the lower part of the window: road pinned to
+   the foot, sky above it with room for the clouds and balloons to read as sky
+   rather than slivers above the rooftops. It stops well short of the headline.
+
+   pointer-events: none so a decorative layer can never swallow a click. */
+.road-band {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--band-h);
+  z-index: 0;
+  pointer-events: none;
+  color: hsl(var(--ink));
+  /* Sit back into the page. At full strength the scene competed with the
+     prompt above it; this keeps it as atmosphere. */
+  opacity: 0.66;
+}
+
+.road-band g[class^="road-"] {
+  transform-box: view-box;
+}
+
+/* Atmospheric perspective. Speed alone was not enough: the landmarks were
+   drawn at full weight and read as nearer than the trees in front of them.
+   Distance thins the line as well as slowing it. */
+.road-landmarks :is(path, circle) {
+  stroke-width: 1.5;
+}
+
+@keyframes road-land   { to { transform: translateX(-5040px); } }
+@keyframes road-cloud  { to { transform: translateX(-1800px); } }
+@keyframes road-dash   { to { transform: translateX(-120px); } }
+
+/* Traffic crosses the full frame plus a margin at each end, so nothing ever
+   pops into existence inside the view. */
+@keyframes road-left   { from { transform: translateX(3300px); } to { transform: translateX(-300px); } }
+@keyframes road-right  { from { transform: translateX(-300px); } to { transform: translateX(3300px); } }
+
+@keyframes road-bob    { 50% { transform: translateY(-7px); } }
+@keyframes road-bob-sm { 50% { transform: translateY(-4px); } }
+@keyframes road-sink   { 50% { transform: translateY(4px); } }
+
+/* Suspension. Barely perceptible on its own, but a vehicle without it looks
+   like it is sliding rather than being driven. */
+@keyframes road-jolt   { 30% { transform: translateY(1px); } 70% { transform: translateY(-0.6px); } }
+
+.road-landmarks { animation: road-land  300s linear infinite; }
+.road-clouds    { animation: road-cloud 300s linear infinite; }
+.road-dashes    { animation: road-dash  1.7s linear infinite; }
+
+/* Traffic within a lane shares one duration, and is separated purely by
+   negative delay. Giving each vehicle its own speed looked livelier in a still
+   and was wrong in motion: they close on each other and drive straight through,
+   which no amount of z-order fixes. Equal speed means the spacing set here is
+   the spacing for ever. Delays are the duration split evenly, so the gaps are
+   identical all the way round the loop.
+
+   Oncoming is quick, because its own speed and the camera's add together;
+   our own lane only drifts, because we are overtaking it slowly. */
+.road-far-a { animation: road-left 32s linear    0s   infinite; }
+.road-far-b { animation: road-left 32s linear  -16s   infinite; }
+
+.road-near-a { animation: road-left 128s linear   0s   infinite; }
+.road-near-b { animation: road-left 128s linear -42.7s infinite; }
+.road-near-c { animation: road-left 128s linear -85.3s infinite; }
+
+.road-fly-right { animation: road-right 62s linear -17s infinite; }
+.road-fly-left  { animation: road-left  84s linear -46s infinite; }
+
+.road-drift-balloon-a { animation: road-left 348s linear  -72s infinite; }
+.road-drift-balloon-b { animation: road-left 480s linear -276s infinite; }
+
+.road-bob-a    { animation: road-bob     7s ease-in-out infinite; }
+.road-bob-b    { animation: road-bob-sm  5.5s ease-in-out infinite; }
+.road-bob-slow { animation: road-sink    6s ease-in-out infinite; }
+.road-jolt     { animation: road-jolt   1.1s linear infinite; }
+.road-jolt-b   { animation: road-jolt   1.35s linear infinite; }
+
+/* The windmill's sails. At 3.4s they read as a flickering star rather than a
+   mechanism, which is exactly how they were reported. */
+/* Qualified to outrank the generic `g[class^="road-"]` rule above, which would
+   otherwise impose view-box and swing the sails about the scene's origin
+   instead of their own hub. */
+.road-band g.road-sails {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: road-sails 11s linear infinite;
+}
+
+@keyframes road-sails { to { transform: rotate(360deg); } }
+
+/* On a phone the content is taller than the window, so it scrolls across a
+   fixed background and the skyline inevitably sits behind the cards. Letting
+   the whole layer recede keeps that from reading as clutter. */
+@media (max-width: 767px) {
+  .road-band {
+    opacity: 0.42;
+  }
+}
+
+.road-still,
+.road-still * {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-band,
+  .road-band * {
+    animation: none !important;
+  }
 }
