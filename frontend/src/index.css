@@ -244,21 +244,27 @@ select optgroup {
 
 /* ---- MapLibre: strip its chrome back to our own language --------------- */
 
-.maplibregl-ctrl-attrib {
-  font-family: var(--font-mono) !important;
-  font-size: 9px !important;
-  background: hsl(var(--paper) / 0.92) !important;
-  color: hsl(var(--ink)) !important;
+/* OSM tiles are ODbL, so the credit stays — but as plain text rather than
+   MapLibre's white pill with an "i" toggle, and in the opposite corner from
+   the zoom controls. */
+.fg-attrib {
+  position: absolute;
+  left: 6px;
+  bottom: 5px;
+  z-index: 1;
+  padding: 2px 5px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.4;
+  text-decoration: none;
+  background: hsl(var(--paper) / 0.66);
+  color: hsl(var(--ink-faint));
 }
 
-.maplibregl-ctrl-attrib a,
-.maplibregl-ctrl-attrib-button {
-  color: hsl(var(--ink)) !important;
-}
-
-/* The info "i" toggle is a dark SVG baked into the stylesheet. */
-:root.dark .maplibregl-ctrl-attrib-button {
-  filter: invert(1) brightness(1.6);
+.fg-attrib:hover {
+  color: hsl(var(--ink));
+  background: hsl(var(--paper) / 0.92);
 }
 
 .maplibregl-ctrl-group {
@@ -297,13 +303,21 @@ select optgroup {
    is a bordered pseudo-element instead, so nothing depends on transform.
    ----------------------------------------------------------------------- */
 
+/* One path, so the outline runs unbroken around the head and down both sides
+   of the nib. A circle plus a separate triangle cannot share a continuous
+   stroke, which is why the nib used to have no border at all: outlining the
+   triangle on its own either painted a wedge over the head or notched its ring.
+   The nib meets the circle at its tangent points, so the join has no kink.
+
+   No `position` here on purpose: MapLibre's own .maplibregl-marker supplies
+   `position: absolute`, and overriding it detaches every marker from its
+   coordinate. */
 .fg-pin {
   width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--pin);
-  border: 2px solid hsl(var(--paper));
-  box-shadow: 0 1px 5px hsl(var(--ink) / 0.35);
+  height: 30px;
+  box-sizing: border-box;
+  /* Reserve the nib so the label still centres in the head, not the whole pin. */
+  padding-bottom: 6px;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -312,75 +326,114 @@ select optgroup {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: hsl(var(--paper));
+  /* One shadow for the whole silhouette rather than one per piece. */
+  filter: drop-shadow(0 1px 4px hsl(var(--ink) / 0.35));
   transition: width 120ms ease, height 120ms ease, font-size 120ms ease;
 }
 
-/* The pointer, anchored below the circle. */
-.fg-pin::after {
-  content: "";
+.fg-pin svg {
   position: absolute;
-  top: 100%;
-  left: 50%;
-  margin-left: -4px;
-  margin-top: -2px;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 6px solid var(--pin);
-  filter: drop-shadow(0 1px 1px hsl(var(--ink) / 0.3));
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fg-pin svg path {
+  fill: var(--pin);
+  stroke: hsl(var(--paper));
+  stroke-width: 2;
 }
 
 .fg-pin > span {
+  position: relative;
   line-height: 1;
   pointer-events: none;
 }
 
 .fg-pin-active {
   width: 32px;
-  height: 32px;
+  height: 40px;
+  padding-bottom: 8px;
   font-size: 13px;
   z-index: 10;
 }
 
 /* MapLibre's popup, restyled into our own language. */
-.maplibregl-popup-content {
-  padding: 0 !important;
-  border-radius: 3px !important;
-  overflow: hidden;
-  background: hsl(var(--paper-raised)) !important;
-  border: 1px solid hsl(var(--rule)) !important;
-  box-shadow: 0 6px 20px hsl(var(--ink) / 0.18) !important;
+/* Markers carry an explicit z-index — 1 normally, 10 while active — so the
+   popup needs one above both or it renders underneath the pins around it. */
+.maplibregl-popup {
+  z-index: 20;
 }
 
-.maplibregl-popup-tip {
-  border-top-color: hsl(var(--paper-raised)) !important;
+.maplibregl-popup-content {
+  padding: 0 !important;
+  /* Matches the cards: rounded-sm, a rule border, paper-raised. */
+  border-radius: 2px !important;
+  overflow: hidden;
+  background: hsl(var(--paper-raised)) !important;
+  border: 1px solid hsl(var(--rule-strong)) !important;
+  box-shadow: 0 2px 4px hsl(var(--ink) / 0.06), 0 10px 28px hsl(var(--ink) / 0.16) !important;
+}
+
+/* The tip is a CSS border-triangle: `border: 10px solid transparent`, with each
+   anchor rule switching one side off and colouring the opposite one. Colouring
+   all four sides at once — which an earlier attempt did, to cover every anchor
+   in one rule — fills the square in and the triangle disappears entirely.
+   So: colour exactly the side MapLibre colours, per anchor.
+
+   Body fill rather than border colour, because tinting the tip to match the
+   border turns it into a contrasting nub hanging off the corner. */
+.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
   border-bottom-color: hsl(var(--paper-raised)) !important;
+}
+
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+  border-top-color: hsl(var(--paper-raised)) !important;
+}
+
+.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: hsl(var(--paper-raised)) !important;
+}
+
+.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: hsl(var(--paper-raised)) !important;
 }
 
 .fg-popup img {
   display: block;
   width: 100%;
-  height: 96px;
+  height: 92px;
   object-fit: cover;
+  background: hsl(var(--paper-sunken));
+  border-bottom: 1px solid hsl(var(--rule));
 }
 
 .fg-popup-body {
-  padding: 7px 10px 9px;
-  font-family: var(--font-sans);
+  padding: 8px 11px 10px;
 }
 
+/* Place names are set in the display serif everywhere else in the app; the
+   popup was the one place still using bold sans. */
 .fg-popup-body strong {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.15;
   color: hsl(var(--ink));
-  line-height: 1.25;
 }
 
 .fg-popup-body span {
   display: block;
-  margin-top: 2px;
+  margin-top: 3px;
   font-family: var(--font-mono);
   font-size: 10px;
+  letter-spacing: 0.04em;
   color: hsl(var(--ink-faint));
 }
 
