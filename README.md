@@ -1,118 +1,99 @@
-# Field Guide
+# Travel Agent
 
-![Field Guide](travel-agent.png)
+Travel Agent turns a plain-language trip request into an editable, day-by-day itinerary with a map and links to its sources. Prashanna Paudel and Sanjog Gaihre built it to learn how to design and orchestrate AI agents.
 
-A travel planner where **nothing is invented**. Seven agents run over real sources — Wikipedia,
-Wikivoyage and the ECMWF ERA5 climate archive — and every place in the resulting itinerary carries
-its coordinates, its photograph and a link to where it came from.
+[Try Travel Agent](https://travel-agent-111.pages.dev/)
 
-Built on Cloudflare Workers with Workers AI. No API keys: every data source is keyless.
+![Travel Agent home page](travel-agent.png)
 
-> Live at https://travel-agent-111.pages.dev/
+## How it works
 
-## Why it is not a chatbot
+1. **Intake** turns your request into a structured trip brief and resolves the destination.
+2. **Destination, Climate, Places, and Food** run in parallel. They use Wikivoyage, Wikipedia, and historical ERA5 weather data via Open-Meteo. Places selects from retrieved candidates with coordinates and makes at most 32 Wikipedia requests per lookup.
+3. **Composer** groups nearby stops into days. **Critic** checks for issues such as duplicate stops, empty days, and long distances. A blocking issue can trigger one rewrite and a second review.
 
-A chat app answers, then forgets. Ask it for ten days instead of seven and it re-reads your sentence
-and produces a different trip.
+The React app shows live progress from a Cloudflare Worker. Editing the brief reruns planning from the updated fields. Reordering, moving, or removing a stop happens in the browser.
 
-Here the request becomes a **brief** — a structured object that stays on screen. Change one field
-and only the affected agents re-run, so the plan converges instead of drifting. The itinerary is a
-document you rearrange directly, not a message you argue with.
+## Run locally
 
-## The agents
+Install Git, Node.js 24, and npm. You only need a Cloudflare account if you want to generate new itineraries.
 
-Six specialists fan out in parallel, wrapped by three sequential stages:
-
-| Agent | Grounded in | Job |
-| --- | --- | --- |
-| Intake | — | Free text to a typed `TripBrief` |
-| Destination | Wikivoyage | Overview, transport, safety, etiquette |
-| Climate | ERA5 archive | Five-year normals for every month |
-| Places | Wikipedia | Real POIs ranked by pageviews |
-| Food | Wikivoyage | Local dishes and how eating works |
-| Composer | geometry | Groups places by location, orders each day |
-| Critic | the plan | Rejects impossible days before you see them |
-
-Two rules make the output trustworthy:
-
-**Agents reason over fetched data, never recall.** Each specialist gets real text or real numbers
-and interprets them. The climate agent does not remember what April is like in Kyoto; it reads
-measured normals.
-
-**The model selects, it does not name.** The places agent picks by *index* from a list of real
-geocoded candidates, so every coordinate on the map came from a source. A hallucinated place is
-structurally impossible.
-
-## Architecture
-
-```
-frontend/  React 19 + Vite + Tailwind 4 + MapLibre
-    │  POST /api/v2/stream  (Server-Sent Events)
-    ▼
-worker/
-├── pipeline.ts     orchestration; emits progress per agent
-├── agents/         one per specialist: fetch → schema → reason
-├── tools/          keyless data sources; no LLM, unit-tested
-├── schema/         TripBrief and the JSON Schemas
-└── utils/          structured output, cache, CORS, rate limiting
-```
-
-`tools/` has no model dependency, which is what makes the grounding claim testable: those functions
-are exercised in CI without spending a single neuron.
-
-Deeper detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); status and backlog in
-[docs/PROGRESS.md](docs/PROGRESS.md).
-
-## Running it
+### 1. Configure and start the frontend
 
 ```bash
-# backend — needs a Cloudflare login; Workers AI has no local emulation
-cd worker && npm install && npx wrangler login && npx wrangler dev
-
-# frontend
-cd frontend && npm install && cp .env.example .env && npm run dev
+git clone https://github.com/PMP56/travel-agent.git
+cd travel-agent/frontend
+npm ci
+cp .env.example .env
+npm run dev -- --host localhost --port 5173 --strictPort
 ```
 
-Or skip the backend entirely: **"see a finished plan"** on the home page renders a complete sample
-from real data, with no network call.
+The copy command creates `frontend/.env` with this setting.
 
-### Checks
+```dotenv
+VITE_API_ENDPOINT=http://localhost:8787
+```
+
+Set `VITE_API_ENDPOINT` to the Worker’s base URL, without a trailing slash or an API path. Restart Vite after changing the file. This URL is visible in the browser, so keep credentials out of all `VITE_` variables.
+
+Open [http://localhost:5173](http://localhost:5173) and choose **see a finished plan** to explore and edit the bundled Kyoto itinerary. The sample works without the Worker or an AI account.
+
+### 2. Start the Worker for live generation
+
+In a second terminal, start from the root of the cloned `travel-agent` repository.
 
 ```bash
-cd worker   && npm run typecheck && npm test   # 63 tests
-cd frontend && npm run lint && npm test        # 16 tests
+cd worker
+npm ci
+npx wrangler login
+npx wrangler whoami
+npm run dev -- --port 8787
 ```
 
-## The cost ceiling, stated plainly
+Wrangler uses your Cloudflare login and the `AI` binding already defined in `worker/wrangler.toml`. The model runs on Cloudflare Workers AI even during local development, so live generation uses your Cloudflare account’s quota. The Worker needs no `worker/.env`, `worker/.dev.vars`, or OpenAI API key.
 
-One plan is seven model calls, about **1,450 neurons**. The Workers AI free tier is 10,000 a day —
-roughly **seven plans**, and `wrangler dev` spends the same allowance as production. Past that the
-app says so and tells you when it resets.
+With both servers running, check the Worker from another terminal.
 
-The Workers Paid plan ($5/month) removes the cap; a plan then costs about **1.6 cents**.
+```bash
+curl -fsS http://localhost:8787/
+```
 
-## API
+The response should say `AI Travel Agent Worker is running!`. Then submit a request in the frontend, such as “Three relaxed days in Kyoto in April with temples and street food.” The Worker health check confirms the server is up. Generating a plan also checks Cloudflare authentication and access to Workers AI. If intake says you’re not logged in, run `npx wrangler login` again from `worker/` and restart the Worker.
 
-### `POST /api/v2/stream`
+### Build and preview the frontend
 
-Server-Sent Events. Takes either `{ "message": "a week in Kyoto in April" }` or an edited
-`{ "brief": TripBrief, "place": ResolvedPlace }`, which skips intake and re-plans against the same
-intent.
+`npm run build` uses `frontend/.env.production`, which points to this project's deployed Worker. To preview a production build against your own Worker, create the ignored file `frontend/.env.production.local` with the appropriate URL. For a locally running Worker, use this value.
 
-Emits `agent:start`, `agent:done`, `agent:failed`, `brief`, then `complete` with the full result.
+```dotenv
+VITE_API_ENDPOINT=http://localhost:8787
+```
 
-### `POST /api/v2/brief`
+Run these commands from `frontend/` and open [http://localhost:4173](http://localhost:4173).
 
-The same pipeline as one JSON response, for scripting.
+```bash
+npm run build
+npm run preview -- --host localhost --port 4173 --strictPort
+```
 
-Both are rate limited to five plans per minute per IP.
+If you host the frontend on a different domain or port, add that frontend origin to the [Worker's CORS allowlist](worker/src/utils/helpers.ts).
 
-## Sources
+## API and checks
 
-[Wikipedia](https://en.wikipedia.org) · [Wikivoyage](https://en.wikivoyage.org) ·
-[Open-Meteo](https://open-meteo.com) (ERA5) · [OpenStreetMap](https://www.openstreetmap.org) ·
-[MapLibre](https://maplibre.org)
+| Endpoint | Input and response |
+| --- | --- |
+| `POST /api/v2/brief` | Accepts a `message` and returns the plan as JSON. |
+| `POST /api/v2/stream` | Accepts a `message` or an edited `brief` with an optional `place`. Streams progress and the final result as Server-Sent Events. |
 
-## License
+After installing both packages, run the checks from the repository root.
 
-MIT
+```bash
+(cd worker && npm run typecheck && npm test)
+(cd frontend && npm run lint && npm test && npm run build)
+```
+
+To rescore the saved parser responses without calling Workers AI, run these commands from the repository root with Python 3.
+
+```bash
+python3 docs/eval/score_parser.py docs/eval/results_nov20_1-10.json
+python3 docs/eval/score_parser.py docs/eval/results_nov21_11-20.json
+```
