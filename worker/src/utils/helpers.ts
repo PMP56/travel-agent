@@ -8,7 +8,7 @@
  */
 
 const ALLOWED_ORIGINS = new Set([
-  "https://travel-agent-111.pages.dev",
+  "https://travel-agent-frontend-aisd.pages.dev",
   "http://localhost:5173",
   "http://localhost:4173",
   "http://127.0.0.1:5173",
