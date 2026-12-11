@@ -312,6 +312,11 @@ export default function ItineraryView({
                   {day.note}
                 </p>
               )}
+              {day.noteOutdated && (
+                <p className="text-[12.5px] text-ink-faint leading-relaxed px-3 py-2.5 border-t border-rule bg-paper-sunken/40">
+                  You changed this day's stops, so its original note was removed.
+                </p>
+              )}
             </article>
           );
         })}

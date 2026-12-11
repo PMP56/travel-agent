@@ -148,3 +148,43 @@ describe("unusedPlaces", () => {
     expect(unusedPlaces(next, [A, B, C, D]).map((p) => p.title)).toEqual(["A"]);
   });
 });
+
+describe("day notes", () => {
+  // Each note gives directions to a stop, as the composer's notes do.
+  const noted = (): Itinerary => {
+    const it = build();
+    it.days[0].note = "Walk from A to B before noon.";
+    it.days[1].note = "Take the bus from C to D.";
+    return it;
+  };
+  const notes = (it: Itinerary) => it.days.map((d) => [d.note, d.noteOutdated ?? false]);
+  const KEPT_1 = ["Walk from A to B before noon.", false];
+  const KEPT_2 = ["Take the bus from C to D.", false];
+  const RETIRED = ["", true];
+
+  it("retires only the edited day's note when a stop is removed", () => {
+    expect(notes(removePlace(noted(), 1, 0))).toEqual([RETIRED, KEPT_2]);
+  });
+
+  it("retires the note when a stop is swapped or reordered", () => {
+    expect(notes(swapPlace(noted(), 1, 0, SPARE))).toEqual([RETIRED, KEPT_2]);
+    expect(notes(reorderWithinDay(noted(), 1, 0, 1))).toEqual([RETIRED, KEPT_2]);
+  });
+
+  it("retires both notes when a stop moves between days", () => {
+    expect(notes(moveToDay(noted(), 1, 0, 2))).toEqual([RETIRED, RETIRED]);
+  });
+
+  it("stays retired after a second edit", () => {
+    const once = swapPlace(noted(), 1, 0, SPARE);
+    expect(notes(reorderWithinDay(once, 1, 0, 1))).toEqual([RETIRED, KEPT_2]);
+  });
+
+  it("keeps the note when the edit changes nothing", () => {
+    expect(notes(reorderWithinDay(noted(), 1, 0, -1))).toEqual([KEPT_1, KEPT_2]);
+  });
+
+  it("does not claim a note was removed when there was none", () => {
+    expect(notes(removePlace(build(), 1, 0))[0]).toEqual(["", false]);
+  });
+});
