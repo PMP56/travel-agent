@@ -47,6 +47,15 @@ function rebuild(days: ItineraryDay[], unscheduledDays: number, droppedForPace: 
   };
 }
 
+/**
+ * Give a day new stops and retire its note. The note was written for the old
+ * stops in their old order, so it may give directions to one that has gone.
+ * Nothing here can rewrite it, and a wrong instruction is worse than none.
+ */
+function withPlaces(day: ItineraryDay, places: CuratedPlace[]): ItineraryDay {
+  return { ...day, places, note: "", noteOutdated: day.noteOutdated || day.note !== "" };
+}
+
 /** Move a stop up or down within its day. */
 export function reorderWithinDay(
   itinerary: Itinerary,
@@ -60,7 +69,7 @@ export function reorderWithinDay(
     if (target < 0 || target >= day.places.length) return day;
     const places = [...day.places];
     [places[index], places[target]] = [places[target], places[index]];
-    return { ...day, places };
+    return withPlaces(day, places);
   });
   return rebuild(days, itinerary.unscheduledDays, itinerary.droppedForPace);
 }
@@ -79,10 +88,10 @@ export function moveToDay(
 
   const days = itinerary.days.map((day) => {
     if (day.day === fromDay) {
-      return { ...day, places: day.places.filter((_, i) => i !== index) };
+      return withPlaces(day, day.places.filter((_, i) => i !== index));
     }
     if (day.day === toDay) {
-      return { ...day, places: [...day.places, moving] };
+      return withPlaces(day, [...day.places, moving]);
     }
     return day;
   });
@@ -98,7 +107,7 @@ export function removePlace(
 ): Itinerary {
   const days = itinerary.days.map((day) =>
     day.day === dayNumber
-      ? { ...day, places: day.places.filter((_, i) => i !== index) }
+      ? withPlaces(day, day.places.filter((_, i) => i !== index))
       : day
   );
   return rebuild(days, itinerary.unscheduledDays, itinerary.droppedForPace);
@@ -113,10 +122,7 @@ export function swapPlace(
 ): Itinerary {
   const days = itinerary.days.map((day) =>
     day.day === dayNumber
-      ? {
-          ...day,
-          places: day.places.map((p, i) => (i === index ? replacement : p)),
-        }
+      ? withPlaces(day, day.places.map((p, i) => (i === index ? replacement : p)))
       : day
   );
   return rebuild(days, itinerary.unscheduledDays, itinerary.droppedForPace);

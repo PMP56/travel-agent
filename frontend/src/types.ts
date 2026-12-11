@@ -117,6 +117,8 @@ export interface ItineraryDay {
   day: number;
   title: string;
   note: string;
+  /** Set once an edit changes this day's stops, which retires its note. */
+  noteOutdated?: boolean;
   places: CuratedPlace[];
   travelKm: number;
 }
