@@ -2,7 +2,7 @@
 
 Travel Agent turns a plain-language trip request into an editable, day-by-day itinerary with a map and links to its sources. Prashanna Paudel and Sanjog Gaihre built it to learn how to design and orchestrate AI agents.
 
-[Try Travel Agent](https://travel-agent-111.pages.dev/)
+[Try Travel Agent](https://travel-agent-frontend-aisd.pages.dev/)
 
 ![Travel Agent home page](travel-agent.png)
 
