@@ -45,11 +45,22 @@ For each place you keep:
 
 Order by how strongly you recommend it. Keep at most 12. Quality over quantity — returning 6 excellent places beats 12 padded ones.`;
 
-const PLACES_JSON_SCHEMA = {
+/**
+ * Fewest places the model must keep. Without a floor it often closes the array
+ * at once and returns `{"keep": []}` for a city full of candidates, which is
+ * valid JSON and so passes silently. Asking in the prompt alone did not stop
+ * it; `minItems` did. Halved for short lists, so a small town is not padded.
+ */
+export function minimumKept(candidateCount: number): number {
+  return Math.min(6, Math.ceil(candidateCount / 2));
+}
+
+const placesJsonSchema = (minItems: number) => ({
   type: "object",
   properties: {
     keep: {
       type: "array",
+      minItems,
       items: {
         type: "object",
         properties: {
@@ -62,7 +73,7 @@ const PLACES_JSON_SCHEMA = {
     },
   },
   required: ["keep"],
-} as const;
+});
 
 export interface CuratedPlace extends NotablePlace {
   category: string;
@@ -113,7 +124,7 @@ export async function runPlacesAgent(
       "Candidate locations:",
       renderCandidates(candidates),
     ].join("\n"),
-    schema: PLACES_JSON_SCHEMA,
+    schema: placesJsonSchema(minimumKept(candidates.length)),
     context: "places",
     maxTokens: 1024,
   });
